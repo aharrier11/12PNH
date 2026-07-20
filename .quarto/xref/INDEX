@@ -1,0 +1,35 @@
+{
+  "h2h.qmd": {
+    "h2h.html": "90d807e4"
+  },
+  "index.qmd": {
+    "index.html": "a7d7020a"
+  },
+  "managers.qmd": {
+    "managers.html": "4c992533"
+  },
+  "records.qmd": {
+    "records.html": "d8e2fc4a"
+  },
+  "seasons.qmd": {
+    "seasons.html": "45b480af"
+  },
+  "ADD_TO_INDEX.qmd": {
+    "ADD_TO_INDEX.html": "f0f4c30d"
+  },
+  "UPDATE_GUIDE.md": {
+    "UPDATE_GUIDE.html": "b15e076b"
+  },
+  "draft.qmd": {
+    "draft.html": "62988a68"
+  },
+  "nfl_teams.qmd": {
+    "nfl_teams.html": "d2ec4fe4"
+  },
+  "players.qmd": {
+    "players.html": "db0f581e"
+  },
+  "scatter.qmd": {
+    "scatter.html": "a76c581f"
+  }
+}

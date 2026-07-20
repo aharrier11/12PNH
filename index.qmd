@@ -1,0 +1,319 @@
+---
+title: "12 Pimps No Hoes"
+subtitle: "15 Seasons · 12 Managers · 1 Sacko"
+---
+
+```{r}
+source("R/data_prep.R")
+library(plotly)
+library(DT)
+```
+
+::: {.grid-4}
+::: {.stat-card}
+[15]{.stat-value}
+[Seasons]{.stat-label}
+:::
+::: {.stat-card}
+[`r nrow(sched)`]{.stat-value}
+[Total Matchups]{.stat-label}
+:::
+::: {.stat-card}
+[`r format(sum(sched$franchise_score), big.mark=",")`]{.stat-value}
+[Total Points Scored]{.stat-label}
+:::
+::: {.stat-card}
+[`r if(nrow(active_starters) > 0) nrow(active_starters) else "N/A"`]{.stat-value}
+[Player Starts (2018+)]{.stat-label}
+:::
+:::
+
+## 🏆 Championship History
+
+```{r}
+champ_display <- champions %>%
+  mutate(
+    Record = paste0(h2h_wins, "-", h2h_losses),
+    PF = format(round(points_for, 1), big.mark = ",")
+  ) %>%
+  select(Season = season, Champion = owner, `Team Name` = team_name, Record, PF)
+
+datatable(champ_display,
+          options = list(dom = "t", pageLength = 20, ordering = FALSE),
+          rownames = FALSE,
+          class = "stripe hover")
+```
+
+### Titles Leaderboard
+
+```{r}
+p_titles <- title_counts %>%
+  mutate(owner = reorder(owner, titles)) %>%
+  plot_ly(x = ~titles, y = ~owner, type = "bar", orientation = "h",
+          marker = list(color = "#e2b714"),
+          text = ~titles, textposition = "outside") %>%
+  layout(
+    xaxis = list(title = "Championships", dtick = 1),
+    yaxis = list(title = ""),
+    margin = list(l = 140),
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+p_titles
+```
+
+## 💩 Sacko History (12th Place)
+
+```{r}
+sacko_display <- sackos %>%
+  mutate(
+    Record = paste0(h2h_wins, "-", h2h_losses),
+    PF = format(round(points_for, 1), big.mark = ",")
+  ) %>%
+  select(Season = season, Sacko = owner, `Team Name` = team_name, Record, PF)
+
+datatable(sacko_display,
+          options = list(dom = "t", pageLength = 20, ordering = FALSE),
+          rownames = FALSE,
+          class = "stripe hover")
+```
+
+### Sacko Leaderboard
+
+```{r}
+p_sackos <- sacko_counts %>%
+  mutate(owner = reorder(owner, sackos)) %>%
+  plot_ly(x = ~sackos, y = ~owner, type = "bar", orientation = "h",
+          marker = list(color = "#dc3545"),
+          text = ~sackos, textposition = "outside") %>%
+  layout(
+    xaxis = list(title = "Sackos", dtick = 1),
+    yaxis = list(title = ""),
+    margin = list(l = 140),
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+p_sackos
+```
+
+## All-Time Win% {.note}
+
+*Regular season only. Ties counted separately.*
+
+```{r}
+p_winpct <- alltime_records %>%
+  mutate(owner = reorder(owner, win_pct)) %>%
+  plot_ly(x = ~win_pct, y = ~owner, type = "bar", orientation = "h",
+          marker = list(color = if_else(alltime_records$win_pct[order(alltime_records$win_pct)] >= 0.5,
+                                         "#28a745", "#dc3545")),
+          text = ~paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), ""),
+                         " (", sprintf("%.1f%%", win_pct * 100), ")"),
+          textposition = "outside",
+          hoverinfo = "text",
+          hovertext = ~paste0(owner, "<br>", wins, "-", losses, "-", ties,
+                              "<br>Avg PF: ", avg_pf, "<br>Avg PA: ", avg_pa,
+                              "<br>Avg Margin: ", avg_margin)) %>%
+  layout(
+    xaxis = list(title = "Win %", range = c(0.3, 0.7), tickformat = ".0%"),
+    yaxis = list(title = ""),
+    shapes = list(
+      list(type = "line", x0 = 0.5, x1 = 0.5, y0 = -0.5, y1 = 11.5,
+           line = list(dash = "dash", color = "#888", width = 1))
+    ),
+    margin = list(l = 140),
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+p_winpct
+```
+
+## Luck vs Skill
+
+Wins Over Expected measures how often a manager wins games they "shouldn't" based on their weekly scoring rank. Positive = clutch or lucky scheduling; Negative = snake-bitten. *Regular season only.*
+
+### Overall
+
+```{r}
+woe_plot <- woe_alltime %>%
+  mutate(owner = reorder(owner, woe)) %>%
+  plot_ly(x = ~woe, y = ~owner, type = "bar", orientation = "h",
+          marker = list(color = if_else(woe_alltime$woe[order(woe_alltime$woe)] >= 0,
+                                         "#28a745", "#dc3545")),
+          text = ~paste0(ifelse(woe > 0, "+", ""), woe),
+          textposition = "outside") %>%
+  layout(
+    xaxis = list(title = "Wins Over Expected", zeroline = TRUE),
+    yaxis = list(title = ""),
+    margin = list(l = 140),
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+woe_plot
+```
+
+### By Season
+
+```{r}
+woe_season_display <- woe_by_season %>%
+  mutate(
+    team_label = if_else(!is.na(franchise_name), franchise_name, owner)
+  ) %>%
+  select(Season = season, Team = team_label, Owner = owner,
+         `Actual W` = actual_w, `Expected W` = expected_w, WOE = woe)
+
+datatable(woe_season_display,
+          options = list(dom = "ftp", pageLength = 15,
+                         order = list(list(5, "desc"))),
+          rownames = FALSE, class = "stripe hover",
+          filter = "top") %>%
+  DT::formatStyle("WOE",
+    color = DT::styleInterval(0, c("#dc3545", "#28a745")),
+    fontWeight = "bold")
+```
+
+## Points Above Weekly Median
+
+*How often does each manager outscore the weekly median? Higher = consistently above average. Regular season only.*
+
+### Overall
+
+```{r}
+p_median <- pts_above_overall %>%
+  mutate(owner = reorder(owner, avg_vs_median)) %>%
+  plot_ly(x = ~avg_vs_median, y = ~owner, type = "bar", orientation = "h",
+          marker = list(color = if_else(
+            pts_above_overall$avg_vs_median[order(pts_above_overall$avg_vs_median)] >= 0,
+            "#28a745", "#dc3545")),
+          text = ~paste0(ifelse(avg_vs_median > 0, "+", ""), avg_vs_median,
+                         " (above ", pct_above_median, "% of weeks)"),
+          textposition = "outside",
+          hoverinfo = "text",
+          hovertext = ~paste0(owner, "<br>Avg vs Median: ",
+                              ifelse(avg_vs_median > 0, "+", ""), avg_vs_median,
+                              "<br>Weeks Above: ", total_above_median,
+                              "<br>Weeks Below: ", total_below_median,
+                              "<br>Games: ", games)) %>%
+  layout(
+    xaxis = list(title = "Avg Points Above/Below Weekly Median"),
+    yaxis = list(title = ""),
+    shapes = list(
+      list(type = "line", x0 = 0, x1 = 0, y0 = -0.5, y1 = 11.5,
+           line = list(color = "#333", width = 1))
+    ),
+    margin = list(l = 140),
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+p_median
+```
+
+### Overall (vs Mean)
+
+```{r}
+p_mean <- pts_above_overall %>%
+  mutate(owner = reorder(owner, avg_vs_mean)) %>%
+  plot_ly(x = ~avg_vs_mean, y = ~owner, type = "bar", orientation = "h",
+          marker = list(color = if_else(
+            pts_above_overall$avg_vs_mean[order(pts_above_overall$avg_vs_mean)] >= 0,
+            "#28a745", "#dc3545")),
+          text = ~paste0(ifelse(avg_vs_mean > 0, "+", ""), avg_vs_mean,
+                         " (above ", pct_above_mean, "% of weeks)"),
+          textposition = "outside",
+          hoverinfo = "text",
+          hovertext = ~paste0(owner, "<br>Avg vs Mean: ",
+                              ifelse(avg_vs_mean > 0, "+", ""), avg_vs_mean,
+                              "<br>Weeks Above: ", total_above_mean,
+                              "<br>Weeks Below: ", total_below_mean)) %>%
+  layout(
+    xaxis = list(title = "Avg Points Above/Below Weekly Mean"),
+    yaxis = list(title = ""),
+    shapes = list(
+      list(type = "line", x0 = 0, x1 = 0, y0 = -0.5, y1 = 11.5,
+           line = list(color = "#333", width = 1))
+    ),
+    margin = list(l = 140),
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+p_mean
+```
+
+### By Season
+
+*Each manager's season-by-season performance vs the weekly median.*
+
+```{r}
+p_median_season <- plot_ly() %>%
+  layout(
+    xaxis = list(title = "Season", dtick = 1),
+    yaxis = list(title = "Avg Points vs Weekly Median"),
+    legend = list(orientation = "h", y = -0.15),
+    hovermode = "closest",
+    shapes = list(
+      list(type = "line", x0 = 2011, x1 = 2025, y0 = 0, y1 = 0,
+           line = list(dash = "dash", color = "#888", width = 1))
+    ),
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+
+for (mgr in owners_list) {
+  mgr_data <- pts_above_by_season %>% filter(owner == mgr) %>% arrange(season)
+  p_median_season <- p_median_season %>%
+    add_trace(data = mgr_data, x = ~season, y = ~avg_vs_median,
+              type = "scatter", mode = "lines+markers",
+              name = mgr,
+              hoverinfo = "text",
+              hovertext = ~paste0(owner, " (", season, ")",
+                                  ifelse(!is.na(franchise_name),
+                                         paste0(" - ", franchise_name), ""),
+                                  "<br>Avg vs Median: ",
+                                  ifelse(avg_vs_median > 0, "+", ""),
+                                  avg_vs_median))
+}
+p_median_season
+```
+
+```{r}
+median_season_table <- pts_above_by_season %>%
+  mutate(
+    team_label = if_else(!is.na(franchise_name), franchise_name, owner)
+  ) %>%
+  select(Season = season, Team = team_label, Owner = owner,
+         `Avg vs Median` = avg_vs_median, `Avg vs Mean` = avg_vs_mean,
+         `Wks Above Med` = weeks_above_median, `Wks Below Med` = weeks_below_median,
+         Games = games)
+
+datatable(median_season_table,
+          options = list(dom = "ftp", pageLength = 15,
+                         order = list(list(3, "desc"))),
+          rownames = FALSE, class = "stripe hover",
+          filter = "top") %>%
+  DT::formatStyle("Avg vs Median",
+    color = DT::styleInterval(0, c("#dc3545", "#28a745")),
+    fontWeight = "bold")
+```
+
+## Scoring Trends by Season
+
+*Regular season averages.*
+
+```{r}
+yearly_avg <- sched %>%
+  filter(is_reg) %>%
+  summarise(avg_pf = round(mean(franchise_score), 1), .by = c(owner, season))
+
+p_trends <- plot_ly(yearly_avg, x = ~season, y = ~avg_pf, color = ~owner,
+                    type = "scatter", mode = "lines+markers",
+                    hoverinfo = "text",
+                    hovertext = ~paste0(owner, " (", season, ")<br>Avg: ", avg_pf)) %>%
+  layout(
+    xaxis = list(title = "Season", dtick = 1),
+    yaxis = list(title = "Avg Points Per Game (Reg Season)"),
+    legend = list(orientation = "h", y = -0.15),
+    hovermode = "closest",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+p_trends
+```

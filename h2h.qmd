@@ -1,0 +1,166 @@
+---
+title: "Head-to-Head"
+---
+
+```{r}
+source("R/data_prep.R")
+
+# Pass data to OJS
+ojs_define(owners_js  = owners_list)
+ojs_define(h2h_js     = h2h)
+
+# Game log for H2H matchups (all games — reg + postseason)
+game_log <- sched %>%
+  select(season, week, owner, franchise_score, opponent, opponent_score,
+         result, margin, is_reg, is_playoff) %>%
+  arrange(season, week)
+
+ojs_define(game_log_js = game_log)
+```
+
+::: {.grid-2}
+```{ojs}
+//| panel: input
+viewof manager1 = Inputs.select(owners_js, {label: "Manager 1", value: "Alex Hanson"})
+```
+
+```{ojs}
+//| panel: input
+viewof manager2 = Inputs.select(owners_js, {label: "Manager 2", value: "Mitch D"})
+```
+:::
+
+```{ojs}
+// Transpose column-major → row-major arrays
+h2h_data = transpose(h2h_js)
+game_data = transpose(game_log_js)
+
+// Filter to their matchups
+record = h2h_data.filter(d => d.owner === manager1 && d.opponent === manager2)[0]
+record2 = h2h_data.filter(d => d.owner === manager2 && d.opponent === manager1)[0]
+games = game_data.filter(d => d.owner === manager1 && d.opponent === manager2)
+```
+
+## ${manager1} vs ${manager2}
+
+*All games (regular season + postseason).*
+
+```{ojs}
+html`<div class="grid-2">
+  <div class="stat-card">
+    <div class="stat-value">${record ? record.wins + '-' + record.losses + (record.ties > 0 ? '-' + record.ties : '') : '—'}</div>
+    <div class="stat-label">${manager1} Record</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">${record ? (record.win_pct * 100).toFixed(1) + '%' : '—'}</div>
+    <div class="stat-label">${manager1} Win%</div>
+  </div>
+</div>`
+```
+
+```{ojs}
+html`<div class="grid-2">
+  <div class="stat-card">
+    <div class="stat-value">${record ? record.avg_pf : '—'}</div>
+    <div class="stat-label">${manager1} Avg PF</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">${record2 ? record2.avg_pf : '—'}</div>
+    <div class="stat-label">${manager2} Avg PF</div>
+  </div>
+</div>`
+```
+
+### Margin Distribution
+
+```{ojs}
+Plot.plot({
+  width: 800,
+  height: 300,
+  x: {label: "Margin (positive = " + manager1 + " win)"},
+  y: {label: "Count"},
+  marks: [
+    Plot.rectY(games, Plot.binX({y: "count"}, {
+      x: "margin",
+      fill: d => d.margin > 0 ? "#28a745" : d.margin < 0 ? "#dc3545" : "#888",
+      thresholds: 10
+    })),
+    Plot.ruleX([0], {stroke: "#888", strokeDasharray: "4,4"})
+  ]
+})
+```
+
+### Game Log
+
+```{ojs}
+Inputs.table(games.map(d => ({
+  Season: d.season,
+  Week: d.week,
+  Type: d.is_reg ? "Reg" : "Post",
+  [manager1]: d.franchise_score,
+  [manager2]: d.opponent_score,
+  "W/L": d.result,
+  Margin: d.margin > 0 ? "+" + d.margin.toFixed(1) : d.margin.toFixed(1)
+})), {
+  rows: 20,
+  sort: "Season",
+  reverse: true
+})
+```
+
+### Season-by-Season
+
+```{ojs}
+{
+  const bySeason = {};
+  games.forEach(g => {
+    const s = g.season;
+    if (!bySeason[s]) bySeason[s] = {season: s, wins: 0, losses: 0, ties: 0, games: 0, margin_sum: 0};
+    bySeason[s].games++;
+    bySeason[s].margin_sum += g.margin;
+    if (g.result === "W") bySeason[s].wins++;
+    else if (g.result === "L") bySeason[s].losses++;
+    else bySeason[s].ties++;
+  });
+  const seasonData = Object.values(bySeason).sort((a,b) => a.season - b.season);
+  return Plot.plot({
+    width: 800,
+    height: 300,
+    x: {label: "Season", tickFormat: "d"},
+    y: {label: "Avg Margin", grid: true},
+    marks: [
+      Plot.barY(seasonData, {
+        x: "season",
+        y: d => d.margin_sum / d.games,
+        fill: d => d.margin_sum >= 0 ? "#28a745" : "#dc3545",
+        tip: true,
+        title: d => `${d.season}: ${d.wins}-${d.losses}${d.ties > 0 ? '-' + d.ties : ''}\nAvg margin: ${d.margin_sum / d.games > 0 ? '+' : ''}${(d.margin_sum / d.games).toFixed(1)}`
+      }),
+      Plot.ruleY([0])
+    ]
+  });
+}
+```
+
+## Full H2H Matrix
+
+All-time wins for each matchup (row manager's wins vs column manager). *Includes regular season and postseason.*
+
+```{ojs}
+{
+  const owners = owners_js.slice().sort();
+  const matrix = owners.map(o1 => {
+    const row = {Manager: o1};
+    owners.forEach(o2 => {
+      if (o1 === o2) { row[o2] = "—"; return; }
+      const rec = h2h_data.find(d => d.owner === o1 && d.opponent === o2);
+      row[o2] = rec ? rec.wins : 0;
+    });
+    return row;
+  });
+  return Inputs.table(matrix, {
+    columns: ["Manager", ...owners],
+    rows: 12
+  });
+}
+```

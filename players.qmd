@@ -1,0 +1,234 @@
+---
+title: "Player Profiles"
+---
+
+```{r}
+#| include: false
+source("R/data_prep.R")
+library(plotly)
+library(DT)
+
+# Write player data to JSON for OJS
+player_json <- list(
+  owners      = owners_list,
+  fav_players = fav_players,
+  top_players = top_players,
+  boom_bust   = player_boom_bust,
+  consistency = player_consistency,
+  loyalty     = player_loyalty,
+  streaming   = streaming,
+  best_games  = best_player_games
+)
+write_json(player_json, "players_data.json", auto_unbox = TRUE)
+```
+
+::: {.callout-note}
+Player data available from **2018-2025** (ESPN API limitation). Headshots from nflverse.
+:::
+
+```{ojs}
+data = FileAttachment("players_data.json").json()
+```
+
+```{ojs}
+viewof selectedOwner = Inputs.select(data.owners, {label: "Select Manager:", value: data.owners[0]})
+```
+
+## Most-Started Players by Position
+
+```{ojs}
+tp = data.top_players.filter(d => d.owner === selectedOwner)
+```
+
+```{ojs}
+{
+  const posOrder = ["QB", "RB", "WR", "TE", "K", "DST"];
+  const sorted = tp.slice().sort((a, b) => posOrder.indexOf(a.pos) - posOrder.indexOf(b.pos));
+  
+  // Build cards with headshots
+  const cards = sorted.map(d => {
+    const imgSrc = d.headshot_url || "https://via.placeholder.com/80?text=" + d.pos;
+    return `
+      <div style="display:inline-block; width:140px; text-align:center; margin:8px; padding:10px; border:1px solid #ddd; border-radius:8px;">
+        <img src="${imgSrc}" width="80" height="80" style="border-radius:50%; object-fit:cover;" onerror="this.src='https://via.placeholder.com/80?text=${d.pos}'">
+        <div style="font-weight:bold; margin-top:6px;">${d.player_name}</div>
+        <div style="color:#666; font-size:0.85em;">${d.pos} - ${d.team}</div>
+        <div style="font-size:0.85em;">${d.starts} starts | ${d.avg_pts} ppg</div>
+        <div style="font-size:0.85em;">${d.total_pts} total pts</div>
+      </div>
+    `;
+  });
+  return html`<div style="display:flex; flex-wrap:wrap; justify-content:center;">${cards.join("")}</div>`;
+}
+```
+
+## Top Single-Game Performances
+
+*Best individual player scores for this manager.*
+
+```{ojs}
+bg = data.best_games.filter(d => d.owner === selectedOwner)
+  .sort((a, b) => b.player_score - a.player_score)
+```
+
+```{ojs}
+Inputs.table(bg.map(d => ({
+  Player: d.player_name,
+  Pos: d.pos,
+  Team: d.team,
+  Season: d.season,
+  Week: d.week,
+  Score: d.player_score,
+  Projected: d.projected_score || "N/A",
+  Slot: d.lineup_slot
+})), {
+  rows: 10,
+  sort: "Score",
+  reverse: true
+})
+```
+
+## Boom/Bust Rates (2018+)
+
+*Boom = 2x projected or more. Bust = 0.5x projected or less. Min 3 starts.*
+
+```{ojs}
+bb = data.boom_bust.filter(d => d.owner === selectedOwner && d.starts >= 5)
+  .sort((a, b) => b.boom_rate - a.boom_rate)
+```
+
+```{ojs}
+{
+  return Plot.plot({
+    width: 800,
+    height: 400,
+    marginBottom: 60,
+    x: {label: "Bust Rate %", grid: true},
+    y: {label: "Boom Rate %", grid: true},
+    marks: [
+      Plot.dot(bb, {
+        x: "bust_rate", y: "boom_rate",
+        r: d => Math.sqrt(d.starts) * 2,
+        fill: d => d.pos === "QB" ? "#e41a1c" : d.pos === "RB" ? "#377eb8" : d.pos === "WR" ? "#4daf4a" : d.pos === "TE" ? "#ff7f00" : "#984ea3",
+        opacity: 0.7,
+        tip: true,
+        title: d => d.player_name + " (" + d.pos + ") - " + d.starts + " starts - Boom: " + d.boom_rate + "% Bust: " + d.bust_rate + "%"
+      }),
+      Plot.ruleX([50], {stroke: "#ccc", strokeDasharray: "3,3"}),
+      Plot.ruleY([50], {stroke: "#ccc", strokeDasharray: "3,3"})
+    ]
+  });
+}
+```
+
+```{ojs}
+Inputs.table(bb.map(d => ({
+  Player: d.player_name,
+  Pos: d.pos,
+  Starts: d.starts,
+  "Avg Pts": d.avg_pts,
+  "Avg Proj": d.avg_proj,
+  "Boom %": d.boom_rate,
+  "Bust %": d.bust_rate
+})), {
+  rows: 15,
+  sort: "Boom %",
+  reverse: true
+})
+```
+
+## Player Consistency
+
+*Lower CV% = more consistent. Min 5 starts.*
+
+```{ojs}
+pc = data.consistency.filter(d => d.owner === selectedOwner)
+  .sort((a, b) => a.cv - b.cv)
+```
+
+```{ojs}
+{
+  const top20 = pc.slice(0, 20);
+  return Plot.plot({
+    width: 800,
+    height: 400,
+    marginLeft: 130,
+    x: {label: "Coefficient of Variation (%)", grid: true},
+    marks: [
+      Plot.barX(top20, {
+        y: "player_name",
+        x: "cv",
+        fill: d => d.pos === "QB" ? "#e41a1c" : d.pos === "RB" ? "#377eb8" : d.pos === "WR" ? "#4daf4a" : "#ff7f00",
+        sort: {y: "x"},
+        tip: true,
+        title: d => d.player_name + " (" + d.pos + ") - " + d.starts + " starts - Avg: " + d.avg_pts + " SD: " + d.std_dev
+      })
+    ]
+  });
+}
+```
+
+## Player Loyalty (Multi-Season Players)
+
+*Players rostered across 2+ seasons by this manager.*
+
+```{ojs}
+loy = data.loyalty.filter(d => d.owner === selectedOwner)
+  .sort((a, b) => b.seasons_rostered - a.seasons_rostered || b.total_starts - a.total_starts)
+```
+
+```{ojs}
+Inputs.table(loy.map(d => ({
+  Player: d.player_name,
+  Pos: d.pos,
+  Seasons: d.seasons_rostered,
+  "Total Starts": d.total_starts,
+  "Avg Pts": d.avg_pts
+})), {
+  rows: 15,
+  sort: "Seasons",
+  reverse: true
+})
+```
+
+## Streaming Success (K / DST / QB)
+
+*One-week rentals: players started exactly once in a season.*
+
+```{ojs}
+str = data.streaming.filter(d => d.owner === selectedOwner)
+```
+
+```{ojs}
+Inputs.table(str.map(d => ({
+  Position: d.pos,
+  "Stream Starts": d.stream_starts,
+  "Avg Points": d.avg_stream_pts
+})), {
+  rows: 5
+})
+```
+
+## All Players Started (2018+)
+
+*Full searchable table of every player started by this manager.*
+
+```{ojs}
+fp = data.fav_players.filter(d => d.owner === selectedOwner)
+  .sort((a, b) => b.starts - a.starts)
+```
+
+```{ojs}
+Inputs.table(fp.map(d => ({
+  Player: d.player_name,
+  Pos: d.pos,
+  Team: d.team,
+  Starts: d.starts,
+  "Avg Pts": d.avg_pts,
+  "Total Pts": d.total_pts
+})), {
+  rows: 20,
+  sort: "Starts",
+  reverse: true
+})
+```

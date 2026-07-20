@@ -1,0 +1,392 @@
+---
+title: "Leaderboards & Records"
+---
+
+```{r}
+source("R/data_prep.R")
+library(plotly)
+library(DT)
+```
+
+## All-Time Standings
+
+*Regular season only. Ties shown separately.*
+
+```{r}
+alltime_display <- alltime_records %>%
+  select(Owner = owner, W = wins, L = losses, T = ties, `Win%` = win_pct,
+         `Avg PF` = avg_pf, `Avg PA` = avg_pa, Margin = avg_margin,
+         `🏆` = titles, `💩` = sackos)
+
+datatable(alltime_display,
+          options = list(dom = "t", pageLength = 12,
+                         order = list(list(4, "desc")),
+                         columnDefs = list(list(className = "dt-center", targets = "_all"))),
+          rownames = FALSE, class = "stripe hover") %>%
+  DT::formatStyle("Win%",
+    backgroundColor = DT::styleInterval(0.5, c("#fce4e4", "#e4fce4")))
+```
+
+## Sacko Leaderboard (12th Place)
+
+```{r}
+sacko_full <- owner_map %>%
+  select(owner) %>%
+  left_join(sacko_counts, by = "owner") %>%
+  mutate(sackos = replace_na(sackos, 0L)) %>%
+  arrange(desc(sackos))
+
+datatable(sacko_full %>% select(Owner = owner, Sackos = sackos),
+          options = list(dom = "t", pageLength = 12,
+                         order = list(list(1, "desc"))),
+          rownames = FALSE, class = "stripe hover") %>%
+  DT::formatStyle("Sackos",
+    backgroundColor = DT::styleInterval(0, c("white", "#fce4e4")),
+    fontWeight = "bold")
+```
+
+## Wins Over Expected
+
+*Regular season only.*
+
+### Overall
+
+```{r}
+woe_display <- woe_alltime %>%
+  select(Owner = owner, `Actual W` = actual_w, `Expected W` = expected_w, WOE = woe)
+
+datatable(woe_display,
+          options = list(dom = "t", pageLength = 12,
+                         order = list(list(3, "desc"))),
+          rownames = FALSE, class = "stripe hover") %>%
+  DT::formatStyle("WOE",
+    color = DT::styleInterval(0, c("#dc3545", "#28a745")),
+    fontWeight = "bold")
+```
+
+### By Season
+
+```{r}
+woe_season_tbl <- woe_by_season %>%
+  mutate(Team = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
+  select(Season = season, Owner = owner, Team, `Actual W` = actual_w,
+         `Expected W` = expected_w, WOE = woe)
+
+datatable(woe_season_tbl,
+          options = list(dom = "ftp", pageLength = 15,
+                         order = list(list(5, "desc"))),
+          rownames = FALSE, class = "stripe hover",
+          filter = "top") %>%
+  DT::formatStyle("WOE",
+    color = DT::styleInterval(0, c("#dc3545", "#28a745")),
+    fontWeight = "bold")
+```
+
+## Scoring Consistency
+
+Lower CV% = more consistent week to week. *Regular season only.*
+
+### Overall
+
+```{r}
+con_display <- consistency %>%
+  arrange(cv) %>%
+  select(Owner = owner, `Avg Score` = avg_score, `Std Dev` = std_dev,
+         Variance = variance, `CV%` = cv)
+
+datatable(con_display,
+          options = list(dom = "t", pageLength = 12, order = list(list(4, "asc"))),
+          rownames = FALSE, class = "stripe hover")
+```
+
+```{r}
+p_box <- sched %>%
+  filter(is_reg) %>%
+  mutate(owner = reorder(owner, franchise_score, FUN = median)) %>%
+  plot_ly(y = ~owner, x = ~franchise_score, type = "box", orientation = "h",
+          marker = list(color = "#e2b714"),
+          line = list(color = "#1a1a2e"),
+          fillcolor = "rgba(226, 183, 20, 0.3)") %>%
+  layout(
+    xaxis = list(title = "Weekly Score (Regular Season)"),
+    yaxis = list(title = ""),
+    margin = list(l = 140),
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+p_box
+```
+
+### By Season (Scatterplot)
+
+```{r}
+p_consist <- consistency_by_season %>%
+  mutate(label = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
+  plot_ly(x = ~avg_score, y = ~std_dev, color = ~owner,
+          type = "scatter", mode = "markers",
+          text = ~paste0(label, " (", season, ")<br>Avg: ", avg_score,
+                         "<br>Std Dev: ", std_dev, "<br>CV%: ", cv),
+          hoverinfo = "text",
+          marker = list(size = 10, opacity = 0.7)) %>%
+  layout(
+    xaxis = list(title = "Avg Score"),
+    yaxis = list(title = "Std Dev (lower = more consistent)"),
+    legend = list(orientation = "h", y = -0.15),
+    hovermode = "closest",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    paper_bgcolor = "rgba(0,0,0,0)"
+  )
+p_consist
+```
+
+## Postseason Success
+
+*All post-regular-season games, including both playoff bracket (seeds 1–6) and sacko bracket (seeds 7–12). Note: 1st and 2nd place teams receive a first-round bye, so top seeds may have fewer total postseason games.*
+
+### Overall Postseason
+
+```{r}
+post_combined <- playoff_berths %>%
+  left_join(postseason_records, by = "owner") %>%
+  left_join(title_counts, by = "owner") %>%
+  left_join(sacko_counts, by = "owner") %>%
+  mutate(titles = replace_na(titles, 0L),
+         sackos = replace_na(sackos, 0L)) %>%
+  arrange(desc(titles), desc(p_win_pct))
+
+post_display <- post_combined %>%
+  select(Owner = owner, Berths = berths, Seasons = seasons, `Berth%` = berth_pct,
+         PW = p_wins, PL = p_losses, `P Win%` = p_win_pct, `🏆` = titles, `💩` = sackos)
+
+datatable(post_display,
+          options = list(dom = "t", pageLength = 12,
+                         order = list(list(7, "desc"))),
+          rownames = FALSE, class = "stripe hover")
+```
+
+### Playoff Success (Seeds 1–6)
+
+Record for teams that finished in the top 6 during regular season.
+
+```{r}
+play_display <- playoff_records %>%
+  left_join(title_counts, by = "owner") %>%
+  mutate(titles = replace_na(titles, 0L)) %>%
+  arrange(desc(titles), desc(p_win_pct)) %>%
+  select(Owner = owner, `P Wins` = p_wins, `P Losses` = p_losses,
+         `P Games` = p_games, `P Win%` = p_win_pct, `🏆` = titles)
+
+datatable(play_display,
+          options = list(dom = "t", pageLength = 12,
+                         order = list(list(4, "desc"))),
+          rownames = FALSE, class = "stripe hover")
+```
+
+### Sacko Success (Seeds 7–12)
+
+Record for teams that finished 7th–12th during regular season.
+
+```{r}
+sacko_disp <- sacko_records %>%
+  left_join(sacko_counts, by = "owner") %>%
+  mutate(sackos = replace_na(sackos, 0L)) %>%
+  arrange(sackos, desc(s_win_pct)) %>%
+  select(Owner = owner, `S Wins` = s_wins, `S Losses` = s_losses,
+         `S Games` = s_games, `S Win%` = s_win_pct, `💩 Sackos` = sackos)
+
+datatable(sacko_disp,
+          options = list(dom = "t", pageLength = 12,
+                         order = list(list(5, "asc"))),
+          rownames = FALSE, class = "stripe hover")
+```
+
+## Close Game Kings
+
+*Regular season only.*
+
+```{r}
+close_display <- close_games %>%
+  left_join(hard_luck, by = "owner") %>%
+  left_join(lucky_wins, by = "owner") %>%
+  select(Owner = owner, `Close W` = close_wins, `Close L` = close_losses,
+         `Close Games` = close_games, `Close W%` = close_win_pct,
+         `140+ Losses` = losses_140plus, `<120 Wins` = wins_under_120)
+
+datatable(close_display,
+          options = list(dom = "t", pageLength = 12,
+                         order = list(list(4, "desc"))),
+          rownames = FALSE, class = "stripe hover")
+```
+
+## Record by Month
+
+*Regular season only. Shows W-L(-T) record and win %.*
+
+```{r}
+month_wide <- monthly_records %>%
+  mutate(cell = paste0(record, " (", if_else(!is.na(win_pct),
+                                             sprintf("%.1f%%", win_pct * 100), "—"), ")")) %>%
+  select(owner, month, cell) %>%
+  pivot_wider(names_from = month, values_from = cell) %>%
+  select(Owner = owner, Sep, Oct, Nov, `Dec+`)
+
+datatable(month_wide,
+          options = list(dom = "t", pageLength = 12),
+          rownames = FALSE, class = "stripe hover")
+```
+
+## Position Averages (2018+)
+
+### Overall
+
+```{r}
+pos_wide <- pos_avgs %>%
+  pivot_wider(names_from = pos, values_from = avg_pts) %>%
+  select(Owner = owner, QB, RB, WR, TE, K, DST) %>%
+  arrange(desc(QB))
+
+datatable(pos_wide,
+          options = list(dom = "t", pageLength = 12),
+          rownames = FALSE, class = "stripe hover")
+```
+
+### By Season (All Managers)
+
+*Find the highest-scoring QB season ever, best WR average, etc.*
+
+```{r}
+pos_yr_display <- pos_avgs_by_season %>%
+  mutate(Team = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
+  select(Season = season, Owner = owner, Team, Position = pos,
+         `Avg Pts` = avg_pts, `Total Pts` = total_pts, Starts = starts)
+
+datatable(pos_yr_display,
+          options = list(dom = "ftp", pageLength = 15,
+                         order = list(list(4, "desc"))),
+          rownames = FALSE, class = "stripe hover",
+          filter = "top")
+```
+
+## Flex Tendencies (2018+)
+
+### Overall
+
+```{r}
+flex_wide <- flex_dist %>%
+  select(owner, pos, pct) %>%
+  pivot_wider(names_from = pos, values_from = pct, values_fill = 0) %>%
+  arrange(desc(WR)) %>%
+  select(Owner = owner, RB, WR, TE)
+
+datatable(flex_wide,
+          options = list(dom = "t", pageLength = 12),
+          rownames = FALSE, class = "stripe hover") %>%
+  DT::formatString(c("RB", "WR", "TE"), suffix = "%")
+```
+
+### By Season
+
+```{r}
+flex_yr_display <- flex_dist_by_season %>%
+  mutate(Team = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
+  select(Season = season, Owner = owner, Team, Position = pos,
+         Starts = n, `%` = pct)
+
+datatable(flex_yr_display,
+          options = list(dom = "ftp", pageLength = 15,
+                         order = list(list(0, "desc"))),
+          rownames = FALSE, class = "stripe hover",
+          filter = "top") %>%
+  DT::formatString("%", suffix = "%")
+```
+
+## Flex Points by Position (2018+)
+
+### Overall
+
+```{r}
+flex_pts_display <- flex_pts %>%
+  select(Owner = owner, Position = pos, Starts = starts,
+         `Avg Pts` = avg_pts, `Total Pts` = total_pts)
+
+datatable(flex_pts_display,
+          options = list(dom = "ftp", pageLength = 15,
+                         order = list(list(4, "desc"))),
+          rownames = FALSE, class = "stripe hover",
+          filter = "top")
+```
+
+### By Season
+
+```{r}
+flex_pts_yr_display <- flex_pts_by_season %>%
+  mutate(Team = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
+  select(Season = season, Owner = owner, Team, Position = pos,
+         Starts = starts, `Avg Pts` = avg_pts, `Total Pts` = total_pts)
+
+datatable(flex_pts_yr_display,
+          options = list(dom = "ftp", pageLength = 15,
+                         order = list(list(5, "desc"))),
+          rownames = FALSE, class = "stripe hover",
+          filter = "top")
+```
+
+## Unique Players Started (2018+)
+
+Most unique players = most roster churn. Fewest = ride or die.
+
+```{r}
+uq_display <- unique_players %>%
+  select(Owner = owner, `Unique Players` = unique_total) %>%
+  arrange(desc(`Unique Players`))
+
+datatable(uq_display,
+          options = list(dom = "t", pageLength = 12),
+          rownames = FALSE, class = "stripe hover")
+```
+
+## Single-Season Records
+
+*Regular season only.*
+
+```{r}
+# Best records
+best_record <- season_records %>%
+  mutate(win_pct = wins / games,
+         Team = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
+  slice_max(win_pct, n = 10) %>%
+  mutate(Record = paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), ""))) %>%
+  select(Owner = owner, Team, Season = season, Record, PPG = avg_pf, WOE = woe, Rank = league_rank)
+
+datatable(best_record,
+          caption = "Top 10 Regular Season Records (by Win%)",
+          options = list(dom = "t", pageLength = 10),
+          rownames = FALSE, class = "stripe hover")
+```
+
+```{r}
+# Highest scoring seasons
+high_scoring <- season_records %>%
+  mutate(Team = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
+  slice_max(avg_pf, n = 10) %>%
+  mutate(Record = paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), ""))) %>%
+  select(Owner = owner, Team, Season = season, PPG = avg_pf, Record, Rank = league_rank)
+
+datatable(high_scoring,
+          caption = "Top 10 Highest Scoring Seasons (PPG)",
+          options = list(dom = "t", pageLength = 10),
+          rownames = FALSE, class = "stripe hover")
+```
+
+```{r}
+# Highest single-week scores
+top_weeks <- sched %>%
+  slice_max(franchise_score, n = 15) %>%
+  select(Owner = owner, Season = season, Week = week, Score = franchise_score,
+         Opponent = opponent, `Opp Score` = opponent_score, Result = result)
+
+datatable(top_weeks,
+          caption = "Top 15 Single-Week Scores (All-Time, Reg + Postseason)",
+          options = list(dom = "t", pageLength = 15),
+          rownames = FALSE, class = "stripe hover")
+```

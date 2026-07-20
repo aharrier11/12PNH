@@ -1,0 +1,57 @@
+name: Update Fantasy League Site
+
+on:
+  # Run every Tuesday at 10am ET (after MNF scores are final)
+  schedule:
+    - cron: '0 14 * * 2'  # 14:00 UTC = 10:00 AM ET
+
+  # Also allow manual trigger
+  workflow_dispatch:
+
+  # Rebuild on pushes to main
+  push:
+    branches: [main]
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v4
+
+    - name: Setup R
+      uses: r-lib/actions/setup-r@v2
+      with:
+        r-version: '4.3.3'
+
+    - name: Install R packages
+      uses: r-lib/actions/setup-r-dependencies@v2
+      with:
+        packages: |
+          any::dplyr
+          any::tidyr
+          any::plotly
+          any::DT
+          any::ffscrapr
+          any::htmltools
+
+    - name: Setup Quarto
+      uses: quarto-dev/quarto-actions/setup@v2
+
+    - name: Pull latest ESPN data
+      env:
+        ESPN_SWID: ${{ secrets.ESPN_SWID }}
+        ESPN_S2: ${{ secrets.ESPN_S2 }}
+        LEAGUE_ID: ${{ secrets.LEAGUE_ID }}
+      run: |
+        Rscript R/update_data.R
+
+    - name: Render Quarto site
+      run: quarto render
+
+    - name: Deploy to GitHub Pages
+      uses: peaceiris/actions-gh-pages@v3
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./docs

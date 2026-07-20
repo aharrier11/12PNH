@@ -1,0 +1,187 @@
+---
+title: "Season Explorer"
+---
+
+```{r}
+source("R/data_prep.R")
+library(DT)
+
+seasons_list <- sort(unique(sched$season), decreasing = TRUE)
+
+# Season-level data — standings already has franchise_name, so rename to avoid collision
+season_standings <- standings %>%
+  left_join(
+    d$franchises %>% select(franchise_id, fran_name = franchise_name, season),
+    by = c("franchise_id", "season")
+  ) %>%
+  mutate(team_name = coalesce(fran_name, franchise_name)) %>%
+  select(season, owner, team_name, league_rank, h2h_wins, h2h_losses,
+         points_for, points_against, made_playoffs)
+
+# Weekly scores
+weekly <- sched %>%
+  select(season, week, owner, franchise_score, opponent, opponent_score,
+         result, margin, week_rank, is_reg, is_playoff)
+
+# Weekly WOE per season
+season_woe <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    woe = round(sum(actual_win) - sum(expected_win), 1),
+    .by = c(owner, season)
+  )
+
+ojs_define(seasons_js     = seasons_list)
+ojs_define(standings_js   = season_standings)
+ojs_define(weekly_js      = weekly)
+ojs_define(season_woe_js  = season_woe)
+ojs_define(champions_js   = champions)
+ojs_define(sackos_js      = sackos)
+```
+
+```{ojs}
+//| panel: input
+viewof selectedSeason = Inputs.select(seasons_js, {label: "Select Season", value: seasons_js[0]})
+```
+
+```{ojs}
+// Transpose column-major → row-major arrays
+all_standings = transpose(standings_js)
+all_weekly    = transpose(weekly_js)
+all_woe       = transpose(season_woe_js)
+all_champs    = transpose(champions_js)
+all_sackos    = transpose(sackos_js)
+
+stand = all_standings.filter(d => d.season === selectedSeason).sort((a, b) => a.league_rank - b.league_rank)
+weeks = all_weekly.filter(d => d.season === selectedSeason)
+woe   = all_woe.filter(d => d.season === selectedSeason)
+champ = all_champs.filter(d => d.season === selectedSeason)
+sacko = all_sackos.filter(d => d.season === selectedSeason)
+```
+
+```{ojs}
+html`<div class="manager-header">
+  <h2 style="margin-bottom:0.3em">${selectedSeason} Season</h2>
+  <div style="font-size:1.2em; color: var(--accent)">
+    🏆 Champion: ${champ.length > 0 ? champ[0].owner + ' (' + champ[0].team_name + ')' : 'N/A'}
+  </div>
+  <div style="font-size:1.0em; color: #dc3545; margin-top: 0.3em">
+    💩 Sacko: ${sacko.length > 0 ? sacko[0].owner + ' (' + sacko[0].team_name + ')' : 'N/A'}
+  </div>
+</div>`
+```
+
+## Final Standings
+
+*Regular season record. Team name shown.*
+
+```{ojs}
+Inputs.table(stand.map(d => ({
+  Rank: d.league_rank,
+  Team: d.team_name || d.owner,
+  Owner: d.owner,
+  Record: d.h2h_wins + "-" + d.h2h_losses,
+  PF: d.points_for ? d.points_for.toFixed(1) : "—",
+  PA: d.points_against ? d.points_against.toFixed(1) : "—",
+  Status: d.league_rank <= 6 ? "✅ Playoffs" : d.league_rank === 12 ? "💩 Sacko" : "—"
+})), {
+  columns: ["Rank", "Team", "Owner", "Record", "PF", "PA", "Status"],
+  rows: 12,
+  sort: "Rank"
+})
+```
+
+## Points For
+
+```{ojs}
+Plot.plot({
+  width: 900,
+  height: 400,
+  marginLeft: 140,
+  x: {label: "Points For (Regular Season)"},
+  y: {label: ""},
+  marks: [
+    Plot.barX(stand.sort((a,b) => a.points_for - b.points_for), {
+      y: d => d.team_name || d.owner,
+      x: "points_for",
+      fill: d => d.made_playoffs ? "#28a745" : "#dc3545",
+      tip: true,
+      title: d => `${d.team_name || d.owner} (${d.owner})\nPF: ${d.points_for ? d.points_for.toFixed(1) : '—'}`
+    })
+  ]
+})
+```
+
+## Wins Over Expected
+
+*Regular season only.*
+
+```{ojs}
+Plot.plot({
+  width: 900,
+  height: 400,
+  marginLeft: 140,
+  x: {label: "Wins Over Expected"},
+  y: {label: ""},
+  marks: [
+    Plot.barX(woe.sort((a,b) => a.woe - b.woe), {
+      y: "owner",
+      x: "woe",
+      fill: d => d.woe >= 0 ? "#28a745" : "#dc3545",
+      tip: true,
+      title: d => `${d.owner}: ${d.woe > 0 ? '+' : ''}${d.woe}`
+    }),
+    Plot.ruleX([0])
+  ]
+})
+```
+
+## Weekly Scores
+
+*All weeks shown. Regular season and postseason.*
+
+```{ojs}
+Plot.plot({
+  width: 900,
+  height: 400,
+  marginBottom: 40,
+  x: {label: "Week"},
+  y: {label: "Score", grid: true},
+  color: {legend: true},
+  marks: [
+    Plot.line(weeks.filter(d => d.is_reg), {
+      x: "week", y: "franchise_score",
+      stroke: "owner",
+      strokeWidth: 1.5,
+      curve: "monotone-x"
+    }),
+    Plot.dot(weeks, {
+      x: "week", y: "franchise_score",
+      stroke: "owner",
+      fill: "owner",
+      r: 3,
+      tip: true,
+      title: d => `${d.owner} Wk ${d.week}${d.is_playoff ? ' (Post)' : ''}\nScore: ${d.franchise_score}\nvs ${d.opponent}: ${d.opponent_score}\n${d.result} (${d.margin > 0 ? '+' : ''}${d.margin.toFixed(1)})`
+    })
+  ]
+})
+```
+
+## Full Results Table
+
+```{ojs}
+Inputs.table(weeks.map(d => ({
+  Week: d.week,
+  Type: d.is_reg ? "Reg" : "Post",
+  Owner: d.owner,
+  Score: d.franchise_score,
+  Opponent: d.opponent,
+  "Opp Score": d.opponent_score,
+  "W/L": d.result,
+  Margin: d.margin > 0 ? "+" + d.margin.toFixed(1) : d.margin.toFixed(1),
+  Rank: d.week_rank
+})), {
+  rows: 15,
+  sort: "Week"
+})
+```

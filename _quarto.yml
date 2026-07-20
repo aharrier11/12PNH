@@ -1,0 +1,45 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "12 Pimps No Hoes — League History & Analytics"
+  navbar:
+    background: "#1a1a2e"
+    foreground: "#e0e0e0"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: managers.qmd
+        text: Manager Profiles
+      - href: records.qmd
+        text: Leaderboards
+      - href: h2h.qmd
+        text: Head-to-Head
+      - href: seasons.qmd
+        text: Season Explorer
+      - href: players.qmd
+        text: Player Profiles
+      - href: draft.qmd
+        text: Draft Analysis
+      - href: nfl_teams.qmd
+        text: NFL Teams
+      - href: scatter.qmd
+        text: Points Scatter
+
+format:
+  html:
+    theme:
+      light: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    page-layout: full
+    fig-width: 10
+    fig-height: 6
+
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: auto

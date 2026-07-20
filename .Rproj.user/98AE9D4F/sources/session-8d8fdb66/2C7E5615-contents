@@ -1,0 +1,533 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Shared data prep — sourced by each .qmd page
+# ══════════════════════════════════════════════════════════════════════════════
+
+library(dplyr)
+library(tidyr)
+
+d <- readRDS("data/all_seasons_combined.rds")
+
+# ── Owner mapping ────────────────────────────────────────────────────────────
+owner_map <- tibble(
+  franchise_id = 1:12,
+  owner = c("Alex Hanson", "Brian J", "Devon Moloney", "Andrew Sentkowski",
+            "Drew Harry", "Jordan Chart", "Tyler Merlo", "Mitch D",
+            "Jacob Sindberg", "James Merlo", "David Serkowski", "Brandon Buchman")
+)
+
+owners_list <- sort(owner_map$owner)
+
+# ── Schedule with owners ─────────────────────────────────────────────────────
+sched <- d$schedule %>%
+  left_join(owner_map, by = "franchise_id") %>%
+  left_join(owner_map %>% rename(opponent_id = franchise_id, opponent = owner),
+            by = "opponent_id")
+
+# Regular season cutoffs
+sched <- sched %>%
+  mutate(
+    reg_end = if_else(season >= 2021, 14L, 13L),
+    is_reg  = week <= reg_end,
+    is_playoff = week > reg_end,
+    n_teams = n(), .by = c(season, week)
+  )
+
+# Weekly rank and expected wins
+sched <- sched %>%
+  mutate(
+    week_rank    = rank(-franchise_score, ties.method = "average"),
+    expected_win = (n_teams - week_rank) / (n_teams - 1),
+    actual_win   = case_when(result == "W" ~ 1, result == "T" ~ 0.5, TRUE ~ 0),
+    margin       = franchise_score - opponent_score,
+    .by = c(season, week)
+  )
+
+# Weekly median
+sched <- sched %>%
+  mutate(weekly_median = median(franchise_score), .by = c(season, week)) %>%
+  mutate(vs_median = franchise_score - weekly_median)
+
+# Month approximation
+sched <- sched %>%
+  mutate(month = case_when(
+    week <= 4  ~ "Sep",
+    week <= 8  ~ "Oct",
+    week <= 12 ~ "Nov",
+    TRUE       ~ "Dec+"
+  ))
+
+# ── Helper: sanitize strings for JSON (strips backslashes, control chars) ────
+sanitize_json <- function(df) {
+  df %>% mutate(across(where(is.character), ~{
+    x <- gsub("\\\\", "/", .x)           # backslash → forward slash
+    x <- gsub("[\x00-\x1f\x7f]", "", x)  # strip control characters
+    x
+  }))
+}
+
+# ── Franchise names by season ────────────────────────────────────────────────
+franchise_names <- d$franchises %>%
+  select(franchise_id, franchise_name, season) %>%
+  left_join(owner_map, by = "franchise_id") %>%
+  sanitize_json()
+
+# ── Standings with owners ────────────────────────────────────────────────────
+standings <- d$standings %>%
+  left_join(owner_map, by = "franchise_id") %>%
+  mutate(made_playoffs = league_rank <= 6) %>%
+  sanitize_json()
+
+# ── Championship history ─────────────────────────────────────────────────────
+# Note: standings already has franchise_name from d$standings, so joining
+# d$franchises creates .x/.y suffixes — we want the franchises version (.y)
+champions <- standings %>%
+  filter(league_rank == 1) %>%
+  left_join(
+    d$franchises %>% select(franchise_id, fran_name = franchise_name, season),
+    by = c("franchise_id", "season")
+  ) %>%
+  mutate(team_name = coalesce(fran_name, franchise_name)) %>%
+  select(season, owner, team_name, h2h_wins, h2h_losses, points_for) %>%
+  arrange(season)
+
+title_counts <- champions %>% count(owner, name = "titles") %>% arrange(desc(titles))
+
+# ── Sacko history (12th place) ───────────────────────────────────────────────
+sackos <- standings %>%
+  filter(league_rank == 12) %>%
+  left_join(
+    d$franchises %>% select(franchise_id, fran_name = franchise_name, season),
+    by = c("franchise_id", "season")
+  ) %>%
+  mutate(team_name = coalesce(fran_name, franchise_name)) %>%
+  select(season, owner, team_name, h2h_wins, h2h_losses, points_for) %>%
+  arrange(season)
+
+sacko_counts <- sackos %>% count(owner, name = "sackos") %>% arrange(desc(sackos))
+
+# ── All-time records (Regular Season Only) ───────────────────────────────────
+# NOTE: Wins count only outright wins (W). Ties shown separately.
+alltime_records <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    wins   = sum(result == "W"),
+    losses = sum(result == "L"),
+    ties   = sum(result == "T"),
+    games  = n(),
+    pf     = sum(franchise_score),
+    pa     = sum(opponent_score),
+    .by = owner
+  ) %>%
+  mutate(
+    win_pct    = round(wins / games, 3),
+    avg_pf     = round(pf / games, 1),
+    avg_pa     = round(pa / games, 1),
+    avg_margin = round((pf - pa) / games, 1)
+  ) %>%
+  left_join(title_counts, by = "owner") %>%
+  left_join(sacko_counts, by = "owner") %>%
+  mutate(
+    titles = replace_na(titles, 0L),
+    sackos = replace_na(sackos, 0L)
+  ) %>%
+  arrange(desc(win_pct))
+
+# ── All-time records (Overall including Postseason) ──────────────────────────
+alltime_overall <- sched %>%
+  summarise(
+    wins   = sum(result == "W"),
+    losses = sum(result == "L"),
+    ties   = sum(result == "T"),
+    games  = n(),
+    pf     = sum(franchise_score),
+    pa     = sum(opponent_score),
+    .by = owner
+  ) %>%
+  mutate(
+    win_pct    = round(wins / games, 3),
+    avg_pf     = round(pf / games, 1),
+    avg_pa     = round(pa / games, 1),
+    avg_margin = round((pf - pa) / games, 1)
+  ) %>%
+  arrange(desc(win_pct))
+
+# ── Season records (Regular Season) ─────────────────────────────────────────
+season_records <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    wins       = sum(result == "W"),
+    losses     = sum(result == "L"),
+    ties       = sum(result == "T"),
+    games      = n(),
+    pf         = sum(franchise_score),
+    pa         = sum(opponent_score),
+    avg_pf     = round(mean(franchise_score), 1),
+    avg_pa     = round(mean(opponent_score), 1),
+    margin     = round(mean(margin), 1),
+    std_dev    = round(sd(franchise_score), 1),
+    woe        = round(sum(actual_win) - sum(expected_win), 1),
+    avg_vs_med = round(mean(vs_median), 1),
+    .by = c(owner, season)
+  ) %>%
+  left_join(
+    standings %>% select(owner, season, league_rank, made_playoffs),
+    by = c("owner", "season")
+  ) %>%
+  left_join(
+    franchise_names %>% select(owner, season, franchise_name),
+    by = c("owner", "season")
+  ) %>%
+  arrange(owner, season)
+
+# ── Wins over expected all-time (Regular Season) ────────────────────────────
+woe_alltime <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    actual_w   = sum(result == "W") + 0.5 * sum(result == "T"),
+    expected_w = round(sum(expected_win), 1),
+    woe        = round(sum(actual_win) - sum(expected_win), 1),
+    .by = owner
+  ) %>%
+  arrange(desc(woe))
+
+# ── Wins over expected by season ─────────────────────────────────────────────
+woe_by_season <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    actual_w   = sum(result == "W") + 0.5 * sum(result == "T"),
+    expected_w = round(sum(expected_win), 1),
+    woe        = round(sum(actual_win) - sum(expected_win), 1),
+    .by = c(owner, season)
+  ) %>%
+  left_join(
+    franchise_names %>% select(owner, season, franchise_name),
+    by = c("owner", "season")
+  ) %>%
+  arrange(season, desc(woe))
+
+# ── Postseason records (ALL post-reg-season games) ───────────────────────────
+# This includes both "playoff" bracket (teams ranked 1-6) and
+# "sacko" bracket (teams ranked 7-12)
+
+# First, figure out each team's regular season rank for each year
+team_ranks <- standings %>%
+  select(owner, season, league_rank)
+
+postseason_sched <- sched %>%
+  filter(is_playoff) %>%
+  left_join(team_ranks, by = c("owner", "season"))
+
+# Playoff berths (top 6 = playoffs, bottom 6 = sacko bracket)
+playoff_berths <- standings %>%
+  summarise(
+    berths  = sum(made_playoffs),
+    seasons = n(),
+    berth_pct = round(sum(made_playoffs) / n() * 100, 1),
+    .by = owner
+  )
+
+# Overall postseason records (all post-reg-season games)
+postseason_records <- sched %>%
+  filter(is_playoff) %>%
+  summarise(
+    p_wins    = sum(result == "W"),
+    p_losses  = sum(result == "L"),
+    p_games   = n(),
+    p_win_pct = round(sum(result == "W") / n(), 3),
+    .by = owner
+  ) %>%
+  arrange(desc(p_win_pct))
+
+# Ensure all owners appear (some may have 0 postseason games)
+postseason_records <- owner_map %>%
+  select(owner) %>%
+  left_join(postseason_records, by = "owner") %>%
+  mutate(across(c(p_wins, p_losses, p_games), ~replace_na(.x, 0L)),
+         p_win_pct = if_else(p_games > 0, round(p_wins / p_games, 3), NA_real_))
+
+# "Playoff" bracket only — teams that finished 1-6 in reg season
+playoff_records <- postseason_sched %>%
+  filter(league_rank <= 6) %>%
+  summarise(
+    p_wins    = sum(result == "W"),
+    p_losses  = sum(result == "L"),
+    p_games   = n(),
+    p_win_pct = round(sum(result == "W") / n(), 3),
+    .by = owner
+  ) %>%
+  arrange(desc(p_win_pct))
+
+# Ensure all owners appear
+playoff_records <- owner_map %>%
+  select(owner) %>%
+  left_join(playoff_records, by = "owner") %>%
+  mutate(across(c(p_wins, p_losses, p_games), ~replace_na(.x, 0L)),
+         p_win_pct = if_else(p_games > 0, round(p_wins / p_games, 3), NA_real_))
+
+# "Sacko" bracket — teams that finished 7-12
+sacko_records <- postseason_sched %>%
+  filter(league_rank >= 7) %>%
+  summarise(
+    s_wins    = sum(result == "W"),
+    s_losses  = sum(result == "L"),
+    s_games   = n(),
+    s_win_pct = round(sum(result == "W") / n(), 3),
+    .by = owner
+  ) %>%
+  arrange(desc(s_win_pct))
+
+# Ensure all owners appear
+sacko_records <- owner_map %>%
+  select(owner) %>%
+  left_join(sacko_records, by = "owner") %>%
+  mutate(across(c(s_wins, s_losses, s_games), ~replace_na(.x, 0L)),
+         s_win_pct = if_else(s_games > 0, round(s_wins / s_games, 3), NA_real_))
+
+# ── Head-to-head (All games) ────────────────────────────────────────────────
+h2h <- sched %>%
+  summarise(
+    wins   = sum(result == "W"),
+    losses = sum(result == "L"),
+    ties   = sum(result == "T"),
+    games  = n(),
+    avg_pf = round(mean(franchise_score), 1),
+    avg_pa = round(mean(opponent_score), 1),
+    avg_margin = round(mean(margin), 1),
+    .by = c(owner, opponent)
+  ) %>%
+  mutate(win_pct = round(wins / games, 3))
+
+# ── Close games & outliers (Regular Season) ──────────────────────────────────
+close_games <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    close_wins   = sum(result == "W" & abs(margin) <= 12),
+    close_losses = sum(result == "L" & abs(margin) <= 12),
+    close_games  = sum(abs(margin) <= 12),
+    .by = owner
+  ) %>%
+  mutate(
+    close_win_pct = if_else(close_games > 0,
+                            round(close_wins / close_games, 3), NA_real_)
+  ) %>%
+  arrange(desc(close_win_pct))
+
+hard_luck <- sched %>%
+  filter(is_reg, result == "L", franchise_score >= 140) %>%
+  count(owner, name = "losses_140plus") %>%
+  arrange(desc(losses_140plus))
+
+# Ensure all owners present
+hard_luck <- owner_map %>%
+  select(owner) %>%
+  left_join(hard_luck, by = "owner") %>%
+  mutate(losses_140plus = replace_na(losses_140plus, 0L))
+
+lucky_wins <- sched %>%
+  filter(is_reg, result == "W", franchise_score < 120) %>%
+  count(owner, name = "wins_under_120") %>%
+  arrange(desc(wins_under_120))
+
+# Ensure all owners present
+lucky_wins <- owner_map %>%
+  select(owner) %>%
+  left_join(lucky_wins, by = "owner") %>%
+  mutate(wins_under_120 = replace_na(wins_under_120, 0L))
+
+# ── Monthly records (Regular Season) — show W-L record AND % ────────────────
+monthly_records <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    wins    = sum(result == "W"),
+    losses  = sum(result == "L"),
+    ties    = sum(result == "T"),
+    games   = n(),
+    .by = c(owner, month)
+  ) %>%
+  mutate(
+    win_pct = if_else(games > 0, round(wins / games, 3), NA_real_),
+    record  = paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), ""))
+  )
+
+# Ensure every owner has every month (even if 0 games somehow)
+all_owner_months <- expand_grid(owner = owners_list, month = c("Sep", "Oct", "Nov", "Dec+"))
+monthly_records <- all_owner_months %>%
+  left_join(monthly_records, by = c("owner", "month")) %>%
+  mutate(
+    across(c(wins, losses, ties, games), ~replace_na(.x, 0L)),
+    win_pct = if_else(games > 0, round(wins / games, 3), NA_real_),
+    record  = if_else(games > 0, paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), "")), "—")
+  )
+
+# ── Scoring consistency (Regular Season) ─────────────────────────────────────
+consistency <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    avg_score = round(mean(franchise_score), 1),
+    std_dev   = round(sd(franchise_score), 1),
+    variance  = round(var(franchise_score), 1),
+    cv        = round(sd(franchise_score) / mean(franchise_score) * 100, 1),
+    .by = owner
+  ) %>%
+  arrange(std_dev)
+
+# ── Scoring consistency by season ────────────────────────────────────────────
+consistency_by_season <- sched %>%
+  filter(is_reg) %>%
+  summarise(
+    avg_score = round(mean(franchise_score), 1),
+    std_dev   = round(sd(franchise_score), 1),
+    cv        = round(sd(franchise_score) / mean(franchise_score) * 100, 1),
+    .by = c(owner, season)
+  ) %>%
+  left_join(
+    franchise_names %>% select(owner, season, franchise_name),
+    by = c("owner", "season")
+  )
+
+# ── Starters data (2018+) ───────────────────────────────────────────────────
+if (!is.null(d$starters)) {
+  starters <- d$starters %>%
+    left_join(owner_map, by = "franchise_id") %>%
+    sanitize_json()
+
+  active_starters <- starters %>%
+    filter(!lineup_slot %in% c("BE", "IR"))
+
+  # Favorite players by position
+  fav_players <- active_starters %>%
+    summarise(
+      starts   = n(),
+      avg_pts  = round(mean(player_score, na.rm = TRUE), 1),
+      total_pts = round(sum(player_score, na.rm = TRUE), 1),
+      .by = c(owner, player_name, pos, team)
+    )
+
+  # Top player per owner per position
+  top_players <- fav_players %>%
+    slice_max(starts, n = 1, by = c(owner, pos), with_ties = FALSE)
+
+  # Favorite NFL teams
+  fav_teams <- active_starters %>%
+    summarise(
+      starts  = n(),
+      avg_pts = round(mean(player_score, na.rm = TRUE), 1),
+      .by = c(owner, team)
+    ) %>%
+    slice_max(starts, n = 5, by = owner, with_ties = FALSE)
+
+  # Flex distribution (overall)
+  flex_dist <- active_starters %>%
+    filter(lineup_slot == "RB/WR/TE") %>%
+    count(owner, pos) %>%
+    mutate(pct = round(n / sum(n) * 100, 1), .by = owner)
+
+  # Flex distribution by season
+  flex_dist_by_season <- active_starters %>%
+    filter(lineup_slot == "RB/WR/TE") %>%
+    count(owner, season, pos) %>%
+    mutate(pct = round(n / sum(n) * 100, 1), .by = c(owner, season)) %>%
+    left_join(
+      franchise_names %>% select(owner, season, franchise_name),
+      by = c("owner", "season")
+    )
+
+  # Flex points by position (overall)
+  flex_pts <- active_starters %>%
+    filter(lineup_slot == "RB/WR/TE") %>%
+    summarise(
+      starts   = n(),
+      avg_pts  = round(mean(player_score, na.rm = TRUE), 1),
+      total_pts = round(sum(player_score, na.rm = TRUE), 1),
+      .by = c(owner, pos)
+    )
+
+  # Flex points by position and season
+  flex_pts_by_season <- active_starters %>%
+    filter(lineup_slot == "RB/WR/TE") %>%
+    summarise(
+      starts   = n(),
+      avg_pts  = round(mean(player_score, na.rm = TRUE), 1),
+      total_pts = round(sum(player_score, na.rm = TRUE), 1),
+      .by = c(owner, season, pos)
+    ) %>%
+    left_join(
+      franchise_names %>% select(owner, season, franchise_name),
+      by = c("owner", "season")
+    )
+
+  # Avg points by position (overall)
+  pos_avgs <- active_starters %>%
+    filter(pos %in% c("QB", "RB", "WR", "TE", "K", "DST")) %>%
+    summarise(
+      avg_pts = round(mean(player_score, na.rm = TRUE), 1),
+      .by = c(owner, pos)
+    )
+
+  # Avg points by position BY SEASON (for "highest QB season ever" etc.)
+  pos_avgs_by_season <- active_starters %>%
+    filter(pos %in% c("QB", "RB", "WR", "TE", "K", "DST")) %>%
+    summarise(
+      avg_pts    = round(mean(player_score, na.rm = TRUE), 1),
+      total_pts  = round(sum(player_score, na.rm = TRUE), 1),
+      starts     = n(),
+      .by = c(owner, season, pos)
+    ) %>%
+    left_join(
+      franchise_names %>% select(owner, season, franchise_name),
+      by = c("owner", "season")
+    )
+
+  # Points vs projected
+  pts_vs_proj <- active_starters %>%
+    filter(!is.na(projected_score)) %>%
+    mutate(vs_proj = player_score - projected_score) %>%
+    summarise(
+      avg_vs_proj = round(mean(vs_proj), 2),
+      .by = c(owner, season)
+    )
+
+  pts_vs_proj_pos <- active_starters %>%
+    filter(!is.na(projected_score), pos %in% c("QB", "RB", "WR", "TE")) %>%
+    mutate(vs_proj = player_score - projected_score) %>%
+    summarise(
+      avg_vs_proj = round(mean(vs_proj), 2),
+      .by = c(owner, pos)
+    )
+
+  # Unique players started
+  unique_players <- active_starters %>%
+    summarise(
+      unique_total = n_distinct(player_id),
+      .by = owner
+    ) %>%
+    arrange(desc(unique_total))
+
+  unique_players_yr <- active_starters %>%
+    summarise(
+      unique = n_distinct(player_id),
+      .by = c(owner, season)
+    )
+} else {
+  # Fallback empty frames if no starters data
+  active_starters <- tibble()
+  top_players <- tibble(owner = character(), player_name = character(), pos = character(),
+                        team = character(), starts = integer(), avg_pts = double(), total_pts = double())
+  fav_teams <- tibble(owner = character(), team = character(), starts = integer(), avg_pts = double())
+  flex_dist <- tibble(owner = character(), pos = character(), n = integer(), pct = double())
+  flex_dist_by_season <- tibble(owner = character(), season = integer(), pos = character(),
+                                 n = integer(), pct = double(), franchise_name = character())
+  flex_pts <- tibble(owner = character(), pos = character(), starts = integer(),
+                     avg_pts = double(), total_pts = double())
+  flex_pts_by_season <- tibble(owner = character(), season = integer(), pos = character(),
+                                starts = integer(), avg_pts = double(), total_pts = double(),
+                                franchise_name = character())
+  pos_avgs <- tibble(owner = character(), pos = character(), avg_pts = double())
+  pos_avgs_by_season <- tibble(owner = character(), season = integer(), pos = character(),
+                                avg_pts = double(), total_pts = double(), starts = integer(),
+                                franchise_name = character())
+  pts_vs_proj <- tibble(owner = character(), season = integer(), avg_vs_proj = double())
+  pts_vs_proj_pos <- tibble(owner = character(), pos = character(), avg_vs_proj = double())
+  unique_players <- tibble(owner = character(), unique_total = integer())
+  unique_players_yr <- tibble(owner = character(), season = integer(), unique = integer())
+}

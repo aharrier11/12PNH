@@ -1,0 +1,215 @@
+---
+title: "NFL Teams"
+---
+
+```{r}
+#| include: false
+source("R/data_prep.R")
+library(plotly)
+library(DT)
+
+# Write NFL team data to JSON
+nfl_teams_json <- list(
+  owners       = owners_list,
+  team_usage   = nfl_team_usage,
+  conf_leanings = if (exists("conf_leanings")) conf_leanings else NULL,
+  div_leanings  = if (exists("div_leanings")) div_leanings else NULL,
+  team_diversity = team_diversity
+)
+write_json(nfl_teams_json, "nfl_teams_data.json", auto_unbox = TRUE)
+```
+
+```{ojs}
+tdata = FileAttachment("nfl_teams_data.json").json()
+```
+
+```{ojs}
+viewof selectedOwner = Inputs.select(tdata.owners, {label: "Select Manager:", value: tdata.owners[0]})
+```
+
+## Most-Started NFL Teams
+
+*Which NFL franchises has this manager relied on most? Logos from nflverse.*
+
+```{ojs}
+tu = tdata.team_usage.filter(d => d.owner === selectedOwner)
+  .sort((a, b) => b.starts - a.starts)
+```
+
+```{ojs}
+{
+  const top15 = tu.slice(0, 15);
+  const cards = top15.map(d => {
+    const logoUrl = d.team_logo_espn || "https://via.placeholder.com/60?text=" + d.team;
+    const bgColor = d.team_color || "#333";
+    return `
+      <div style="display:inline-block; width:130px; text-align:center; margin:6px; padding:8px; border-radius:8px; border:2px solid ${bgColor};">
+        <img src="${logoUrl}" width="60" height="60" style="object-fit:contain;" onerror="this.src='https://via.placeholder.com/60?text=${d.team}'">
+        <div style="font-weight:bold; margin-top:4px;">${d.team}</div>
+        <div style="font-size:0.8em; color:#666;">${d.team_name || ''}</div>
+        <div style="font-size:0.85em;">${d.starts} starts</div>
+        <div style="font-size:0.85em;">${d.avg_pts} ppg</div>
+        <div style="font-size:0.8em; color:#888;">${d.unique_players} players</div>
+      </div>
+    `;
+  });
+  return html`<div style="display:flex; flex-wrap:wrap; justify-content:center;">${cards.join("")}</div>`;
+}
+```
+
+## Points Production by NFL Team
+
+```{ojs}
+{
+  const top20 = tu.slice(0, 20);
+  return Plot.plot({
+    width: 800,
+    height: 500,
+    marginLeft: 50,
+    x: {label: "Total Points Produced"},
+    y: {label: ""},
+    marks: [
+      Plot.barX(top20, {
+        y: "team",
+        x: "total_pts",
+        fill: d => d.team_color || "#4682b4",
+        sort: {y: "-x"},
+        tip: true,
+        title: d => d.team + " (" + (d.team_name || "") + ") - " + d.starts + " starts - " + d.total_pts + " total pts - " + d.avg_pts + " ppg - " + d.unique_players + " players"
+      })
+    ]
+  });
+}
+```
+
+## Efficiency by NFL Team
+
+*Average points per start — which teams produced best per-start value?*
+
+```{ojs}
+{
+  const minStarts = tu.filter(d => d.starts >= 10);
+  return Plot.plot({
+    width: 800,
+    height: 400,
+    x: {label: "Starts"},
+    y: {label: "Avg Points Per Start", grid: true},
+    marks: [
+      Plot.dot(minStarts, {
+        x: "starts", y: "avg_pts",
+        fill: d => d.team_color || "#4682b4",
+        r: d => Math.sqrt(d.total_pts) / 3,
+        stroke: "#333",
+        strokeWidth: 0.5,
+        tip: true,
+        title: d => d.team + " - " + d.starts + " starts - " + d.avg_pts + " ppg - " + d.unique_players + " unique players"
+      }),
+      Plot.text(minStarts, {
+        x: "starts", y: "avg_pts", text: "team",
+        fontSize: 10, dy: -12
+      })
+    ]
+  });
+}
+```
+
+## Conference Leanings
+
+```{ojs}
+cl = tdata.conf_leanings ? tdata.conf_leanings.filter(d => d.owner === selectedOwner) : []
+```
+
+```{ojs}
+{
+  if (cl.length === 0) return html`<p>No conference data available.</p>`;
+  return Plot.plot({
+    width: 400,
+    height: 200,
+    x: {label: ""},
+    y: {label: "% of Starts", grid: true},
+    marks: [
+      Plot.barY(cl, {
+        x: "team_conf", y: "pct",
+        fill: d => d.team_conf === "AFC" ? "#013369" : "#D50A0A",
+        tip: true,
+        title: d => d.team_conf + ": " + d.starts + " starts (" + d.pct + "%)"
+      })
+    ]
+  });
+}
+```
+
+## Division Breakdown
+
+```{ojs}
+dl = tdata.div_leanings ? tdata.div_leanings.filter(d => d.owner === selectedOwner)
+  .sort((a, b) => b.starts - a.starts) : []
+```
+
+```{ojs}
+{
+  if (dl.length === 0) return html`<p>No division data available.</p>`;
+  return Plot.plot({
+    width: 700,
+    height: 350,
+    marginLeft: 120,
+    x: {label: "% of Starts"},
+    marks: [
+      Plot.barX(dl, {
+        y: "team_division", x: "pct",
+        fill: d => d.team_division.includes("AFC") ? "#013369" : "#D50A0A",
+        sort: {y: "-x"},
+        tip: true,
+        title: d => d.team_division + ": " + d.starts + " starts (" + d.pct + "%)"
+      })
+    ]
+  });
+}
+```
+
+## Team Diversity Index
+
+*How many unique NFL teams has each manager started players from?*
+
+```{ojs}
+td = tdata.team_diversity.sort((a, b) => b.unique_teams - a.unique_teams)
+```
+
+```{ojs}
+{
+  return Plot.plot({
+    width: 700,
+    height: 350,
+    marginLeft: 130,
+    x: {label: "Unique NFL Teams"},
+    marks: [
+      Plot.barX(td, {
+        y: "owner", x: "unique_teams",
+        fill: "#4682b4",
+        sort: {y: "-x"},
+        tip: true,
+        title: d => d.owner + ": " + d.unique_teams + " teams from " + d.total_starts + " total starts"
+      })
+    ]
+  });
+}
+```
+
+## Full Team Usage Table
+
+```{ojs}
+Inputs.table(tu.map(d => ({
+  Team: d.team,
+  Name: d.team_name || "",
+  Conf: d.team_conf || "",
+  Div: d.team_division || "",
+  Starts: d.starts,
+  "Avg Pts": d.avg_pts,
+  "Total Pts": d.total_pts,
+  Players: d.unique_players
+})), {
+  rows: 20,
+  sort: "Starts",
+  reverse: true
+})
+```

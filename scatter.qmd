@@ -1,0 +1,137 @@
+---
+title: "Points Scatter"
+---
+
+```{r}
+#| include: false
+source("R/data_prep.R")
+
+# Write scatter data to JSON
+scatter_json <- list(
+  owners  = owners_list,
+  scatter = season_scatter
+)
+write_json(scatter_json, "scatter_data.json", auto_unbox = TRUE)
+```
+
+```{ojs}
+sdata = FileAttachment("scatter_data.json").json()
+```
+
+## All Seasons: Points For vs Points Against
+
+*Every team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed.*
+
+```{ojs}
+viewof scatterOwner = Inputs.select(
+  ["All Managers", ...sdata.owners],
+  {label: "Filter by Manager:", value: "All Managers"}
+)
+```
+
+```{ojs}
+ss = sdata.scatter.filter(d => scatterOwner === "All Managers" || d.owner === scatterOwner)
+```
+
+```{ojs}
+{
+  const colorMap = {gold: "#FFD700", green: "#28a745", red: "#dc3545", gray: "#999"};
+  const maxPF = Math.max(...ss.map(d => d.points_for)) + 50;
+  const minPF = Math.min(...ss.map(d => d.points_for)) - 50;
+  const maxPA = Math.max(...ss.map(d => d.points_against)) + 50;
+  const minPA = Math.min(...ss.map(d => d.points_against)) - 50;
+  
+  return Plot.plot({
+    width: 800,
+    height: 600,
+    x: {label: "Points For", domain: [minPF, maxPF], grid: true},
+    y: {label: "Points Against", domain: [maxPA, minPA], grid: true},
+    marks: [
+      // Diagonal reference line (PF = PA)
+      Plot.line([[minPF, minPF], [maxPF, maxPF]], {stroke: "#ccc", strokeDasharray: "5,3"}),
+      // Points
+      Plot.dot(ss, {
+        x: "points_for", y: "points_against",
+        fill: d => colorMap[d.point_color] || "#999",
+        stroke: d => d.point_color === "gold" ? "#B8860B" : "#555",
+        strokeWidth: d => d.point_color === "gold" ? 2 : 0.5,
+        r: d => d.point_color === "gold" ? 8 : d.point_color === "red" ? 7 : 5,
+        tip: true,
+        title: d => d.owner + " " + d.season + " (" + (d.team_name || "") + ") - PF: " + d.points_for + " PA: " + d.points_against + " - #" + d.league_rank + " " + d.point_label
+      }),
+      // Labels for champions and sackos
+      Plot.text(ss.filter(d => d.is_champion || d.is_sacko), {
+        x: "points_for", y: "points_against",
+        text: d => d.owner.split(" ")[0] + " '" + String(d.season).slice(2),
+        fontSize: 9,
+        dx: 10, dy: -2
+      })
+    ]
+  });
+}
+```
+
+### Legend
+
+```{ojs}
+html`
+<div style="display:flex; gap:20px; justify-content:center; margin:10px 0;">
+  <span><span style="display:inline-block; width:14px; height:14px; background:#FFD700; border:2px solid #B8860B; border-radius:50%; vertical-align:middle;"></span> Champion</span>
+  <span><span style="display:inline-block; width:12px; height:12px; background:#28a745; border-radius:50%; vertical-align:middle;"></span> Playoffs</span>
+  <span><span style="display:inline-block; width:12px; height:12px; background:#dc3545; border-radius:50%; vertical-align:middle;"></span> Sacko</span>
+  <span><span style="display:inline-block; width:12px; height:12px; background:#999; border-radius:50%; vertical-align:middle;"></span> Missed</span>
+</div>
+<p style="text-align:center; color:#666; font-size:0.85em;">Above the diagonal = outscored opponents overall. Below = outscored by opponents.</p>
+`
+```
+
+## By Manager
+
+```{ojs}
+viewof mgrFilter = Inputs.select(sdata.owners, {label: "Manager:", value: sdata.owners[0]})
+```
+
+```{ojs}
+mgrSS = sdata.scatter.filter(d => d.owner === mgrFilter)
+```
+
+```{ojs}
+{
+  const colorMap = {gold: "#FFD700", green: "#28a745", red: "#dc3545", gray: "#999"};
+  return Plot.plot({
+    width: 700,
+    height: 450,
+    x: {label: "Points For", grid: true},
+    y: {label: "Points Against", grid: true},
+    marks: [
+      Plot.dot(mgrSS, {
+        x: "points_for", y: "points_against",
+        fill: d => colorMap[d.point_color] || "#999",
+        stroke: "#333",
+        strokeWidth: 0.5,
+        r: 6,
+        tip: true,
+        title: d => d.season + " (" + (d.team_name || "") + ") - PF: " + d.points_for + " PA: " + d.points_against + " #" + d.league_rank + " " + d.point_label
+      }),
+      Plot.text(mgrSS, {
+        x: "points_for", y: "points_against",
+        text: d => "'" + String(d.season).slice(2),
+        fontSize: 10, dy: -10
+      })
+    ]
+  });
+}
+```
+
+```{ojs}
+Inputs.table(mgrSS.sort((a, b) => a.season - b.season).map(d => ({
+  Season: d.season,
+  Team: d.team_name || "",
+  PF: d.points_for,
+  PA: d.points_against,
+  Rank: d.league_rank,
+  Result: d.point_label
+})), {
+  rows: 15
+})
+```
