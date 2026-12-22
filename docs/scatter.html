@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -70,14 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-19ff1ee69aba72b324befc3e063bfd37.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ac0c19c3f29011669b4cb821a1d0b74e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -112,19 +116,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">12 Pimps No Hoes — League History &amp; Analytics</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -169,6 +172,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -177,7 +181,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -190,7 +194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -221,7 +225,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="all-seasons-points-for-vs-points-against" class="level2">
 <h2 class="anchored" data-anchor-id="all-seasons-points-for-vs-points-against">All Seasons: Points For vs Points Against</h2>
-<p><em>Every team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed.</em></p>
+<p><em>Every team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed or in progress.</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="25" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 24;"><span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>viewof scatterOwner <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"All Managers"</span><span class="op">,</span> <span class="op">...</span>sdata<span class="op">.</span><span class="at">owners</span>]<span class="op">,</span></span>
@@ -265,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>        <span class="dt">strokeWidth</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">point_color</span> <span class="op">===</span> <span class="st">"gold"</span> <span class="op">?</span> <span class="dv">2</span> <span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span></span>
 <span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>        <span class="dt">r</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">point_color</span> <span class="op">===</span> <span class="st">"gold"</span> <span class="op">?</span> <span class="dv">8</span> <span class="op">:</span> d<span class="op">.</span><span class="at">point_color</span> <span class="op">===</span> <span class="st">"red"</span> <span class="op">?</span> <span class="dv">7</span> <span class="op">:</span> <span class="dv">5</span><span class="op">,</span></span>
 <span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>        <span class="dt">tip</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>        <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">owner</span> <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">season</span> <span class="op">+</span> <span class="st">" ("</span> <span class="op">+</span> (d<span class="op">.</span><span class="at">team_name</span> <span class="op">||</span> <span class="st">""</span>) <span class="op">+</span> <span class="st">") - PF: "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">points_for</span> <span class="op">+</span> <span class="st">" PA: "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">points_against</span> <span class="op">+</span> <span class="st">" - #"</span> <span class="op">+</span> d<span class="op">.</span><span class="at">league_rank</span> <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">point_label</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>        <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">owner</span> <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">season</span> <span class="op">+</span> <span class="st">" ("</span> <span class="op">+</span> (d<span class="op">.</span><span class="at">team_name</span> <span class="op">||</span> <span class="st">""</span>) <span class="op">+</span> <span class="st">") - PF: "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">points_for</span> <span class="op">+</span> <span class="st">" PA: "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">points_against</span> <span class="op">+</span> (d<span class="op">.</span><span class="at">league_rank</span> <span class="op">?</span> <span class="st">" - #"</span> <span class="op">+</span> d<span class="op">.</span><span class="at">league_rank</span> <span class="op">:</span> <span class="st">" -"</span>) <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">point_label</span></span>
 <span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>      })<span class="op">,</span></span>
 <span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>      <span class="co">// Labels for champions and sackos</span></span>
 <span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>(ss<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">is_champion</span> <span class="op">||</span> d<span class="op">.</span><span class="at">is_sacko</span>)<span class="op">,</span> {</span>
@@ -337,7 +341,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>        <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span></span>
 <span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a>        <span class="dt">r</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span></span>
 <span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a>        <span class="dt">tip</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
-<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a>        <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">season</span> <span class="op">+</span> <span class="st">" ("</span> <span class="op">+</span> (d<span class="op">.</span><span class="at">team_name</span> <span class="op">||</span> <span class="st">""</span>) <span class="op">+</span> <span class="st">") - PF: "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">points_for</span> <span class="op">+</span> <span class="st">" PA: "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">points_against</span> <span class="op">+</span> <span class="st">" #"</span> <span class="op">+</span> d<span class="op">.</span><span class="at">league_rank</span> <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">point_label</span></span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a>        <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">season</span> <span class="op">+</span> <span class="st">" ("</span> <span class="op">+</span> (d<span class="op">.</span><span class="at">team_name</span> <span class="op">||</span> <span class="st">""</span>) <span class="op">+</span> <span class="st">") - PF: "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">points_for</span> <span class="op">+</span> <span class="st">" PA: "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">points_against</span> <span class="op">+</span> (d<span class="op">.</span><span class="at">league_rank</span> <span class="op">?</span> <span class="st">" #"</span> <span class="op">+</span> d<span class="op">.</span><span class="at">league_rank</span> <span class="op">:</span> <span class="st">""</span>) <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> d<span class="op">.</span><span class="at">point_label</span></span>
 <span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a>      })<span class="op">,</span></span>
 <span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">text</span>(mgrSS<span class="op">,</span> {</span>
 <span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a>        <span class="dt">x</span><span class="op">:</span> <span class="st">"points_for"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"points_against"</span><span class="op">,</span></span>
@@ -359,7 +363,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Team</span><span class="op">:</span> d<span class="op">.</span><span class="at">team_name</span> <span class="op">||</span> <span class="st">""</span><span class="op">,</span></span>
 <span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a>  <span class="dt">PF</span><span class="op">:</span> d<span class="op">.</span><span class="at">points_for</span><span class="op">,</span></span>
 <span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>  <span class="dt">PA</span><span class="op">:</span> d<span class="op">.</span><span class="at">points_against</span><span class="op">,</span></span>
-<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Rank</span><span class="op">:</span> d<span class="op">.</span><span class="at">league_rank</span><span class="op">,</span></span>
+<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Rank</span><span class="op">:</span> d<span class="op">.</span><span class="at">league_rank</span> <span class="op">??</span> <span class="st">"TBD"</span><span class="op">,</span></span>
 <span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a>  <span class="dt">Result</span><span class="op">:</span> d<span class="op">.</span><span class="at">point_label</span></span>
 <span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a>}))<span class="op">,</span> {</span>
 <span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>  <span class="dt">rows</span><span class="op">:</span> <span class="dv">15</span></span>
@@ -376,7 +380,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </main> <!-- /main -->
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNkYXRhID0gRmlsZUF0dGFjaG1lbnQoXCJzY2F0dGVyX2RhdGEuanNvblwiKS5qc29uKClcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBzY2F0dGVyT3duZXIgPSBJbnB1dHMuc2VsZWN0KFxuICBbXCJBbGwgTWFuYWdlcnNcIiwgLi4uc2RhdGEub3duZXJzXSxcbiAge2xhYmVsOiBcIkZpbHRlciBieSBNYW5hZ2VyOlwiLCB2YWx1ZTogXCJBbGwgTWFuYWdlcnNcIn1cbilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNzID0gc2RhdGEuc2NhdHRlci5maWx0ZXIoZCA9PiBzY2F0dGVyT3duZXIgPT09IFwiQWxsIE1hbmFnZXJzXCIgfHwgZC5vd25lciA9PT0gc2NhdHRlck93bmVyKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBjb2xvck1hcCA9IHtnb2xkOiBcIiNGRkQ3MDBcIiwgZ3JlZW46IFwiIzI4YTc0NVwiLCByZWQ6IFwiI2RjMzU0NVwiLCBncmF5OiBcIiM5OTlcIn07XG4gIGNvbnN0IG1heFBGID0gTWF0aC5tYXgoLi4uc3MubWFwKGQgPT4gZC5wb2ludHNfZm9yKSkgKyA1MDtcbiAgY29uc3QgbWluUEYgPSBNYXRoLm1pbiguLi5zcy5tYXAoZCA9PiBkLnBvaW50c19mb3IpKSAtIDUwO1xuICBjb25zdCBtYXhQQSA9IE1hdGgubWF4KC4uLnNzLm1hcChkID0+IGQucG9pbnRzX2FnYWluc3QpKSArIDUwO1xuICBjb25zdCBtaW5QQSA9IE1hdGgubWluKC4uLnNzLm1hcChkID0+IGQucG9pbnRzX2FnYWluc3QpKSAtIDUwO1xuICBcbiAgcmV0dXJuIFBsb3QucGxvdCh7XG4gICAgd2lkdGg6IDgwMCxcbiAgICBoZWlnaHQ6IDYwMCxcbiAgICB4OiB7bGFiZWw6IFwiUG9pbnRzIEZvclwiLCBkb21haW46IFttaW5QRiwgbWF4UEZdLCBncmlkOiB0cnVlfSxcbiAgICB5OiB7bGFiZWw6IFwiUG9pbnRzIEFnYWluc3RcIiwgZG9tYWluOiBbbWF4UEEsIG1pblBBXSwgZ3JpZDogdHJ1ZX0sXG4gICAgbWFya3M6IFtcbiAgICAgIC8vIERpYWdvbmFsIHJlZmVyZW5jZSBsaW5lIChQRiA9IFBBKVxuICAgICAgUGxvdC5saW5lKFtbbWluUEYsIG1pblBGXSwgW21heFBGLCBtYXhQRl1dLCB7c3Ryb2tlOiBcIiNjY2NcIiwgc3Ryb2tlRGFzaGFycmF5OiBcIjUsM1wifSksXG4gICAgICAvLyBQb2ludHNcbiAgICAgIFBsb3QuZG90KHNzLCB7XG4gICAgICAgIHg6IFwicG9pbnRzX2ZvclwiLCB5OiBcInBvaW50c19hZ2FpbnN0XCIsXG4gICAgICAgIGZpbGw6IGQgPT4gY29sb3JNYXBbZC5wb2ludF9jb2xvcl0gfHwgXCIjOTk5XCIsXG4gICAgICAgIHN0cm9rZTogZCA9PiBkLnBvaW50X2NvbG9yID09PSBcImdvbGRcIiA/IFwiI0I4ODYwQlwiIDogXCIjNTU1XCIsXG4gICAgICAgIHN0cm9rZVdpZHRoOiBkID0+IGQucG9pbnRfY29sb3IgPT09IFwiZ29sZFwiID8gMiA6IDAuNSxcbiAgICAgICAgcjogZCA9PiBkLnBvaW50X2NvbG9yID09PSBcImdvbGRcIiA/IDggOiBkLnBvaW50X2NvbG9yID09PSBcInJlZFwiID8gNyA6IDUsXG4gICAgICAgIHRpcDogdHJ1ZSxcbiAgICAgICAgdGl0bGU6IGQgPT4gZC5vd25lciArIFwiIFwiICsgZC5zZWFzb24gKyBcIiAoXCIgKyAoZC50ZWFtX25hbWUgfHwgXCJcIikgKyBcIikgLSBQRjogXCIgKyBkLnBvaW50c19mb3IgKyBcIiBQQTogXCIgKyBkLnBvaW50c19hZ2FpbnN0ICsgXCIgLSAjXCIgKyBkLmxlYWd1ZV9yYW5rICsgXCIgXCIgKyBkLnBvaW50X2xhYmVsXG4gICAgICB9KSxcbiAgICAgIC8vIExhYmVscyBmb3IgY2hhbXBpb25zIGFuZCBzYWNrb3NcbiAgICAgIFBsb3QudGV4dChzcy5maWx0ZXIoZCA9PiBkLmlzX2NoYW1waW9uIHx8IGQuaXNfc2Fja28pLCB7XG4gICAgICAgIHg6IFwicG9pbnRzX2ZvclwiLCB5OiBcInBvaW50c19hZ2FpbnN0XCIsXG4gICAgICAgIHRleHQ6IGQgPT4gZC5vd25lci5zcGxpdChcIiBcIilbMF0gKyBcIiAnXCIgKyBTdHJpbmcoZC5zZWFzb24pLnNsaWNlKDIpLFxuICAgICAgICBmb250U2l6ZTogOSxcbiAgICAgICAgZHg6IDEwLCBkeTogLTJcbiAgICAgIH0pXG4gICAgXVxuICB9KTtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgXG48ZGl2IHN0eWxlPVwiZGlzcGxheTpmbGV4OyBnYXA6MjBweDsganVzdGlmeS1jb250ZW50OmNlbnRlcjsgbWFyZ2luOjEwcHggMDtcIj5cbiAgPHNwYW4+PHNwYW4gc3R5bGU9XCJkaXNwbGF5OmlubGluZS1ibG9jazsgd2lkdGg6MTRweDsgaGVpZ2h0OjE0cHg7IGJhY2tncm91bmQ6I0ZGRDcwMDsgYm9yZGVyOjJweCBzb2xpZCAjQjg4NjBCOyBib3JkZXItcmFkaXVzOjUwJTsgdmVydGljYWwtYWxpZ246bWlkZGxlO1wiPjwvc3Bhbj4gQ2hhbXBpb248L3NwYW4+XG4gIDxzcGFuPjxzcGFuIHN0eWxlPVwiZGlzcGxheTppbmxpbmUtYmxvY2s7IHdpZHRoOjEycHg7IGhlaWdodDoxMnB4OyBiYWNrZ3JvdW5kOiMyOGE3NDU7IGJvcmRlci1yYWRpdXM6NTAlOyB2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7XCI+PC9zcGFuPiBQbGF5b2Zmczwvc3Bhbj5cbiAgPHNwYW4+PHNwYW4gc3R5bGU9XCJkaXNwbGF5OmlubGluZS1ibG9jazsgd2lkdGg6MTJweDsgaGVpZ2h0OjEycHg7IGJhY2tncm91bmQ6I2RjMzU0NTsgYm9yZGVyLXJhZGl1czo1MCU7IHZlcnRpY2FsLWFsaWduOm1pZGRsZTtcIj48L3NwYW4+IFNhY2tvPC9zcGFuPlxuICA8c3Bhbj48c3BhbiBzdHlsZT1cImRpc3BsYXk6aW5saW5lLWJsb2NrOyB3aWR0aDoxMnB4OyBoZWlnaHQ6MTJweDsgYmFja2dyb3VuZDojOTk5OyBib3JkZXItcmFkaXVzOjUwJTsgdmVydGljYWwtYWxpZ246bWlkZGxlO1wiPjwvc3Bhbj4gTWlzc2VkPC9zcGFuPlxuPC9kaXY+XG48cCBzdHlsZT1cInRleHQtYWxpZ246Y2VudGVyOyBjb2xvcjojNjY2OyBmb250LXNpemU6MC44NWVtO1wiPkFib3ZlIHRoZSBkaWFnb25hbCA9IG91dHNjb3JlZCBvcHBvbmVudHMgb3ZlcmFsbC4gQmVsb3cgPSBvdXRzY29yZWQgYnkgb3Bwb25lbnRzLjwvcD5cbmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBtZ3JGaWx0ZXIgPSBJbnB1dHMuc2VsZWN0KHNkYXRhLm93bmVycywge2xhYmVsOiBcIk1hbmFnZXI6XCIsIHZhbHVlOiBzZGF0YS5vd25lcnNbMF19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWdyU1MgPSBzZGF0YS5zY2F0dGVyLmZpbHRlcihkID0+IGQub3duZXIgPT09IG1nckZpbHRlcilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgY29sb3JNYXAgPSB7Z29sZDogXCIjRkZENzAwXCIsIGdyZWVuOiBcIiMyOGE3NDVcIiwgcmVkOiBcIiNkYzM1NDVcIiwgZ3JheTogXCIjOTk5XCJ9O1xuICByZXR1cm4gUGxvdC5wbG90KHtcbiAgICB3aWR0aDogNzAwLFxuICAgIGhlaWdodDogNDUwLFxuICAgIHg6IHtsYWJlbDogXCJQb2ludHMgRm9yXCIsIGdyaWQ6IHRydWV9LFxuICAgIHk6IHtsYWJlbDogXCJQb2ludHMgQWdhaW5zdFwiLCBncmlkOiB0cnVlfSxcbiAgICBtYXJrczogW1xuICAgICAgUGxvdC5kb3QobWdyU1MsIHtcbiAgICAgICAgeDogXCJwb2ludHNfZm9yXCIsIHk6IFwicG9pbnRzX2FnYWluc3RcIixcbiAgICAgICAgZmlsbDogZCA9PiBjb2xvck1hcFtkLnBvaW50X2NvbG9yXSB8fCBcIiM5OTlcIixcbiAgICAgICAgc3Ryb2tlOiBcIiMzMzNcIixcbiAgICAgICAgc3Ryb2tlV2lkdGg6IDAuNSxcbiAgICAgICAgcjogNixcbiAgICAgICAgdGlwOiB0cnVlLFxuICAgICAgICB0aXRsZTogZCA9PiBkLnNlYXNvbiArIFwiIChcIiArIChkLnRlYW1fbmFtZSB8fCBcIlwiKSArIFwiKSAtIFBGOiBcIiArIGQucG9pbnRzX2ZvciArIFwiIFBBOiBcIiArIGQucG9pbnRzX2FnYWluc3QgKyBcIiAjXCIgKyBkLmxlYWd1ZV9yYW5rICsgXCIgXCIgKyBkLnBvaW50X2xhYmVsXG4gICAgICB9KSxcbiAgICAgIFBsb3QudGV4dChtZ3JTUywge1xuICAgICAgICB4OiBcInBvaW50c19mb3JcIiwgeTogXCJwb2ludHNfYWdhaW5zdFwiLFxuICAgICAgICB0ZXh0OiBkID0+IFwiJ1wiICsgU3RyaW5nKGQuc2Vhc29uKS5zbGljZSgyKSxcbiAgICAgICAgZm9udFNpemU6IDEwLCBkeTogLTEwXG4gICAgICB9KVxuICAgIF1cbiAgfSk7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTkiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJJbnB1dHMudGFibGUobWdyU1Muc29ydCgoYSwgYikgPT4gYS5zZWFzb24gLSBiLnNlYXNvbikubWFwKGQgPT4gKHtcbiAgU2Vhc29uOiBkLnNlYXNvbixcbiAgVGVhbTogZC50ZWFtX25hbWUgfHwgXCJcIixcbiAgUEY6IGQucG9pbnRzX2ZvcixcbiAgUEE6IGQucG9pbnRzX2FnYWluc3QsXG4gIFJhbms6IGQubGVhZ3VlX3JhbmssXG4gIFJlc3VsdDogZC5wb2ludF9sYWJlbFxufSkpLCB7XG4gIHJvd3M6IDE1XG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzY2F0dGVyT3duZXInKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWdyRmlsdGVyJykifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNkYXRhID0gRmlsZUF0dGFjaG1lbnQoXCJzY2F0dGVyX2RhdGEuanNvblwiKS5qc29uKClcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBzY2F0dGVyT3duZXIgPSBJbnB1dHMuc2VsZWN0KFxuICBbXCJBbGwgTWFuYWdlcnNcIiwgLi4uc2RhdGEub3duZXJzXSxcbiAge2xhYmVsOiBcIkZpbHRlciBieSBNYW5hZ2VyOlwiLCB2YWx1ZTogXCJBbGwgTWFuYWdlcnNcIn1cbilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InNzID0gc2RhdGEuc2NhdHRlci5maWx0ZXIoZCA9PiBzY2F0dGVyT3duZXIgPT09IFwiQWxsIE1hbmFnZXJzXCIgfHwgZC5vd25lciA9PT0gc2NhdHRlck93bmVyKVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBjb2xvck1hcCA9IHtnb2xkOiBcIiNGRkQ3MDBcIiwgZ3JlZW46IFwiIzI4YTc0NVwiLCByZWQ6IFwiI2RjMzU0NVwiLCBncmF5OiBcIiM5OTlcIn07XG4gIGNvbnN0IG1heFBGID0gTWF0aC5tYXgoLi4uc3MubWFwKGQgPT4gZC5wb2ludHNfZm9yKSkgKyA1MDtcbiAgY29uc3QgbWluUEYgPSBNYXRoLm1pbiguLi5zcy5tYXAoZCA9PiBkLnBvaW50c19mb3IpKSAtIDUwO1xuICBjb25zdCBtYXhQQSA9IE1hdGgubWF4KC4uLnNzLm1hcChkID0+IGQucG9pbnRzX2FnYWluc3QpKSArIDUwO1xuICBjb25zdCBtaW5QQSA9IE1hdGgubWluKC4uLnNzLm1hcChkID0+IGQucG9pbnRzX2FnYWluc3QpKSAtIDUwO1xuICBcbiAgcmV0dXJuIFBsb3QucGxvdCh7XG4gICAgd2lkdGg6IDgwMCxcbiAgICBoZWlnaHQ6IDYwMCxcbiAgICB4OiB7bGFiZWw6IFwiUG9pbnRzIEZvclwiLCBkb21haW46IFttaW5QRiwgbWF4UEZdLCBncmlkOiB0cnVlfSxcbiAgICB5OiB7bGFiZWw6IFwiUG9pbnRzIEFnYWluc3RcIiwgZG9tYWluOiBbbWF4UEEsIG1pblBBXSwgZ3JpZDogdHJ1ZX0sXG4gICAgbWFya3M6IFtcbiAgICAgIC8vIERpYWdvbmFsIHJlZmVyZW5jZSBsaW5lIChQRiA9IFBBKVxuICAgICAgUGxvdC5saW5lKFtbbWluUEYsIG1pblBGXSwgW21heFBGLCBtYXhQRl1dLCB7c3Ryb2tlOiBcIiNjY2NcIiwgc3Ryb2tlRGFzaGFycmF5OiBcIjUsM1wifSksXG4gICAgICAvLyBQb2ludHNcbiAgICAgIFBsb3QuZG90KHNzLCB7XG4gICAgICAgIHg6IFwicG9pbnRzX2ZvclwiLCB5OiBcInBvaW50c19hZ2FpbnN0XCIsXG4gICAgICAgIGZpbGw6IGQgPT4gY29sb3JNYXBbZC5wb2ludF9jb2xvcl0gfHwgXCIjOTk5XCIsXG4gICAgICAgIHN0cm9rZTogZCA9PiBkLnBvaW50X2NvbG9yID09PSBcImdvbGRcIiA/IFwiI0I4ODYwQlwiIDogXCIjNTU1XCIsXG4gICAgICAgIHN0cm9rZVdpZHRoOiBkID0+IGQucG9pbnRfY29sb3IgPT09IFwiZ29sZFwiID8gMiA6IDAuNSxcbiAgICAgICAgcjogZCA9PiBkLnBvaW50X2NvbG9yID09PSBcImdvbGRcIiA/IDggOiBkLnBvaW50X2NvbG9yID09PSBcInJlZFwiID8gNyA6IDUsXG4gICAgICAgIHRpcDogdHJ1ZSxcbiAgICAgICAgdGl0bGU6IGQgPT4gZC5vd25lciArIFwiIFwiICsgZC5zZWFzb24gKyBcIiAoXCIgKyAoZC50ZWFtX25hbWUgfHwgXCJcIikgKyBcIikgLSBQRjogXCIgKyBkLnBvaW50c19mb3IgKyBcIiBQQTogXCIgKyBkLnBvaW50c19hZ2FpbnN0ICsgKGQubGVhZ3VlX3JhbmsgPyBcIiAtICNcIiArIGQubGVhZ3VlX3JhbmsgOiBcIiAtXCIpICsgXCIgXCIgKyBkLnBvaW50X2xhYmVsXG4gICAgICB9KSxcbiAgICAgIC8vIExhYmVscyBmb3IgY2hhbXBpb25zIGFuZCBzYWNrb3NcbiAgICAgIFBsb3QudGV4dChzcy5maWx0ZXIoZCA9PiBkLmlzX2NoYW1waW9uIHx8IGQuaXNfc2Fja28pLCB7XG4gICAgICAgIHg6IFwicG9pbnRzX2ZvclwiLCB5OiBcInBvaW50c19hZ2FpbnN0XCIsXG4gICAgICAgIHRleHQ6IGQgPT4gZC5vd25lci5zcGxpdChcIiBcIilbMF0gKyBcIiAnXCIgKyBTdHJpbmcoZC5zZWFzb24pLnNsaWNlKDIpLFxuICAgICAgICBmb250U2l6ZTogOSxcbiAgICAgICAgZHg6IDEwLCBkeTogLTJcbiAgICAgIH0pXG4gICAgXVxuICB9KTtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imh0bWxgXG48ZGl2IHN0eWxlPVwiZGlzcGxheTpmbGV4OyBnYXA6MjBweDsganVzdGlmeS1jb250ZW50OmNlbnRlcjsgbWFyZ2luOjEwcHggMDtcIj5cbiAgPHNwYW4+PHNwYW4gc3R5bGU9XCJkaXNwbGF5OmlubGluZS1ibG9jazsgd2lkdGg6MTRweDsgaGVpZ2h0OjE0cHg7IGJhY2tncm91bmQ6I0ZGRDcwMDsgYm9yZGVyOjJweCBzb2xpZCAjQjg4NjBCOyBib3JkZXItcmFkaXVzOjUwJTsgdmVydGljYWwtYWxpZ246bWlkZGxlO1wiPjwvc3Bhbj4gQ2hhbXBpb248L3NwYW4+XG4gIDxzcGFuPjxzcGFuIHN0eWxlPVwiZGlzcGxheTppbmxpbmUtYmxvY2s7IHdpZHRoOjEycHg7IGhlaWdodDoxMnB4OyBiYWNrZ3JvdW5kOiMyOGE3NDU7IGJvcmRlci1yYWRpdXM6NTAlOyB2ZXJ0aWNhbC1hbGlnbjptaWRkbGU7XCI+PC9zcGFuPiBQbGF5b2Zmczwvc3Bhbj5cbiAgPHNwYW4+PHNwYW4gc3R5bGU9XCJkaXNwbGF5OmlubGluZS1ibG9jazsgd2lkdGg6MTJweDsgaGVpZ2h0OjEycHg7IGJhY2tncm91bmQ6I2RjMzU0NTsgYm9yZGVyLXJhZGl1czo1MCU7IHZlcnRpY2FsLWFsaWduOm1pZGRsZTtcIj48L3NwYW4+IFNhY2tvPC9zcGFuPlxuICA8c3Bhbj48c3BhbiBzdHlsZT1cImRpc3BsYXk6aW5saW5lLWJsb2NrOyB3aWR0aDoxMnB4OyBoZWlnaHQ6MTJweDsgYmFja2dyb3VuZDojOTk5OyBib3JkZXItcmFkaXVzOjUwJTsgdmVydGljYWwtYWxpZ246bWlkZGxlO1wiPjwvc3Bhbj4gTWlzc2VkPC9zcGFuPlxuPC9kaXY+XG48cCBzdHlsZT1cInRleHQtYWxpZ246Y2VudGVyOyBjb2xvcjojNjY2OyBmb250LXNpemU6MC44NWVtO1wiPkFib3ZlIHRoZSBkaWFnb25hbCA9IG91dHNjb3JlZCBvcHBvbmVudHMgb3ZlcmFsbC4gQmVsb3cgPSBvdXRzY29yZWQgYnkgb3Bwb25lbnRzLjwvcD5cbmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBtZ3JGaWx0ZXIgPSBJbnB1dHMuc2VsZWN0KHNkYXRhLm93bmVycywge2xhYmVsOiBcIk1hbmFnZXI6XCIsIHZhbHVlOiBzZGF0YS5vd25lcnNbMF19KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoibWdyU1MgPSBzZGF0YS5zY2F0dGVyLmZpbHRlcihkID0+IGQub3duZXIgPT09IG1nckZpbHRlcilcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgY29sb3JNYXAgPSB7Z29sZDogXCIjRkZENzAwXCIsIGdyZWVuOiBcIiMyOGE3NDVcIiwgcmVkOiBcIiNkYzM1NDVcIiwgZ3JheTogXCIjOTk5XCJ9O1xuICByZXR1cm4gUGxvdC5wbG90KHtcbiAgICB3aWR0aDogNzAwLFxuICAgIGhlaWdodDogNDUwLFxuICAgIHg6IHtsYWJlbDogXCJQb2ludHMgRm9yXCIsIGdyaWQ6IHRydWV9LFxuICAgIHk6IHtsYWJlbDogXCJQb2ludHMgQWdhaW5zdFwiLCBncmlkOiB0cnVlfSxcbiAgICBtYXJrczogW1xuICAgICAgUGxvdC5kb3QobWdyU1MsIHtcbiAgICAgICAgeDogXCJwb2ludHNfZm9yXCIsIHk6IFwicG9pbnRzX2FnYWluc3RcIixcbiAgICAgICAgZmlsbDogZCA9PiBjb2xvck1hcFtkLnBvaW50X2NvbG9yXSB8fCBcIiM5OTlcIixcbiAgICAgICAgc3Ryb2tlOiBcIiMzMzNcIixcbiAgICAgICAgc3Ryb2tlV2lkdGg6IDAuNSxcbiAgICAgICAgcjogNixcbiAgICAgICAgdGlwOiB0cnVlLFxuICAgICAgICB0aXRsZTogZCA9PiBkLnNlYXNvbiArIFwiIChcIiArIChkLnRlYW1fbmFtZSB8fCBcIlwiKSArIFwiKSAtIFBGOiBcIiArIGQucG9pbnRzX2ZvciArIFwiIFBBOiBcIiArIGQucG9pbnRzX2FnYWluc3QgKyAoZC5sZWFndWVfcmFuayA/IFwiICNcIiArIGQubGVhZ3VlX3JhbmsgOiBcIlwiKSArIFwiIFwiICsgZC5wb2ludF9sYWJlbFxuICAgICAgfSksXG4gICAgICBQbG90LnRleHQobWdyU1MsIHtcbiAgICAgICAgeDogXCJwb2ludHNfZm9yXCIsIHk6IFwicG9pbnRzX2FnYWluc3RcIixcbiAgICAgICAgdGV4dDogZCA9PiBcIidcIiArIFN0cmluZyhkLnNlYXNvbikuc2xpY2UoMiksXG4gICAgICAgIGZvbnRTaXplOiAxMCwgZHk6IC0xMFxuICAgICAgfSlcbiAgICBdXG4gIH0pO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC05IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiSW5wdXRzLnRhYmxlKG1nclNTLnNvcnQoKGEsIGIpID0+IGEuc2Vhc29uIC0gYi5zZWFzb24pLm1hcChkID0+ICh7XG4gIFNlYXNvbjogZC5zZWFzb24sXG4gIFRlYW06IGQudGVhbV9uYW1lIHx8IFwiXCIsXG4gIFBGOiBkLnBvaW50c19mb3IsXG4gIFBBOiBkLnBvaW50c19hZ2FpbnN0LFxuICBSYW5rOiBkLmxlYWd1ZV9yYW5rID8/IFwiVEJEXCIsXG4gIFJlc3VsdDogZC5wb2ludF9sYWJlbFxufSkpLCB7XG4gIHJvd3M6IDE1XG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzY2F0dGVyT3duZXInKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWdyRmlsdGVyJykifV19
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
@@ -464,7 +468,8 @@ window._ojs.runtime.interpretFromScriptTags();
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -473,8 +478,69 @@ window._ojs.runtime.interpretFromScriptTags();
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -488,6 +554,7 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -650,44 +717,54 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -785,6 +862,9 @@ window._ojs.runtime.interpretFromScriptTags();
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 

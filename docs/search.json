@@ -1,66 +1,255 @@
 [
   {
-    "objectID": "UPDATE_GUIDE.html",
-    "href": "UPDATE_GUIDE.html",
-    "title": "Fantasy League Website — Update Guide",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "12 Pimps No Hoes",
     "section": "",
-    "text": "R/nflverse_data.R — Run once to download nflverse data (game dates, headshots, logos, OPRK)\nR/data_prep.R — REPLACES your existing data_prep.R (all fixes included)\nplayers.qmd — New page: Player profiles with headshots\ndraft.qmd — New page: Draft analysis\nnfl_teams.qmd — New page: NFL teams by manager with logos\nscatter.qmd — New page: Points scatter (PF vs PA)\n\n\n\n\n\n_quarto.yml — Add new nav entries\nindex.qmd — Add points above mean/median plots\nmanagers.qmd — Add points above mean/median by-manager plots\n\n\n\n\n\n\n\n\ninstall.packages(c(\"nflreadr\", \"nflplotR\", \"ggpath\"))\n\n\n\nsetwd(\"path/to/fantasy-league\")\nsource(\"R/nflverse_data.R\")\nThis creates data/nflverse_joined.rds with: - Real game dates for every NFL week (fixes month determination) - Player ID crosswalk (ESPN → GSIS → headshots) - Team logos and colors - Opponent position rankings (OPRK)\n\n\n\nCopy the new R/data_prep.R over the old one.\n\n\n\nCopy players.qmd, draft.qmd, nfl_teams.qmd, scatter.qmd into the project root.\n\n\n\nAdd these to the navbar left: section:\n  navbar:\n    left:\n      - text: \"Leaderboards\"\n        href: index.qmd\n      - text: \"Manager Profiles\"\n        href: managers.qmd\n      - text: \"Head-to-Head\"\n        href: h2h.qmd\n      - text: \"Season Explorer\"\n        href: seasons.qmd\n      - text: \"Player Profiles\"\n        href: players.qmd\n      - text: \"Draft Analysis\"\n        href: draft.qmd\n      - text: \"NFL Teams\"\n        href: nfl_teams.qmd\n      - text: \"Points Scatter\"\n        href: scatter.qmd\n\n\n\nrmdir /s /q _freeze\nrmdir /s /q docs\nquarto render\n\n\n\n\n\n\n\nBefore: Approximated from week number (week 1-4 = Sep, 5-8 = Oct, etc.) After: Joins nflverse games.csv to get actual gameday dates. NFL Week 1 can be Sept 5 or Sept 14 depending on the year — now it uses the real date. December records now include postseason games that fall in December/January.\n\n\n\nBefore: Playoff weeks where a manager had a bye (no opponent) caused NA issues. The schedule table only contains rows for games actually played — if you have a first-round bye, you simply don’t appear in that week’s schedule. After: Postseason records now count only games played. No more NAs. Also separated into three categories: - Postseason Success — all games past regular season - Playoff Success — postseason games for teams that finished 1-6 - Sacko Success — postseason games for teams that finished 7-12\n\n\n\nAdded to index.qmd and managers.qmd: - Bar chart of average points above/below weekly median, by manager (overall) - By-season line chart for each manager - Same for mean - Percentage of weeks above median/mean\n\n\n\n\nEvery team-season as a dot: X = Points For, Y = Points Against\nColors: Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed\nFilter by manager or view all\nHover for details\n\n\n\n\n\n\n\n\n\nMost Points by Manager — Top 10 single-game performances for each manager\nPoints Above/Below Projection — Per-start vs projected, by season and position\nBoom/Bust Rate — Games at 2x projected (boom) vs 0.5x projected (bust)\nPlayer Consistency Score — Std dev and CV% of weekly scores (min 5 starts)\nPlayer Loyalty Index — Players rostered across 2+ seasons by same manager\nWaiver Wire Gems — (computed via draft join: undrafted players who produced)\nStreaming Success — One-week starts at K/DST/QB and their avg points\nPositional Scarcity Advantage — How much better than league avg at each position\nBest Individual Games — Searchable table of top single-week scores\nOPRK at Time of Start — (in data_prep.R, joinable): opponent rank when you started a player\n\nNote: OPRK is computed in nflverse_data.R but the join to individual starts requires matching the player’s opponent in that week to the defensive ranking. To add this to the player page, add this join in data_prep.R:\n# In the starters section, after joining player IDs:\nif (!is.null(nfl) && !is.null(nfl$oprk_weekly)) {\n  # Need opponent for each start: get from nflverse player_stats\n  active_starters &lt;- active_starters %&gt;%\n    left_join(\n      nfl$oprk_weekly %&gt;% select(season, week, defense, position, oprk_weekly),\n      by = c(\"season\", \"week\", \n             # 'team' here is the player's team, opponent is the defense\n             # Need to derive opponent — join via schedule\n             )\n    )\n}\n\n\n\n\nDraft Capital Efficiency — Points produced per pick by round, by manager\nRound-by-Round Hit Rate — % of picks finishing as top-24 at position\nPosition Run Analysis — When each position was first drafted each year\nBest Late Steals / Worst Early Busts — Round 5+ breakouts vs Rd 1-3 busts\nPositions Before Round X vs Team Points — Interactive scatter: adjust round threshold, see if drafting more RBs early correlates with winning\n\n\n\n\n\nTeam Diversity Index — Unique NFL teams started, per manager\nConference/Division Leanings — AFC vs NFC split, division breakdown\nPoints Production by Team — Total and per-start points from each NFL franchise\nTeam Efficiency — Avg points per start by NFL team (min 10 starts)\nTeam Logo Gallery — Visual display with logos, start counts, avg points"
+    "text": "16 Seasons\n\n\n3074 Total Matchups\n\n\n388,094.9 Total Points Scored\n\n\n17544 Player Starts (2018+)"
   },
   {
-    "objectID": "UPDATE_GUIDE.html#files-in-this-update",
-    "href": "UPDATE_GUIDE.html#files-in-this-update",
-    "title": "Fantasy League Website — Update Guide",
+    "objectID": "index.html#championship-history",
+    "href": "index.html#championship-history",
+    "title": "12 Pimps No Hoes",
+    "section": "🏆 Championship History",
+    "text": "🏆 Championship History\n\n\n\n\n\n\n\nTitles Leaderboard"
+  },
+  {
+    "objectID": "index.html#sacko-history-12th-place",
+    "href": "index.html#sacko-history-12th-place",
+    "title": "12 Pimps No Hoes",
+    "section": "💩 Sacko History (12th Place)",
+    "text": "💩 Sacko History (12th Place)\n\n\n\n\n\n\n\nSacko Leaderboard"
+  },
+  {
+    "objectID": "index.html#all-time-win",
+    "href": "index.html#all-time-win",
+    "title": "12 Pimps No Hoes",
+    "section": "All-Time Win%",
+    "text": "All-Time Win%\nRegular season only. Ties counted separately."
+  },
+  {
+    "objectID": "index.html#luck-vs-skill",
+    "href": "index.html#luck-vs-skill",
+    "title": "12 Pimps No Hoes",
+    "section": "Luck vs Skill",
+    "text": "Luck vs Skill\nWins Over Expected measures how often a manager wins games they “shouldn’t” based on their weekly scoring rank. Positive = clutch or lucky scheduling; Negative = snake-bitten. Regular season only.\n\nOverall\n\n\n\n\n\n\n\n\nBy Season"
+  },
+  {
+    "objectID": "index.html#points-above-weekly-median",
+    "href": "index.html#points-above-weekly-median",
+    "title": "12 Pimps No Hoes",
+    "section": "Points Above Weekly Median",
+    "text": "Points Above Weekly Median\nHow often does each manager outscore the weekly median? Higher = consistently above average. Regular season only.\n\nOverall\n\n\n\n\n\n\n\n\nOverall (vs Mean)\n\n\n\n\n\n\n\n\nBy Season\nEach manager’s season-by-season performance vs the weekly median."
+  },
+  {
+    "objectID": "index.html#scoring-trends-by-season",
+    "href": "index.html#scoring-trends-by-season",
+    "title": "12 Pimps No Hoes",
+    "section": "Scoring Trends by Season",
+    "text": "Scoring Trends by Season\nRegular season averages."
+  },
+  {
+    "objectID": "seasons.html",
+    "href": "seasons.html",
+    "title": "Season Explorer",
     "section": "",
-    "text": "R/nflverse_data.R — Run once to download nflverse data (game dates, headshots, logos, OPRK)\nR/data_prep.R — REPLACES your existing data_prep.R (all fixes included)\nplayers.qmd — New page: Player profiles with headshots\ndraft.qmd — New page: Draft analysis\nnfl_teams.qmd — New page: NFL teams by manager with logos\nscatter.qmd — New page: Points scatter (PF vs PA)\n\n\n\n\n\n_quarto.yml — Add new nav entries\nindex.qmd — Add points above mean/median plots\nmanagers.qmd — Add points above mean/median by-manager plots"
+    "text": "viewof selectedSeason = Inputs.select(seasons_js, {label: \"Select Season\", value: seasons_js[0]})\nall_standings = transpose(standings_js)\nall_weekly    = transpose(weekly_js)\nall_woe       = transpose(season_woe_js)\nall_champs    = transpose(champions_js)\nall_sackos    = transpose(sackos_js)\n\nstand = all_standings.filter(d =&gt; d.season === selectedSeason)\n  // Final rank once the season is over; until then, record and then points\n  .sort((a, b) =&gt; (a.league_rank ?? 0) - (b.league_rank ?? 0) || b.h2h_wins - a.h2h_wins || b.points_for - a.points_for)\n  .map((d, i) =&gt; ({...d, in_progress: d.league_rank == null, show_rank: d.league_rank ?? i + 1}))\nweeks = all_weekly.filter(d =&gt; d.season === selectedSeason)\nwoe   = all_woe.filter(d =&gt; d.season === selectedSeason)\nchamp = all_champs.filter(d =&gt; d.season === selectedSeason)\nsacko = all_sackos.filter(d =&gt; d.season === selectedSeason)\nhtml`&lt;div class=\"manager-header\"&gt;\n  &lt;h2 style=\"margin-bottom:0.3em\"&gt;${selectedSeason} Season&lt;/h2&gt;\n  &lt;div style=\"font-size:1.2em; color: var(--accent)\"&gt;\n    🏆 Champion: ${champ.length &gt; 0 ? champ[0].owner + ' (' + champ[0].team_name + ')' : stand[0].in_progress ? 'TBD' : 'N/A'}\n  &lt;/div&gt;\n  &lt;div style=\"font-size:1.0em; color: #dc3545; margin-top: 0.3em\"&gt;\n    💩 Sacko: ${sacko.length &gt; 0 ? sacko[0].owner + ' (' + sacko[0].team_name + ')' : stand[0].in_progress ? 'TBD' : 'N/A'}\n  &lt;/div&gt;\n&lt;/div&gt;`"
   },
   {
-    "objectID": "UPDATE_GUIDE.html#setup-steps",
-    "href": "UPDATE_GUIDE.html#setup-steps",
-    "title": "Fantasy League Website — Update Guide",
+    "objectID": "seasons.html#standings",
+    "href": "seasons.html#standings",
+    "title": "Season Explorer",
+    "section": "Standings",
+    "text": "Standings\nRegular season record. Team name shown. Ranks are final once the season ends; until then they go by record, then points.\n\nInputs.table(stand.map(d =&gt; ({\n  Rank: d.show_rank,\n  Team: d.team_name || d.owner,\n  Owner: d.owner,\n  Record: d.h2h_wins + \"-\" + d.h2h_losses,\n  PF: d.points_for ? d.points_for.toFixed(1) : \"—\",\n  PA: d.points_against ? d.points_against.toFixed(1) : \"—\",\n  Status: d.in_progress ? \"In progress\" : d.league_rank &lt;= 6 ? \"✅ Playoffs\" : d.league_rank === 12 ? \"💩 Sacko\" : \"—\"\n})), {\n  columns: [\"Rank\", \"Team\", \"Owner\", \"Record\", \"PF\", \"PA\", \"Status\"],\n  rows: 12,\n  sort: \"Rank\"\n})"
+  },
+  {
+    "objectID": "seasons.html#points-for",
+    "href": "seasons.html#points-for",
+    "title": "Season Explorer",
+    "section": "Points For",
+    "text": "Points For\n\nPlot.plot({\n  width: 900,\n  height: 400,\n  marginLeft: 140,\n  x: {label: \"Points For (Regular Season)\"},\n  y: {label: \"\"},\n  marks: [\n    Plot.barX(stand.sort((a,b) =&gt; a.points_for - b.points_for), {\n      y: d =&gt; d.team_name || d.owner,\n      x: \"points_for\",\n      fill: d =&gt; d.in_progress ? \"#999\" : d.made_playoffs ? \"#28a745\" : \"#dc3545\",\n      tip: true,\n      title: d =&gt; `${d.team_name || d.owner} (${d.owner})\\nPF: ${d.points_for ? d.points_for.toFixed(1) : '—'}`\n    })\n  ]\n})"
+  },
+  {
+    "objectID": "seasons.html#wins-over-expected",
+    "href": "seasons.html#wins-over-expected",
+    "title": "Season Explorer",
+    "section": "Wins Over Expected",
+    "text": "Wins Over Expected\nRegular season only.\n\nPlot.plot({\n  width: 900,\n  height: 400,\n  marginLeft: 140,\n  x: {label: \"Wins Over Expected\"},\n  y: {label: \"\"},\n  marks: [\n    Plot.barX(woe.sort((a,b) =&gt; a.woe - b.woe), {\n      y: \"owner\",\n      x: \"woe\",\n      fill: d =&gt; d.woe &gt;= 0 ? \"#28a745\" : \"#dc3545\",\n      tip: true,\n      title: d =&gt; `${d.owner}: ${d.woe &gt; 0 ? '+' : ''}${d.woe}`\n    }),\n    Plot.ruleX([0])\n  ]\n})"
+  },
+  {
+    "objectID": "seasons.html#weekly-scores",
+    "href": "seasons.html#weekly-scores",
+    "title": "Season Explorer",
+    "section": "Weekly Scores",
+    "text": "Weekly Scores\nAll weeks shown. Regular season and postseason.\n\nPlot.plot({\n  width: 900,\n  height: 400,\n  marginBottom: 40,\n  x: {label: \"Week\"},\n  y: {label: \"Score\", grid: true},\n  color: {legend: true},\n  marks: [\n    Plot.line(weeks.filter(d =&gt; d.is_reg), {\n      x: \"week\", y: \"franchise_score\",\n      stroke: \"owner\",\n      strokeWidth: 1.5,\n      curve: \"monotone-x\"\n    }),\n    Plot.dot(weeks, {\n      x: \"week\", y: \"franchise_score\",\n      stroke: \"owner\",\n      fill: \"owner\",\n      r: 3,\n      tip: true,\n      title: d =&gt; `${d.owner} Wk ${d.week}${d.is_playoff ? ' (Post)' : ''}\\nScore: ${d.franchise_score}\\n${d.opponent ? 'vs ' + d.opponent + ': ' + d.opponent_score : 'Bye week'}\\n${d.result} (${d.margin &gt; 0 ? '+' : ''}${d.margin.toFixed(1)})`\n    })\n  ]\n})"
+  },
+  {
+    "objectID": "seasons.html#full-results-table",
+    "href": "seasons.html#full-results-table",
+    "title": "Season Explorer",
+    "section": "Full Results Table",
+    "text": "Full Results Table\n\nInputs.table(weeks.map(d =&gt; ({\n  Week: d.week,\n  Type: d.is_reg ? \"Reg\" : \"Post\",\n  Owner: d.owner,\n  Score: d.franchise_score,\n  Opponent: d.opponent,\n  \"Opp Score\": d.opponent_score,\n  \"W/L\": d.result,\n  Margin: d.margin &gt; 0 ? \"+\" + d.margin.toFixed(1) : d.margin.toFixed(1),\n  Rank: d.week_rank\n})), {\n  rows: 15,\n  sort: \"Week\"\n})"
+  },
+  {
+    "objectID": "draft.html",
+    "href": "draft.html",
+    "title": "Draft Analysis",
     "section": "",
-    "text": "install.packages(c(\"nflreadr\", \"nflplotR\", \"ggpath\"))\n\n\n\nsetwd(\"path/to/fantasy-league\")\nsource(\"R/nflverse_data.R\")\nThis creates data/nflverse_joined.rds with: - Real game dates for every NFL week (fixes month determination) - Player ID crosswalk (ESPN → GSIS → headshots) - Team logos and colors - Opponent position rankings (OPRK)\n\n\n\nCopy the new R/data_prep.R over the old one.\n\n\n\nCopy players.qmd, draft.qmd, nfl_teams.qmd, scatter.qmd into the project root.\n\n\n\nAdd these to the navbar left: section:\n  navbar:\n    left:\n      - text: \"Leaderboards\"\n        href: index.qmd\n      - text: \"Manager Profiles\"\n        href: managers.qmd\n      - text: \"Head-to-Head\"\n        href: h2h.qmd\n      - text: \"Season Explorer\"\n        href: seasons.qmd\n      - text: \"Player Profiles\"\n        href: players.qmd\n      - text: \"Draft Analysis\"\n        href: draft.qmd\n      - text: \"NFL Teams\"\n        href: nfl_teams.qmd\n      - text: \"Points Scatter\"\n        href: scatter.qmd\n\n\n\nrmdir /s /q _freeze\nrmdir /s /q docs\nquarto render"
+    "text": "ddata = FileAttachment(\"draft_data.json\").json()"
   },
   {
-    "objectID": "UPDATE_GUIDE.html#what-each-fix-addresses",
-    "href": "UPDATE_GUIDE.html#what-each-fix-addresses",
-    "title": "Fantasy League Website — Update Guide",
+    "objectID": "draft.html#draft-position-vs-final-position-rank",
+    "href": "draft.html#draft-position-vs-final-position-rank",
+    "title": "Draft Analysis",
+    "section": "Draft Position vs Final Position Rank",
+    "text": "Draft Position vs Final Position Rank\nHow did each draft pick perform relative to where they were drafted? Points above the diagonal = outperformed draft slot.\n\nviewof draftSeason = Inputs.select(\n  [...new Set(ddata.draft_analysis.map(d =&gt; d.season))].sort(),\n  {label: \"Season:\", value: Math.max(...ddata.draft_analysis.map(d =&gt; d.season))}\n)\n\n\n\n\n\n\n\nviewof draftPos = Inputs.select(\n  [\"QB\", \"RB\", \"WR\", \"TE\", \"All\"],\n  {label: \"Position:\", value: \"All\"}\n)\n\n\n\n\n\n\n\nda = ddata.draft_analysis\n  .filter(d =&gt; d.season === draftSeason)\n  .filter(d =&gt; draftPos === \"All\" || d.pos === draftPos)\n\n\n\n\n\n\n\n{\n  const maxRank = Math.max(...da.map(d =&gt; Math.max(d.draft_pos_rank || 0, d.league_pos_rank || 0))) + 2;\n  return Plot.plot({\n    width: 700,\n    height: 500,\n    x: {label: \"Draft Position Rank (at position)\", domain: [1, maxRank]},\n    y: {label: \"Final Season Rank (at position)\", domain: [maxRank, 1]},\n    marks: [\n      Plot.line([[1, 1], [maxRank, maxRank]], {stroke: \"#ccc\", strokeDasharray: \"5,3\"}),\n      Plot.dot(da, {\n        x: \"draft_pos_rank\",\n        y: \"league_pos_rank\",\n        fill: d =&gt; d.pos === \"QB\" ? \"#e41a1c\" : d.pos === \"RB\" ? \"#377eb8\" : d.pos === \"WR\" ? \"#4daf4a\" : \"#ff7f00\",\n        r: 5,\n        tip: true,\n        title: d =&gt; d.player_name + \" (\" + d.pos + \") - Rd \" + d.round + \" Pk \" + d.pick + \" by \" + d.owner + \" - Draft Rank: \" + d.draft_pos_rank + \" Final: \" + d.league_pos_rank + \" (\" + (d.total_pts || 0) + \" pts)\"\n      }),\n      Plot.text(da.filter(d =&gt; Math.abs((d.draft_pos_rank || 0) - (d.league_pos_rank || 0)) &gt; 5), {\n        x: \"draft_pos_rank\", y: \"league_pos_rank\",\n        text: \"player_name\",\n        fontSize: 9,\n        dx: 8\n      })\n    ]\n  });\n}"
+  },
+  {
+    "objectID": "draft.html#position-rank-lost-by-round",
+    "href": "draft.html#position-rank-lost-by-round",
+    "title": "Draft Analysis",
+    "section": "Position Rank Lost by Round",
+    "text": "Position Rank Lost by Round\nAverage finish rank by draft round — how much value drops off?\n\nrs = ddata.round_summary\n\n\n\n\n\n\n\n{\n  const filtered = rs.filter(d =&gt; [\"QB\",\"RB\",\"WR\",\"TE\"].includes(d.pos));\n  return Plot.plot({\n    width: 800,\n    height: 400,\n    x: {label: \"Draft Round\", tickFormat: \"d\"},\n    y: {label: \"Avg Final Position Rank\", grid: true},\n    color: {legend: true},\n    marks: [\n      Plot.lineY(filtered, {\n        x: \"round\", y: \"avg_rank\",\n        stroke: \"pos\",\n        strokeWidth: 2,\n        tip: true,\n        title: d =&gt; d.pos + \" Rd \" + d.round + \": Avg Rank \" + d.avg_rank + \" (\" + d.picks + \" picks, \" + d.hit_rate + \"% hit rate)\"\n      }),\n      Plot.dot(filtered, {x: \"round\", y: \"avg_rank\", fill: \"pos\", r: 4})\n    ]\n  });\n}"
+  },
+  {
+    "objectID": "draft.html#position-rank-by-year-and-round-heatmap",
+    "href": "draft.html#position-rank-by-year-and-round-heatmap",
+    "title": "Draft Analysis",
+    "section": "Position Rank by Year and Round (Heatmap)",
+    "text": "Position Rank by Year and Round (Heatmap)\n\nrby = ddata.round_by_year\n\n\n\n\n\n\n\nInputs.table(rby.sort((a, b) =&gt; a.season - b.season || a.round - b.round).map(d =&gt; ({\n  Season: d.season,\n  Round: d.round,\n  Picks: d.picks,\n  \"Avg Pts\": d.avg_pts,\n  \"Hit Rate %\": d.hit_rate\n})), {\n  rows: 20,\n  sort: \"Season\"\n})"
+  },
+  {
+    "objectID": "draft.html#positions-drafted-before-round-x-vs-team-points",
+    "href": "draft.html#positions-drafted-before-round-x-vs-team-points",
+    "title": "Draft Analysis",
+    "section": "Positions Drafted Before Round X vs Team Points",
+    "text": "Positions Drafted Before Round X vs Team Points\nHow does drafting more of a position early correlate with team success?\n\nviewof scatterPos = Inputs.select([\"QB\", \"RB\", \"WR\", \"TE\"], {label: \"Position:\", value: \"RB\"})\n\n\n\n\n\n\n\nviewof roundThreshold = Inputs.range([1, 10], {label: \"Before Round:\", step: 1, value: 4})\n\n\n\n\n\n\n\npbr = ddata.pos_before_round\n  .filter(d =&gt; d.pos === scatterPos && d.round_threshold === roundThreshold)\n\n\n\n\n\n\n\n{\n  return Plot.plot({\n    width: 700,\n    height: 400,\n    x: {label: scatterPos + \"s drafted in rounds 1-\" + roundThreshold},\n    y: {label: \"Total Team Points (Regular Season)\", grid: true},\n    marks: [\n      Plot.dot(pbr, {\n        x: \"count\", y: \"team_pts\",\n        fill: \"owner\",\n        r: 5,\n        tip: true,\n        title: d =&gt; d.owner + \" \" + d.season + \" - \" + d.count + \" \" + scatterPos + \"s drafted - \" + d.team_pts + \" pts\"\n      }),\n      Plot.linearRegressionY(pbr, {x: \"count\", y: \"team_pts\", stroke: \"#999\", strokeDasharray: \"5,3\"})\n    ]\n  });\n}"
+  },
+  {
+    "objectID": "draft.html#best-late-round-steals-round-5",
+    "href": "draft.html#best-late-round-steals-round-5",
+    "title": "Draft Analysis",
+    "section": "Best Late-Round Steals (Round 5+)",
+    "text": "Best Late-Round Steals (Round 5+)\n\nInputs.table(ddata.best_picks.map(d =&gt; ({\n  Season: d.season,\n  Player: d.player_name,\n  Pos: d.pos,\n  Round: d.round,\n  Pick: d.pick,\n  Manager: d.owner,\n  \"Pos Rank\": d.league_pos_rank,\n  \"Total Pts\": d.total_pts\n})), {\n  rows: 20,\n  sort: \"Pos Rank\"\n})"
+  },
+  {
+    "objectID": "draft.html#worst-early-round-busts-rounds-1-3",
+    "href": "draft.html#worst-early-round-busts-rounds-1-3",
+    "title": "Draft Analysis",
+    "section": "Worst Early-Round Busts (Rounds 1-3)",
+    "text": "Worst Early-Round Busts (Rounds 1-3)\n\nInputs.table(ddata.worst_picks.map(d =&gt; ({\n  Season: d.season,\n  Player: d.player_name,\n  Pos: d.pos,\n  Round: d.round,\n  Pick: d.pick,\n  Manager: d.owner,\n  \"Pos Rank\": d.league_pos_rank,\n  \"Total Pts\": d.total_pts\n})), {\n  rows: 20,\n  sort: \"Pos Rank\",\n  reverse: true\n})"
+  },
+  {
+    "objectID": "draft.html#draft-capital-efficiency-by-manager",
+    "href": "draft.html#draft-capital-efficiency-by-manager",
+    "title": "Draft Analysis",
+    "section": "Draft Capital Efficiency by Manager",
+    "text": "Draft Capital Efficiency by Manager\nAverage points produced per draft round.\n\nviewof effOwner = Inputs.select(ddata.owners, {label: \"Manager:\", value: ddata.owners[0]})\n\n\n\n\n\n\n\nde = ddata.draft_efficiency.filter(d =&gt; d.owner === effOwner)\n\n\n\n\n\n\n\n{\n  return Plot.plot({\n    width: 700,\n    height: 350,\n    x: {label: \"Draft Round\", tickFormat: \"d\"},\n    y: {label: \"Avg Points Produced\", grid: true},\n    marks: [\n      Plot.barY(de, {\n        x: \"round\", y: \"avg_pts\",\n        fill: \"#4682b4\",\n        tip: true,\n        title: d =&gt; \"Round \" + d.round + \": \" + d.picks + \" picks, \" + d.avg_pts + \" avg pts, Avg Rank: \" + d.avg_rank\n      })\n    ]\n  });\n}"
+  },
+  {
+    "objectID": "draft.html#position-run-analysis",
+    "href": "draft.html#position-run-analysis",
+    "title": "Draft Analysis",
+    "section": "Position Run Analysis",
+    "text": "Position Run Analysis\nWhen was each position first drafted each year?\n\npfp = ddata.pos_first_pick\n\n\n\n\n\n\n\n{\n  const filtered = pfp.filter(d =&gt; [\"QB\",\"RB\",\"WR\",\"TE\"].includes(d.pos));\n  return Plot.plot({\n    width: 800,\n    height: 400,\n    x: {label: \"Season\", tickFormat: \"d\"},\n    y: {label: \"Overall Pick #\", grid: true, reverse: true},\n    color: {legend: true},\n    marks: [\n      Plot.line(filtered, {x: \"season\", y: \"first_overall_pick\", stroke: \"pos\", strokeWidth: 2}),\n      Plot.dot(filtered, {\n        x: \"season\", y: \"first_overall_pick\", fill: \"pos\", r: 5,\n        tip: true,\n        title: d =&gt; d.season + \" \" + d.pos + \": \" + d.player + \" (Pick \" + d.first_overall_pick + \" by \" + d.drafter + \")\"\n      })\n    ]\n  });\n}"
+  },
+  {
+    "objectID": "records.html",
+    "href": "records.html",
+    "title": "Leaderboards & Records",
     "section": "",
-    "text": "Before: Approximated from week number (week 1-4 = Sep, 5-8 = Oct, etc.) After: Joins nflverse games.csv to get actual gameday dates. NFL Week 1 can be Sept 5 or Sept 14 depending on the year — now it uses the real date. December records now include postseason games that fall in December/January.\n\n\n\nBefore: Playoff weeks where a manager had a bye (no opponent) caused NA issues. The schedule table only contains rows for games actually played — if you have a first-round bye, you simply don’t appear in that week’s schedule. After: Postseason records now count only games played. No more NAs. Also separated into three categories: - Postseason Success — all games past regular season - Playoff Success — postseason games for teams that finished 1-6 - Sacko Success — postseason games for teams that finished 7-12\n\n\n\nAdded to index.qmd and managers.qmd: - Bar chart of average points above/below weekly median, by manager (overall) - By-season line chart for each manager - Same for mean - Percentage of weeks above median/mean\n\n\n\n\nEvery team-season as a dot: X = Points For, Y = Points Against\nColors: Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed\nFilter by manager or view all\nHover for details"
+    "text": "Regular season only. Ties shown separately."
   },
   {
-    "objectID": "UPDATE_GUIDE.html#additional-ideas-implemented",
-    "href": "UPDATE_GUIDE.html#additional-ideas-implemented",
-    "title": "Fantasy League Website — Update Guide",
+    "objectID": "records.html#all-time-standings",
+    "href": "records.html#all-time-standings",
+    "title": "Leaderboards & Records",
     "section": "",
-    "text": "Most Points by Manager — Top 10 single-game performances for each manager\nPoints Above/Below Projection — Per-start vs projected, by season and position\nBoom/Bust Rate — Games at 2x projected (boom) vs 0.5x projected (bust)\nPlayer Consistency Score — Std dev and CV% of weekly scores (min 5 starts)\nPlayer Loyalty Index — Players rostered across 2+ seasons by same manager\nWaiver Wire Gems — (computed via draft join: undrafted players who produced)\nStreaming Success — One-week starts at K/DST/QB and their avg points\nPositional Scarcity Advantage — How much better than league avg at each position\nBest Individual Games — Searchable table of top single-week scores\nOPRK at Time of Start — (in data_prep.R, joinable): opponent rank when you started a player\n\nNote: OPRK is computed in nflverse_data.R but the join to individual starts requires matching the player’s opponent in that week to the defensive ranking. To add this to the player page, add this join in data_prep.R:\n# In the starters section, after joining player IDs:\nif (!is.null(nfl) && !is.null(nfl$oprk_weekly)) {\n  # Need opponent for each start: get from nflverse player_stats\n  active_starters &lt;- active_starters %&gt;%\n    left_join(\n      nfl$oprk_weekly %&gt;% select(season, week, defense, position, oprk_weekly),\n      by = c(\"season\", \"week\", \n             # 'team' here is the player's team, opponent is the defense\n             # Need to derive opponent — join via schedule\n             )\n    )\n}\n\n\n\n\nDraft Capital Efficiency — Points produced per pick by round, by manager\nRound-by-Round Hit Rate — % of picks finishing as top-24 at position\nPosition Run Analysis — When each position was first drafted each year\nBest Late Steals / Worst Early Busts — Round 5+ breakouts vs Rd 1-3 busts\nPositions Before Round X vs Team Points — Interactive scatter: adjust round threshold, see if drafting more RBs early correlates with winning\n\n\n\n\n\nTeam Diversity Index — Unique NFL teams started, per manager\nConference/Division Leanings — AFC vs NFC split, division breakdown\nPoints Production by Team — Total and per-start points from each NFL franchise\nTeam Efficiency — Avg points per start by NFL team (min 10 starts)\nTeam Logo Gallery — Visual display with logos, start counts, avg points"
+    "text": "Regular season only. Ties shown separately."
   },
   {
-    "objectID": "scatter.html",
-    "href": "scatter.html",
-    "title": "Points Scatter",
-    "section": "",
-    "text": "sdata = FileAttachment(\"scatter_data.json\").json()"
+    "objectID": "records.html#sacko-leaderboard-12th-place",
+    "href": "records.html#sacko-leaderboard-12th-place",
+    "title": "Leaderboards & Records",
+    "section": "Sacko Leaderboard (12th Place)",
+    "text": "Sacko Leaderboard (12th Place)"
   },
   {
-    "objectID": "scatter.html#all-seasons-points-for-vs-points-against",
-    "href": "scatter.html#all-seasons-points-for-vs-points-against",
-    "title": "Points Scatter",
-    "section": "All Seasons: Points For vs Points Against",
-    "text": "All Seasons: Points For vs Points Against\nEvery team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed.\n\nviewof scatterOwner = Inputs.select(\n  [\"All Managers\", ...sdata.owners],\n  {label: \"Filter by Manager:\", value: \"All Managers\"}\n)\n\n\n\n\n\n\n\nss = sdata.scatter.filter(d =&gt; scatterOwner === \"All Managers\" || d.owner === scatterOwner)\n\n\n\n\n\n\n\n{\n  const colorMap = {gold: \"#FFD700\", green: \"#28a745\", red: \"#dc3545\", gray: \"#999\"};\n  const maxPF = Math.max(...ss.map(d =&gt; d.points_for)) + 50;\n  const minPF = Math.min(...ss.map(d =&gt; d.points_for)) - 50;\n  const maxPA = Math.max(...ss.map(d =&gt; d.points_against)) + 50;\n  const minPA = Math.min(...ss.map(d =&gt; d.points_against)) - 50;\n  \n  return Plot.plot({\n    width: 800,\n    height: 600,\n    x: {label: \"Points For\", domain: [minPF, maxPF], grid: true},\n    y: {label: \"Points Against\", domain: [maxPA, minPA], grid: true},\n    marks: [\n      // Diagonal reference line (PF = PA)\n      Plot.line([[minPF, minPF], [maxPF, maxPF]], {stroke: \"#ccc\", strokeDasharray: \"5,3\"}),\n      // Points\n      Plot.dot(ss, {\n        x: \"points_for\", y: \"points_against\",\n        fill: d =&gt; colorMap[d.point_color] || \"#999\",\n        stroke: d =&gt; d.point_color === \"gold\" ? \"#B8860B\" : \"#555\",\n        strokeWidth: d =&gt; d.point_color === \"gold\" ? 2 : 0.5,\n        r: d =&gt; d.point_color === \"gold\" ? 8 : d.point_color === \"red\" ? 7 : 5,\n        tip: true,\n        title: d =&gt; d.owner + \" \" + d.season + \" (\" + (d.team_name || \"\") + \") - PF: \" + d.points_for + \" PA: \" + d.points_against + \" - #\" + d.league_rank + \" \" + d.point_label\n      }),\n      // Labels for champions and sackos\n      Plot.text(ss.filter(d =&gt; d.is_champion || d.is_sacko), {\n        x: \"points_for\", y: \"points_against\",\n        text: d =&gt; d.owner.split(\" \")[0] + \" '\" + String(d.season).slice(2),\n        fontSize: 9,\n        dx: 10, dy: -2\n      })\n    ]\n  });\n}\n\n\n\n\n\n\n\nLegend\n\nhtml`\n&lt;div style=\"display:flex; gap:20px; justify-content:center; margin:10px 0;\"&gt;\n  &lt;span&gt;&lt;span style=\"display:inline-block; width:14px; height:14px; background:#FFD700; border:2px solid #B8860B; border-radius:50%; vertical-align:middle;\"&gt;&lt;/span&gt; Champion&lt;/span&gt;\n  &lt;span&gt;&lt;span style=\"display:inline-block; width:12px; height:12px; background:#28a745; border-radius:50%; vertical-align:middle;\"&gt;&lt;/span&gt; Playoffs&lt;/span&gt;\n  &lt;span&gt;&lt;span style=\"display:inline-block; width:12px; height:12px; background:#dc3545; border-radius:50%; vertical-align:middle;\"&gt;&lt;/span&gt; Sacko&lt;/span&gt;\n  &lt;span&gt;&lt;span style=\"display:inline-block; width:12px; height:12px; background:#999; border-radius:50%; vertical-align:middle;\"&gt;&lt;/span&gt; Missed&lt;/span&gt;\n&lt;/div&gt;\n&lt;p style=\"text-align:center; color:#666; font-size:0.85em;\"&gt;Above the diagonal = outscored opponents overall. Below = outscored by opponents.&lt;/p&gt;\n`"
+    "objectID": "records.html#wins-over-expected",
+    "href": "records.html#wins-over-expected",
+    "title": "Leaderboards & Records",
+    "section": "Wins Over Expected",
+    "text": "Wins Over Expected\nRegular season only.\n\nOverall\n\n\n\n\n\n\n\n\nBy Season"
   },
   {
-    "objectID": "scatter.html#by-manager",
-    "href": "scatter.html#by-manager",
-    "title": "Points Scatter",
-    "section": "By Manager",
-    "text": "By Manager\n\nviewof mgrFilter = Inputs.select(sdata.owners, {label: \"Manager:\", value: sdata.owners[0]})\n\n\n\n\n\n\n\nmgrSS = sdata.scatter.filter(d =&gt; d.owner === mgrFilter)\n\n\n\n\n\n\n\n{\n  const colorMap = {gold: \"#FFD700\", green: \"#28a745\", red: \"#dc3545\", gray: \"#999\"};\n  return Plot.plot({\n    width: 700,\n    height: 450,\n    x: {label: \"Points For\", grid: true},\n    y: {label: \"Points Against\", grid: true},\n    marks: [\n      Plot.dot(mgrSS, {\n        x: \"points_for\", y: \"points_against\",\n        fill: d =&gt; colorMap[d.point_color] || \"#999\",\n        stroke: \"#333\",\n        strokeWidth: 0.5,\n        r: 6,\n        tip: true,\n        title: d =&gt; d.season + \" (\" + (d.team_name || \"\") + \") - PF: \" + d.points_for + \" PA: \" + d.points_against + \" #\" + d.league_rank + \" \" + d.point_label\n      }),\n      Plot.text(mgrSS, {\n        x: \"points_for\", y: \"points_against\",\n        text: d =&gt; \"'\" + String(d.season).slice(2),\n        fontSize: 10, dy: -10\n      })\n    ]\n  });\n}\n\n\n\n\n\n\n\nInputs.table(mgrSS.sort((a, b) =&gt; a.season - b.season).map(d =&gt; ({\n  Season: d.season,\n  Team: d.team_name || \"\",\n  PF: d.points_for,\n  PA: d.points_against,\n  Rank: d.league_rank,\n  Result: d.point_label\n})), {\n  rows: 15\n})"
+    "objectID": "records.html#scoring-consistency",
+    "href": "records.html#scoring-consistency",
+    "title": "Leaderboards & Records",
+    "section": "Scoring Consistency",
+    "text": "Scoring Consistency\nLower CV% = more consistent week to week. Regular season only.\n\nOverall\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBy Season (Scatterplot)"
+  },
+  {
+    "objectID": "records.html#postseason-success",
+    "href": "records.html#postseason-success",
+    "title": "Leaderboards & Records",
+    "section": "Postseason Success",
+    "text": "Postseason Success\nAll post-regular-season games, including both playoff bracket (seeds 1–6) and sacko bracket (seeds 7–12). Note: 1st and 2nd place teams receive a first-round bye, so top seeds may have fewer total postseason games.\n\nOverall Postseason\n\n\n\n\n\n\n\n\nPlayoff Success (Seeds 1–6)\nRecord for teams that finished in the top 6 during regular season.\n\n\n\n\n\n\n\n\nSacko Success (Seeds 7–12)\nRecord for teams that finished 7th–12th during regular season."
+  },
+  {
+    "objectID": "records.html#close-game-kings",
+    "href": "records.html#close-game-kings",
+    "title": "Leaderboards & Records",
+    "section": "Close Game Kings",
+    "text": "Close Game Kings\nRegular season only."
+  },
+  {
+    "objectID": "records.html#record-by-month",
+    "href": "records.html#record-by-month",
+    "title": "Leaderboards & Records",
+    "section": "Record by Month",
+    "text": "Record by Month\nRegular season only. Shows W-L(-T) record and win %."
+  },
+  {
+    "objectID": "records.html#position-averages-2018",
+    "href": "records.html#position-averages-2018",
+    "title": "Leaderboards & Records",
+    "section": "Position Averages (2018+)",
+    "text": "Position Averages (2018+)\n\nOverall\n\n\n\n\n\n\n\n\nBy Season (All Managers)\nFind the highest-scoring QB season ever, best WR average, etc."
+  },
+  {
+    "objectID": "records.html#flex-tendencies-2018",
+    "href": "records.html#flex-tendencies-2018",
+    "title": "Leaderboards & Records",
+    "section": "Flex Tendencies (2018+)",
+    "text": "Flex Tendencies (2018+)\n\nOverall\n\n\n\n\n\n\n\n\nBy Season"
+  },
+  {
+    "objectID": "records.html#flex-points-by-position-2018",
+    "href": "records.html#flex-points-by-position-2018",
+    "title": "Leaderboards & Records",
+    "section": "Flex Points by Position (2018+)",
+    "text": "Flex Points by Position (2018+)\n\nOverall\n\n\n\n\n\n\n\n\nBy Season"
+  },
+  {
+    "objectID": "records.html#unique-players-started-2018",
+    "href": "records.html#unique-players-started-2018",
+    "title": "Leaderboards & Records",
+    "section": "Unique Players Started (2018+)",
+    "text": "Unique Players Started (2018+)\nMost unique players = most roster churn. Fewest = ride or die."
+  },
+  {
+    "objectID": "records.html#single-season-records",
+    "href": "records.html#single-season-records",
+    "title": "Leaderboards & Records",
+    "section": "Single-Season Records",
+    "text": "Single-Season Records\nRegular season only."
   },
   {
     "objectID": "players.html",
     "href": "players.html",
     "title": "Player Profiles",
     "section": "",
-    "text": "Note\n\n\n\nPlayer data available from 2018-2025 (ESPN API limitation). Headshots from nflverse.\ndata = FileAttachment(\"players_data.json\").json()\nviewof selectedOwner = Inputs.select(data.owners, {label: \"Select Manager:\", value: data.owners[0]})"
+    "text": "Note\n\n\n\nPlayer data available from 2018-2026 (ESPN API limitation). Headshots from nflverse.\ndata = FileAttachment(\"players_data.json\").json()\nviewof selectedOwner = Inputs.select(data.owners, {label: \"Select Manager:\", value: data.owners[0]})"
   },
   {
     "objectID": "players.html#most-started-players-by-position",
@@ -112,11 +301,32 @@
     "text": "All Players Started (2018+)\nFull searchable table of every player started by this manager.\n\nfp = data.fav_players.filter(d =&gt; d.owner === selectedOwner)\n  .sort((a, b) =&gt; b.starts - a.starts)\n\n\n\n\n\n\n\nInputs.table(fp.map(d =&gt; ({\n  Player: d.player_name,\n  Pos: d.pos,\n  Team: d.team,\n  Starts: d.starts,\n  \"Avg Pts\": d.avg_pts,\n  \"Total Pts\": d.total_pts\n})), {\n  rows: 20,\n  sort: \"Starts\",\n  reverse: true\n})"
   },
   {
+    "objectID": "h2h.html",
+    "href": "h2h.html",
+    "title": "Head-to-Head",
+    "section": "",
+    "text": "viewof manager1 = Inputs.select(owners_js, {label: \"Manager 1\", value: \"Alex Hanson\"})\n\n\n\n\n\n\n\nviewof manager2 = Inputs.select(owners_js, {label: \"Manager 2\", value: \"Mitch D\"})\nh2h_data = transpose(h2h_js)\ngame_data = transpose(game_log_js)\n\n// Filter to their matchups\nrecord = h2h_data.filter(d =&gt; d.owner === manager1 && d.opponent === manager2)[0]\nrecord2 = h2h_data.filter(d =&gt; d.owner === manager2 && d.opponent === manager1)[0]\ngames = game_data.filter(d =&gt; d.owner === manager1 && d.opponent === manager2)"
+  },
+  {
+    "objectID": "h2h.html#manager1-vs-manager2",
+    "href": "h2h.html#manager1-vs-manager2",
+    "title": "Head-to-Head",
+    "section": " vs ",
+    "text": "vs \nAll games (regular season + postseason).\n\nhtml`&lt;div class=\"grid-2\"&gt;\n  &lt;div class=\"stat-card\"&gt;\n    &lt;div class=\"stat-value\"&gt;${record ? record.wins + '-' + record.losses + (record.ties &gt; 0 ? '-' + record.ties : '') : '—'}&lt;/div&gt;\n    &lt;div class=\"stat-label\"&gt;${manager1} Record&lt;/div&gt;\n  &lt;/div&gt;\n  &lt;div class=\"stat-card\"&gt;\n    &lt;div class=\"stat-value\"&gt;${record ? (record.win_pct * 100).toFixed(1) + '%' : '—'}&lt;/div&gt;\n    &lt;div class=\"stat-label\"&gt;${manager1} Win%&lt;/div&gt;\n  &lt;/div&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\nhtml`&lt;div class=\"grid-2\"&gt;\n  &lt;div class=\"stat-card\"&gt;\n    &lt;div class=\"stat-value\"&gt;${record ? record.avg_pf : '—'}&lt;/div&gt;\n    &lt;div class=\"stat-label\"&gt;${manager1} Avg PF&lt;/div&gt;\n  &lt;/div&gt;\n  &lt;div class=\"stat-card\"&gt;\n    &lt;div class=\"stat-value\"&gt;${record2 ? record2.avg_pf : '—'}&lt;/div&gt;\n    &lt;div class=\"stat-label\"&gt;${manager2} Avg PF&lt;/div&gt;\n  &lt;/div&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\nMargin Distribution\n\nPlot.plot({\n  width: 800,\n  height: 300,\n  x: {label: \"Margin (positive = \" + manager1 + \" win)\"},\n  y: {label: \"Count\"},\n  marks: [\n    Plot.rectY(games, Plot.binX({y: \"count\"}, {\n      x: \"margin\",\n      fill: d =&gt; d.margin &gt; 0 ? \"#28a745\" : d.margin &lt; 0 ? \"#dc3545\" : \"#888\",\n      thresholds: 10\n    })),\n    Plot.ruleX([0], {stroke: \"#888\", strokeDasharray: \"4,4\"})\n  ]\n})\n\n\n\n\n\n\n\n\nGame Log\n\nInputs.table(games.map(d =&gt; ({\n  Season: d.season,\n  Week: d.week,\n  Type: d.is_reg ? \"Reg\" : \"Post\",\n  [manager1]: d.franchise_score,\n  [manager2]: d.opponent_score,\n  \"W/L\": d.result,\n  Margin: d.margin &gt; 0 ? \"+\" + d.margin.toFixed(1) : d.margin.toFixed(1)\n})), {\n  rows: 20,\n  sort: \"Season\",\n  reverse: true\n})\n\n\n\n\n\n\n\n\nSeason-by-Season\n\n{\n  const bySeason = {};\n  games.forEach(g =&gt; {\n    const s = g.season;\n    if (!bySeason[s]) bySeason[s] = {season: s, wins: 0, losses: 0, ties: 0, games: 0, margin_sum: 0};\n    bySeason[s].games++;\n    bySeason[s].margin_sum += g.margin;\n    if (g.result === \"W\") bySeason[s].wins++;\n    else if (g.result === \"L\") bySeason[s].losses++;\n    else bySeason[s].ties++;\n  });\n  const seasonData = Object.values(bySeason).sort((a,b) =&gt; a.season - b.season);\n  return Plot.plot({\n    width: 800,\n    height: 300,\n    x: {label: \"Season\", tickFormat: \"d\"},\n    y: {label: \"Avg Margin\", grid: true},\n    marks: [\n      Plot.barY(seasonData, {\n        x: \"season\",\n        y: d =&gt; d.margin_sum / d.games,\n        fill: d =&gt; d.margin_sum &gt;= 0 ? \"#28a745\" : \"#dc3545\",\n        tip: true,\n        title: d =&gt; `${d.season}: ${d.wins}-${d.losses}${d.ties &gt; 0 ? '-' + d.ties : ''}\\nAvg margin: ${d.margin_sum / d.games &gt; 0 ? '+' : ''}${(d.margin_sum / d.games).toFixed(1)}`\n      }),\n      Plot.ruleY([0])\n    ]\n  });\n}"
+  },
+  {
+    "objectID": "h2h.html#full-h2h-matrix",
+    "href": "h2h.html#full-h2h-matrix",
+    "title": "Head-to-Head",
+    "section": "Full H2H Matrix",
+    "text": "Full H2H Matrix\nAll-time wins for each matchup (row manager’s wins vs column manager). Includes regular season and postseason.\n\n{\n  const owners = owners_js.slice().sort();\n  const matrix = owners.map(o1 =&gt; {\n    const row = {Manager: o1};\n    owners.forEach(o2 =&gt; {\n      if (o1 === o2) { row[o2] = \"—\"; return; }\n      const rec = h2h_data.find(d =&gt; d.owner === o1 && d.opponent === o2);\n      row[o2] = rec ? rec.wins : 0;\n    });\n    return row;\n  });\n  return Inputs.table(matrix, {\n    columns: [\"Manager\", ...owners],\n    rows: 12\n  });\n}"
+  },
+  {
     "objectID": "managers.html",
     "href": "managers.html",
     "title": "Manager Profiles",
     "section": "",
-    "text": "Joined real game dates for month determination\nJoined 24771 of 26591 starter rows with nflverse IDs\n\n══════════════════════════════════════════════════════════════════\nData prep complete.\n══════════════════════════════════════════════════════════════════\ndata = FileAttachment(\"managers_data.json\").json()\nviewof selectedOwner = Inputs.select(data.owners, {label: \"Select Manager\", value: \"Alex Hanson\"})\nmgr     = data.alltime.filter(d =&gt; d.owner === selectedOwner)[0]\nseasons = data.season_rec.filter(d =&gt; d.owner === selectedOwner)\nwoe_mgr = data.woe_alltime.filter(d =&gt; d.owner === selectedOwner)[0]\nwoe_s   = data.woe_season.filter(d =&gt; d.owner === selectedOwner)\npb      = data.playoff_berth.filter(d =&gt; d.owner === selectedOwner)[0]\npsr     = data.postseason_rec.filter(d =&gt; d.owner === selectedOwner)[0]\nplr     = data.playoff_rec.filter(d =&gt; d.owner === selectedOwner)[0]\nskr     = data.sacko_rec.filter(d =&gt; d.owner === selectedOwner)[0]\ncl      = data.close.filter(d =&gt; d.owner === selectedOwner)[0]\nhl      = data.hard_luck.filter(d =&gt; d.owner === selectedOwner)[0]\nlw      = data.lucky.filter(d =&gt; d.owner === selectedOwner)[0]\nmo      = data.monthly.filter(d =&gt; d.owner === selectedOwner)\ncon     = data.consistency.filter(d =&gt; d.owner === selectedOwner)[0]\ncon_yr  = data.consist_yr.filter(d =&gt; d.owner === selectedOwner)\nmatchups = data.h2h.filter(d =&gt; d.owner === selectedOwner)\nchamps  = data.champions.filter(d =&gt; d.owner === selectedOwner)\nsacks   = data.sackos.filter(d =&gt; d.owner === selectedOwner)\n\ntp      = data.top_players.filter(d =&gt; d.owner === selectedOwner)\nft      = data.fav_teams.filter(d =&gt; d.owner === selectedOwner)\nfl      = data.flex.filter(d =&gt; d.owner === selectedOwner)\nfl_y    = data.flex_yr.filter(d =&gt; d.owner === selectedOwner)\nfp      = data.flex_pts.filter(d =&gt; d.owner === selectedOwner)\nfp_y    = data.flex_pts_yr.filter(d =&gt; d.owner === selectedOwner)\npa_mgr  = data.pos_avgs.filter(d =&gt; d.owner === selectedOwner)\npa_y    = data.pos_avgs_yr.filter(d =&gt; d.owner === selectedOwner)\nuq      = data.unique_p.filter(d =&gt; d.owner === selectedOwner)[0]\nuqy     = data.unique_yr.filter(d =&gt; d.owner === selectedOwner)\nppj     = data.pts_proj.filter(d =&gt; d.owner === selectedOwner)\nppjp    = data.pts_proj_pos.filter(d =&gt; d.owner === selectedOwner)"
+    "text": "data = FileAttachment(\"managers_data.json\").json()\nviewof selectedOwner = Inputs.select(data.owners, {label: \"Select Manager\", value: \"Alex Hanson\"})\nmgr     = data.alltime.filter(d =&gt; d.owner === selectedOwner)[0]\nseasons = data.season_rec.filter(d =&gt; d.owner === selectedOwner)\nwoe_mgr = data.woe_alltime.filter(d =&gt; d.owner === selectedOwner)[0]\nwoe_s   = data.woe_season.filter(d =&gt; d.owner === selectedOwner)\npb      = data.playoff_berth.filter(d =&gt; d.owner === selectedOwner)[0]\npsr     = data.postseason_rec.filter(d =&gt; d.owner === selectedOwner)[0]\nplr     = data.playoff_rec.filter(d =&gt; d.owner === selectedOwner)[0]\nskr     = data.sacko_rec.filter(d =&gt; d.owner === selectedOwner)[0]\ncl      = data.close.filter(d =&gt; d.owner === selectedOwner)[0]\nhl      = data.hard_luck.filter(d =&gt; d.owner === selectedOwner)[0]\nlw      = data.lucky.filter(d =&gt; d.owner === selectedOwner)[0]\nmo      = data.monthly.filter(d =&gt; d.owner === selectedOwner)\ncon     = data.consistency.filter(d =&gt; d.owner === selectedOwner)[0]\ncon_yr  = data.consist_yr.filter(d =&gt; d.owner === selectedOwner)\nmatchups = data.h2h.filter(d =&gt; d.owner === selectedOwner)\nchamps  = data.champions.filter(d =&gt; d.owner === selectedOwner)\nsacks   = data.sackos.filter(d =&gt; d.owner === selectedOwner)\n\ntp      = data.top_players.filter(d =&gt; d.owner === selectedOwner)\nft      = data.fav_teams.filter(d =&gt; d.owner === selectedOwner)\nfl      = data.flex.filter(d =&gt; d.owner === selectedOwner)\nfl_y    = data.flex_yr.filter(d =&gt; d.owner === selectedOwner)\nfp      = data.flex_pts.filter(d =&gt; d.owner === selectedOwner)\nfp_y    = data.flex_pts_yr.filter(d =&gt; d.owner === selectedOwner)\npa_mgr  = data.pos_avgs.filter(d =&gt; d.owner === selectedOwner)\npa_y    = data.pos_avgs_yr.filter(d =&gt; d.owner === selectedOwner)\nuq      = data.unique_p.filter(d =&gt; d.owner === selectedOwner)[0]\nuqy     = data.unique_yr.filter(d =&gt; d.owner === selectedOwner)\nppj     = data.pts_proj.filter(d =&gt; d.owner === selectedOwner)\nppjp    = data.pts_proj_pos.filter(d =&gt; d.owner === selectedOwner)"
   },
   {
     "objectID": "managers.html#overview",
@@ -130,7 +340,7 @@
     "href": "managers.html#season-by-season",
     "title": "Manager Profiles",
     "section": "Season-by-Season",
-    "text": "Season-by-Season\nRegular season only. Green = made playoffs, Red = missed. Team name shown for each season.\n\nInputs.table(seasons.map(d =&gt; ({\n  Season: d.season,\n  Team: d.franchise_name || selectedOwner,\n  Record: d.wins + \"-\" + d.losses + (d.ties &gt; 0 ? \"-\" + d.ties : \"\"),\n  PPG: d.avg_pf,\n  \"Opp PPG\": d.avg_pa,\n  Margin: d.margin,\n  \"Std Dev\": d.std_dev,\n  WOE: d.woe,\n  Rank: d.league_rank,\n  Playoffs: d.made_playoffs ? \"Yes\" : \"No\"\n})), {\n  rows: 20,\n  sort: \"Season\"\n})\n\n\n\n\n\n\n\nPlot.plot({\n  width: 900,\n  height: 350,\n  marginBottom: 40,\n  x: {label: \"Season\", tickFormat: \"d\"},\n  y: {label: \"Wins\", grid: true},\n  color: {legend: false},\n  marks: [\n    Plot.barY(seasons, {\n      x: \"season\", y: \"wins\",\n      fill: d =&gt; d.made_playoffs ? \"#28a745\" : \"#dc3545\",\n      tip: true,\n      title: d =&gt; d.season + \": \" + (d.franchise_name || selectedOwner) + \" | \" + d.wins + \"-\" + d.losses + \" (\" + d.avg_pf + \" ppg) | Rank: \" + d.league_rank\n    })\n  ]\n})"
+    "text": "Season-by-Season\nRegular season only. Green = made playoffs, Red = missed, Gray = season in progress. Team name shown for each season.\n\nInputs.table(seasons.map(d =&gt; ({\n  Season: d.season,\n  Team: d.franchise_name || selectedOwner,\n  Record: d.wins + \"-\" + d.losses + (d.ties &gt; 0 ? \"-\" + d.ties : \"\"),\n  PPG: d.avg_pf,\n  \"Opp PPG\": d.avg_pa,\n  Margin: d.margin,\n  \"Std Dev\": d.std_dev,\n  WOE: d.woe,\n  Rank: d.league_rank ?? \"TBD\",\n  Playoffs: d.made_playoffs == null ? \"TBD\" : d.made_playoffs ? \"Yes\" : \"No\"\n})), {\n  rows: 20,\n  sort: \"Season\"\n})\n\n\n\n\n\n\n\nPlot.plot({\n  width: 900,\n  height: 350,\n  marginBottom: 40,\n  x: {label: \"Season\", tickFormat: \"d\"},\n  y: {label: \"Wins\", grid: true},\n  color: {legend: false},\n  marks: [\n    Plot.barY(seasons, {\n      x: \"season\", y: \"wins\",\n      fill: d =&gt; d.made_playoffs == null ? \"#999\" : d.made_playoffs ? \"#28a745\" : \"#dc3545\",\n      tip: true,\n      title: d =&gt; d.season + \": \" + (d.franchise_name || selectedOwner) + \" | \" + d.wins + \"-\" + d.losses + \" (\" + d.avg_pf + \" ppg) | Rank: \" + (d.league_rank ?? \"TBD\")\n    })\n  ]\n})"
   },
   {
     "objectID": "managers.html#wins-over-expected",
@@ -217,137 +427,39 @@
     "text": "Unique Players Started (2018+)\n\nhtml`&lt;p&gt;Total: &lt;strong&gt;${uq ? uq.unique_total : '--'}&lt;/strong&gt; unique players.&lt;/p&gt;`\n\n\n\n\n\n\n\nInputs.table(uqy.map(d =&gt; ({\n  Season: d.season,\n  \"Unique Players\": d.unique\n})), {\n  rows: 10,\n  sort: \"Season\"\n})"
   },
   {
-    "objectID": "h2h.html",
-    "href": "h2h.html",
-    "title": "Head-to-Head",
+    "objectID": "UPDATE_GUIDE.html",
+    "href": "UPDATE_GUIDE.html",
+    "title": "Fantasy League Website — Update Guide",
     "section": "",
-    "text": "Joined real game dates for month determination\nJoined 24771 of 26591 starter rows with nflverse IDs\n\n══════════════════════════════════════════════════════════════════\nData prep complete.\n══════════════════════════════════════════════════════════════════\nh2h_data = transpose(h2h_js)\ngame_data = transpose(game_log_js)\n\n// Filter to their matchups\nrecord = h2h_data.filter(d =&gt; d.owner === manager1 && d.opponent === manager2)[0]\nrecord2 = h2h_data.filter(d =&gt; d.owner === manager2 && d.opponent === manager1)[0]\ngames = game_data.filter(d =&gt; d.owner === manager1 && d.opponent === manager2)"
+    "text": "R/nflverse_data.R — Run once to download nflverse data (game dates, headshots, logos, OPRK)\nR/data_prep.R — REPLACES your existing data_prep.R (all fixes included)\nplayers.qmd — New page: Player profiles with headshots\ndraft.qmd — New page: Draft analysis\nnfl_teams.qmd — New page: NFL teams by manager with logos\nscatter.qmd — New page: Points scatter (PF vs PA)\n\n\n\n\n\n_quarto.yml — Add new nav entries\nindex.qmd — Add points above mean/median plots\nmanagers.qmd — Add points above mean/median by-manager plots\n\n\n\n\n\n\n\n\ninstall.packages(c(\"nflreadr\", \"nflplotR\", \"ggpath\"))\n\n\n\nsetwd(\"path/to/fantasy-league\")\nsource(\"R/nflverse_data.R\")\nThis creates data/nflverse_joined.rds with: - Real game dates for every NFL week (fixes month determination) - Player ID crosswalk (ESPN → GSIS → headshots) - Team logos and colors - Opponent position rankings (OPRK)\n\n\n\nCopy the new R/data_prep.R over the old one.\n\n\n\nCopy players.qmd, draft.qmd, nfl_teams.qmd, scatter.qmd into the project root.\n\n\n\nAdd these to the navbar left: section:\n  navbar:\n    left:\n      - text: \"Leaderboards\"\n        href: index.qmd\n      - text: \"Manager Profiles\"\n        href: managers.qmd\n      - text: \"Head-to-Head\"\n        href: h2h.qmd\n      - text: \"Season Explorer\"\n        href: seasons.qmd\n      - text: \"Player Profiles\"\n        href: players.qmd\n      - text: \"Draft Analysis\"\n        href: draft.qmd\n      - text: \"NFL Teams\"\n        href: nfl_teams.qmd\n      - text: \"Points Scatter\"\n        href: scatter.qmd\n\n\n\nrmdir /s /q _freeze\nrmdir /s /q docs\nquarto render\n\n\n\n\n\n\n\nBefore: Approximated from week number (week 1-4 = Sep, 5-8 = Oct, etc.) After: Joins nflverse games.csv to get actual gameday dates. NFL Week 1 can be Sept 5 or Sept 14 depending on the year — now it uses the real date. December records now include postseason games that fall in December/January.\n\n\n\nBefore: Playoff weeks where a manager had a bye (no opponent) caused NA issues. The schedule table only contains rows for games actually played — if you have a first-round bye, you simply don’t appear in that week’s schedule. After: Postseason records now count only games played. No more NAs. Also separated into three categories: - Postseason Success — all games past regular season - Playoff Success — postseason games for teams that finished 1-6 - Sacko Success — postseason games for teams that finished 7-12\n\n\n\nAdded to index.qmd and managers.qmd: - Bar chart of average points above/below weekly median, by manager (overall) - By-season line chart for each manager - Same for mean - Percentage of weeks above median/mean\n\n\n\n\nEvery team-season as a dot: X = Points For, Y = Points Against\nColors: Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed\nFilter by manager or view all\nHover for details\n\n\n\n\n\n\n\n\n\nMost Points by Manager — Top 10 single-game performances for each manager\nPoints Above/Below Projection — Per-start vs projected, by season and position\nBoom/Bust Rate — Games at 2x projected (boom) vs 0.5x projected (bust)\nPlayer Consistency Score — Std dev and CV% of weekly scores (min 5 starts)\nPlayer Loyalty Index — Players rostered across 2+ seasons by same manager\nWaiver Wire Gems — (computed via draft join: undrafted players who produced)\nStreaming Success — One-week starts at K/DST/QB and their avg points\nPositional Scarcity Advantage — How much better than league avg at each position\nBest Individual Games — Searchable table of top single-week scores\nOPRK at Time of Start — (in data_prep.R, joinable): opponent rank when you started a player\n\nNote: OPRK is computed in nflverse_data.R but the join to individual starts requires matching the player’s opponent in that week to the defensive ranking. To add this to the player page, add this join in data_prep.R:\n# In the starters section, after joining player IDs:\nif (!is.null(nfl) && !is.null(nfl$oprk_weekly)) {\n  # Need opponent for each start: get from nflverse player_stats\n  active_starters &lt;- active_starters %&gt;%\n    left_join(\n      nfl$oprk_weekly %&gt;% select(season, week, defense, position, oprk_weekly),\n      by = c(\"season\", \"week\", \n             # 'team' here is the player's team, opponent is the defense\n             # Need to derive opponent — join via schedule\n             )\n    )\n}\n\n\n\n\nDraft Capital Efficiency — Points produced per pick by round, by manager\nRound-by-Round Hit Rate — % of picks finishing as top-24 at position\nPosition Run Analysis — When each position was first drafted each year\nBest Late Steals / Worst Early Busts — Round 5+ breakouts vs Rd 1-3 busts\nPositions Before Round X vs Team Points — Interactive scatter: adjust round threshold, see if drafting more RBs early correlates with winning\n\n\n\n\n\nTeam Diversity Index — Unique NFL teams started, per manager\nConference/Division Leanings — AFC vs NFC split, division breakdown\nPoints Production by Team — Total and per-start points from each NFL franchise\nTeam Efficiency — Avg points per start by NFL team (min 10 starts)\nTeam Logo Gallery — Visual display with logos, start counts, avg points"
   },
   {
-    "objectID": "h2h.html#manager1-vs-manager2",
-    "href": "h2h.html#manager1-vs-manager2",
-    "title": "Head-to-Head",
-    "section": " vs ",
-    "text": "vs \nAll games (regular season + postseason).\n\nhtml`&lt;div class=\"grid-2\"&gt;\n  &lt;div class=\"stat-card\"&gt;\n    &lt;div class=\"stat-value\"&gt;${record ? record.wins + '-' + record.losses + (record.ties &gt; 0 ? '-' + record.ties : '') : '—'}&lt;/div&gt;\n    &lt;div class=\"stat-label\"&gt;${manager1} Record&lt;/div&gt;\n  &lt;/div&gt;\n  &lt;div class=\"stat-card\"&gt;\n    &lt;div class=\"stat-value\"&gt;${record ? (record.win_pct * 100).toFixed(1) + '%' : '—'}&lt;/div&gt;\n    &lt;div class=\"stat-label\"&gt;${manager1} Win%&lt;/div&gt;\n  &lt;/div&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\nhtml`&lt;div class=\"grid-2\"&gt;\n  &lt;div class=\"stat-card\"&gt;\n    &lt;div class=\"stat-value\"&gt;${record ? record.avg_pf : '—'}&lt;/div&gt;\n    &lt;div class=\"stat-label\"&gt;${manager1} Avg PF&lt;/div&gt;\n  &lt;/div&gt;\n  &lt;div class=\"stat-card\"&gt;\n    &lt;div class=\"stat-value\"&gt;${record2 ? record2.avg_pf : '—'}&lt;/div&gt;\n    &lt;div class=\"stat-label\"&gt;${manager2} Avg PF&lt;/div&gt;\n  &lt;/div&gt;\n&lt;/div&gt;`\n\n\n\n\n\n\n\nMargin Distribution\n\nPlot.plot({\n  width: 800,\n  height: 300,\n  x: {label: \"Margin (positive = \" + manager1 + \" win)\"},\n  y: {label: \"Count\"},\n  marks: [\n    Plot.rectY(games, Plot.binX({y: \"count\"}, {\n      x: \"margin\",\n      fill: d =&gt; d.margin &gt; 0 ? \"#28a745\" : d.margin &lt; 0 ? \"#dc3545\" : \"#888\",\n      thresholds: 10\n    })),\n    Plot.ruleX([0], {stroke: \"#888\", strokeDasharray: \"4,4\"})\n  ]\n})\n\n\n\n\n\n\n\n\nGame Log\n\nInputs.table(games.map(d =&gt; ({\n  Season: d.season,\n  Week: d.week,\n  Type: d.is_reg ? \"Reg\" : \"Post\",\n  [manager1]: d.franchise_score,\n  [manager2]: d.opponent_score,\n  \"W/L\": d.result,\n  Margin: d.margin &gt; 0 ? \"+\" + d.margin.toFixed(1) : d.margin.toFixed(1)\n})), {\n  rows: 20,\n  sort: \"Season\",\n  reverse: true\n})\n\n\n\n\n\n\n\n\nSeason-by-Season\n\n{\n  const bySeason = {};\n  games.forEach(g =&gt; {\n    const s = g.season;\n    if (!bySeason[s]) bySeason[s] = {season: s, wins: 0, losses: 0, ties: 0, games: 0, margin_sum: 0};\n    bySeason[s].games++;\n    bySeason[s].margin_sum += g.margin;\n    if (g.result === \"W\") bySeason[s].wins++;\n    else if (g.result === \"L\") bySeason[s].losses++;\n    else bySeason[s].ties++;\n  });\n  const seasonData = Object.values(bySeason).sort((a,b) =&gt; a.season - b.season);\n  return Plot.plot({\n    width: 800,\n    height: 300,\n    x: {label: \"Season\", tickFormat: \"d\"},\n    y: {label: \"Avg Margin\", grid: true},\n    marks: [\n      Plot.barY(seasonData, {\n        x: \"season\",\n        y: d =&gt; d.margin_sum / d.games,\n        fill: d =&gt; d.margin_sum &gt;= 0 ? \"#28a745\" : \"#dc3545\",\n        tip: true,\n        title: d =&gt; `${d.season}: ${d.wins}-${d.losses}${d.ties &gt; 0 ? '-' + d.ties : ''}\\nAvg margin: ${d.margin_sum / d.games &gt; 0 ? '+' : ''}${(d.margin_sum / d.games).toFixed(1)}`\n      }),\n      Plot.ruleY([0])\n    ]\n  });\n}"
-  },
-  {
-    "objectID": "h2h.html#full-h2h-matrix",
-    "href": "h2h.html#full-h2h-matrix",
-    "title": "Head-to-Head",
-    "section": "Full H2H Matrix",
-    "text": "Full H2H Matrix\nAll-time wins for each matchup (row manager’s wins vs column manager). Includes regular season and postseason.\n\n{\n  const owners = owners_js.slice().sort();\n  const matrix = owners.map(o1 =&gt; {\n    const row = {Manager: o1};\n    owners.forEach(o2 =&gt; {\n      if (o1 === o2) { row[o2] = \"—\"; return; }\n      const rec = h2h_data.find(d =&gt; d.owner === o1 && d.opponent === o2);\n      row[o2] = rec ? rec.wins : 0;\n    });\n    return row;\n  });\n  return Inputs.table(matrix, {\n    columns: [\"Manager\", ...owners],\n    rows: 12\n  });\n}"
-  },
-  {
-    "objectID": "draft.html",
-    "href": "draft.html",
-    "title": "Draft Analysis",
+    "objectID": "UPDATE_GUIDE.html#files-in-this-update",
+    "href": "UPDATE_GUIDE.html#files-in-this-update",
+    "title": "Fantasy League Website — Update Guide",
     "section": "",
-    "text": "ddata = FileAttachment(\"draft_data.json\").json()"
+    "text": "R/nflverse_data.R — Run once to download nflverse data (game dates, headshots, logos, OPRK)\nR/data_prep.R — REPLACES your existing data_prep.R (all fixes included)\nplayers.qmd — New page: Player profiles with headshots\ndraft.qmd — New page: Draft analysis\nnfl_teams.qmd — New page: NFL teams by manager with logos\nscatter.qmd — New page: Points scatter (PF vs PA)\n\n\n\n\n\n_quarto.yml — Add new nav entries\nindex.qmd — Add points above mean/median plots\nmanagers.qmd — Add points above mean/median by-manager plots"
   },
   {
-    "objectID": "draft.html#draft-position-vs-final-position-rank",
-    "href": "draft.html#draft-position-vs-final-position-rank",
-    "title": "Draft Analysis",
-    "section": "Draft Position vs Final Position Rank",
-    "text": "Draft Position vs Final Position Rank\nHow did each draft pick perform relative to where they were drafted? Points above the diagonal = outperformed draft slot.\n\nviewof draftSeason = Inputs.select(\n  [...new Set(ddata.draft_analysis.map(d =&gt; d.season))].sort(),\n  {label: \"Season:\", value: 2024}\n)\n\n\n\n\n\n\n\nviewof draftPos = Inputs.select(\n  [\"QB\", \"RB\", \"WR\", \"TE\", \"All\"],\n  {label: \"Position:\", value: \"All\"}\n)\n\n\n\n\n\n\n\nda = ddata.draft_analysis\n  .filter(d =&gt; d.season === draftSeason)\n  .filter(d =&gt; draftPos === \"All\" || d.pos === draftPos)\n\n\n\n\n\n\n\n{\n  const maxRank = Math.max(...da.map(d =&gt; Math.max(d.draft_pos_rank || 0, d.league_pos_rank || 0))) + 2;\n  return Plot.plot({\n    width: 700,\n    height: 500,\n    x: {label: \"Draft Position Rank (at position)\", domain: [1, maxRank]},\n    y: {label: \"Final Season Rank (at position)\", domain: [maxRank, 1]},\n    marks: [\n      Plot.line([[1, 1], [maxRank, maxRank]], {stroke: \"#ccc\", strokeDasharray: \"5,3\"}),\n      Plot.dot(da, {\n        x: \"draft_pos_rank\",\n        y: \"league_pos_rank\",\n        fill: d =&gt; d.pos === \"QB\" ? \"#e41a1c\" : d.pos === \"RB\" ? \"#377eb8\" : d.pos === \"WR\" ? \"#4daf4a\" : \"#ff7f00\",\n        r: 5,\n        tip: true,\n        title: d =&gt; d.player_name + \" (\" + d.pos + \") - Rd \" + d.round + \" Pk \" + d.pick + \" by \" + d.owner + \" - Draft Rank: \" + d.draft_pos_rank + \" Final: \" + d.league_pos_rank + \" (\" + (d.total_pts || 0) + \" pts)\"\n      }),\n      Plot.text(da.filter(d =&gt; Math.abs((d.draft_pos_rank || 0) - (d.league_pos_rank || 0)) &gt; 5), {\n        x: \"draft_pos_rank\", y: \"league_pos_rank\",\n        text: \"player_name\",\n        fontSize: 9,\n        dx: 8\n      })\n    ]\n  });\n}"
-  },
-  {
-    "objectID": "draft.html#position-rank-lost-by-round",
-    "href": "draft.html#position-rank-lost-by-round",
-    "title": "Draft Analysis",
-    "section": "Position Rank Lost by Round",
-    "text": "Position Rank Lost by Round\nAverage finish rank by draft round — how much value drops off?\n\nrs = ddata.round_summary\n\n\n\n\n\n\n\n{\n  const filtered = rs.filter(d =&gt; [\"QB\",\"RB\",\"WR\",\"TE\"].includes(d.pos));\n  return Plot.plot({\n    width: 800,\n    height: 400,\n    x: {label: \"Draft Round\", tickFormat: \"d\"},\n    y: {label: \"Avg Final Position Rank\", grid: true},\n    color: {legend: true},\n    marks: [\n      Plot.lineY(filtered, {\n        x: \"round\", y: \"avg_rank\",\n        stroke: \"pos\",\n        strokeWidth: 2,\n        tip: true,\n        title: d =&gt; d.pos + \" Rd \" + d.round + \": Avg Rank \" + d.avg_rank + \" (\" + d.picks + \" picks, \" + d.hit_rate + \"% hit rate)\"\n      }),\n      Plot.dot(filtered, {x: \"round\", y: \"avg_rank\", fill: \"pos\", r: 4})\n    ]\n  });\n}"
-  },
-  {
-    "objectID": "draft.html#position-rank-by-year-and-round-heatmap",
-    "href": "draft.html#position-rank-by-year-and-round-heatmap",
-    "title": "Draft Analysis",
-    "section": "Position Rank by Year and Round (Heatmap)",
-    "text": "Position Rank by Year and Round (Heatmap)\n\nrby = ddata.round_by_year\n\n\n\n\n\n\n\nInputs.table(rby.sort((a, b) =&gt; a.season - b.season || a.round - b.round).map(d =&gt; ({\n  Season: d.season,\n  Round: d.round,\n  Picks: d.picks,\n  \"Avg Pts\": d.avg_pts,\n  \"Hit Rate %\": d.hit_rate\n})), {\n  rows: 20,\n  sort: \"Season\"\n})"
-  },
-  {
-    "objectID": "draft.html#positions-drafted-before-round-x-vs-team-points",
-    "href": "draft.html#positions-drafted-before-round-x-vs-team-points",
-    "title": "Draft Analysis",
-    "section": "Positions Drafted Before Round X vs Team Points",
-    "text": "Positions Drafted Before Round X vs Team Points\nHow does drafting more of a position early correlate with team success?\n\nviewof scatterPos = Inputs.select([\"QB\", \"RB\", \"WR\", \"TE\"], {label: \"Position:\", value: \"RB\"})\n\n\n\n\n\n\n\nviewof roundThreshold = Inputs.range([1, 10], {label: \"Before Round:\", step: 1, value: 4})\n\n\n\n\n\n\n\npbr = ddata.pos_before_round\n  .filter(d =&gt; d.pos === scatterPos && d.round_threshold === roundThreshold)\n\n\n\n\n\n\n\n{\n  return Plot.plot({\n    width: 700,\n    height: 400,\n    x: {label: scatterPos + \"s drafted in rounds 1-\" + roundThreshold},\n    y: {label: \"Total Team Points (Regular Season)\", grid: true},\n    marks: [\n      Plot.dot(pbr, {\n        x: \"count\", y: \"team_pts\",\n        fill: \"owner\",\n        r: 5,\n        tip: true,\n        title: d =&gt; d.owner + \" \" + d.season + \" - \" + d.count + \" \" + scatterPos + \"s drafted - \" + d.team_pts + \" pts\"\n      }),\n      Plot.linearRegressionY(pbr, {x: \"count\", y: \"team_pts\", stroke: \"#999\", strokeDasharray: \"5,3\"})\n    ]\n  });\n}"
-  },
-  {
-    "objectID": "draft.html#best-late-round-steals-round-5",
-    "href": "draft.html#best-late-round-steals-round-5",
-    "title": "Draft Analysis",
-    "section": "Best Late-Round Steals (Round 5+)",
-    "text": "Best Late-Round Steals (Round 5+)\n\nInputs.table(ddata.best_picks.map(d =&gt; ({\n  Season: d.season,\n  Player: d.player_name,\n  Pos: d.pos,\n  Round: d.round,\n  Pick: d.pick,\n  Manager: d.owner,\n  \"Pos Rank\": d.league_pos_rank,\n  \"Total Pts\": d.total_pts\n})), {\n  rows: 20,\n  sort: \"Pos Rank\"\n})"
-  },
-  {
-    "objectID": "draft.html#worst-early-round-busts-rounds-1-3",
-    "href": "draft.html#worst-early-round-busts-rounds-1-3",
-    "title": "Draft Analysis",
-    "section": "Worst Early-Round Busts (Rounds 1-3)",
-    "text": "Worst Early-Round Busts (Rounds 1-3)\n\nInputs.table(ddata.worst_picks.map(d =&gt; ({\n  Season: d.season,\n  Player: d.player_name,\n  Pos: d.pos,\n  Round: d.round,\n  Pick: d.pick,\n  Manager: d.owner,\n  \"Pos Rank\": d.league_pos_rank,\n  \"Total Pts\": d.total_pts\n})), {\n  rows: 20,\n  sort: \"Pos Rank\",\n  reverse: true\n})"
-  },
-  {
-    "objectID": "draft.html#draft-capital-efficiency-by-manager",
-    "href": "draft.html#draft-capital-efficiency-by-manager",
-    "title": "Draft Analysis",
-    "section": "Draft Capital Efficiency by Manager",
-    "text": "Draft Capital Efficiency by Manager\nAverage points produced per draft round.\n\nviewof effOwner = Inputs.select(ddata.owners, {label: \"Manager:\", value: ddata.owners[0]})\n\n\n\n\n\n\n\nde = ddata.draft_efficiency.filter(d =&gt; d.owner === effOwner)\n\n\n\n\n\n\n\n{\n  return Plot.plot({\n    width: 700,\n    height: 350,\n    x: {label: \"Draft Round\", tickFormat: \"d\"},\n    y: {label: \"Avg Points Produced\", grid: true},\n    marks: [\n      Plot.barY(de, {\n        x: \"round\", y: \"avg_pts\",\n        fill: \"#4682b4\",\n        tip: true,\n        title: d =&gt; \"Round \" + d.round + \": \" + d.picks + \" picks, \" + d.avg_pts + \" avg pts, Avg Rank: \" + d.avg_rank\n      })\n    ]\n  });\n}"
-  },
-  {
-    "objectID": "draft.html#position-run-analysis",
-    "href": "draft.html#position-run-analysis",
-    "title": "Draft Analysis",
-    "section": "Position Run Analysis",
-    "text": "Position Run Analysis\nWhen was each position first drafted each year?\n\npfp = ddata.pos_first_pick\n\n\n\n\n\n\n\n{\n  const filtered = pfp.filter(d =&gt; [\"QB\",\"RB\",\"WR\",\"TE\"].includes(d.pos));\n  return Plot.plot({\n    width: 800,\n    height: 400,\n    x: {label: \"Season\", tickFormat: \"d\"},\n    y: {label: \"Overall Pick #\", grid: true, reverse: true},\n    color: {legend: true},\n    marks: [\n      Plot.line(filtered, {x: \"season\", y: \"first_overall_pick\", stroke: \"pos\", strokeWidth: 2}),\n      Plot.dot(filtered, {\n        x: \"season\", y: \"first_overall_pick\", fill: \"pos\", r: 5,\n        tip: true,\n        title: d =&gt; d.season + \" \" + d.pos + \": \" + d.player + \" (Pick \" + d.first_overall_pick + \" by \" + d.drafter + \")\"\n      })\n    ]\n  });\n}"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "12 Pimps No Hoes",
+    "objectID": "UPDATE_GUIDE.html#setup-steps",
+    "href": "UPDATE_GUIDE.html#setup-steps",
+    "title": "Fantasy League Website — Update Guide",
     "section": "",
-    "text": "Joined real game dates for month determination\nJoined 24771 of 26591 starter rows with nflverse IDs\n\n══════════════════════════════════════════════════════════════════\nData prep complete.\n══════════════════════════════════════════════════════════════════"
+    "text": "install.packages(c(\"nflreadr\", \"nflplotR\", \"ggpath\"))\n\n\n\nsetwd(\"path/to/fantasy-league\")\nsource(\"R/nflverse_data.R\")\nThis creates data/nflverse_joined.rds with: - Real game dates for every NFL week (fixes month determination) - Player ID crosswalk (ESPN → GSIS → headshots) - Team logos and colors - Opponent position rankings (OPRK)\n\n\n\nCopy the new R/data_prep.R over the old one.\n\n\n\nCopy players.qmd, draft.qmd, nfl_teams.qmd, scatter.qmd into the project root.\n\n\n\nAdd these to the navbar left: section:\n  navbar:\n    left:\n      - text: \"Leaderboards\"\n        href: index.qmd\n      - text: \"Manager Profiles\"\n        href: managers.qmd\n      - text: \"Head-to-Head\"\n        href: h2h.qmd\n      - text: \"Season Explorer\"\n        href: seasons.qmd\n      - text: \"Player Profiles\"\n        href: players.qmd\n      - text: \"Draft Analysis\"\n        href: draft.qmd\n      - text: \"NFL Teams\"\n        href: nfl_teams.qmd\n      - text: \"Points Scatter\"\n        href: scatter.qmd\n\n\n\nrmdir /s /q _freeze\nrmdir /s /q docs\nquarto render"
   },
   {
-    "objectID": "index.html#championship-history",
-    "href": "index.html#championship-history",
-    "title": "12 Pimps No Hoes",
-    "section": "🏆 Championship History",
-    "text": "🏆 Championship History\n\n\n\n\n\n\n\nTitles Leaderboard"
+    "objectID": "UPDATE_GUIDE.html#what-each-fix-addresses",
+    "href": "UPDATE_GUIDE.html#what-each-fix-addresses",
+    "title": "Fantasy League Website — Update Guide",
+    "section": "",
+    "text": "Before: Approximated from week number (week 1-4 = Sep, 5-8 = Oct, etc.) After: Joins nflverse games.csv to get actual gameday dates. NFL Week 1 can be Sept 5 or Sept 14 depending on the year — now it uses the real date. December records now include postseason games that fall in December/January.\n\n\n\nBefore: Playoff weeks where a manager had a bye (no opponent) caused NA issues. The schedule table only contains rows for games actually played — if you have a first-round bye, you simply don’t appear in that week’s schedule. After: Postseason records now count only games played. No more NAs. Also separated into three categories: - Postseason Success — all games past regular season - Playoff Success — postseason games for teams that finished 1-6 - Sacko Success — postseason games for teams that finished 7-12\n\n\n\nAdded to index.qmd and managers.qmd: - Bar chart of average points above/below weekly median, by manager (overall) - By-season line chart for each manager - Same for mean - Percentage of weeks above median/mean\n\n\n\n\nEvery team-season as a dot: X = Points For, Y = Points Against\nColors: Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed\nFilter by manager or view all\nHover for details"
   },
   {
-    "objectID": "index.html#sacko-history-12th-place",
-    "href": "index.html#sacko-history-12th-place",
-    "title": "12 Pimps No Hoes",
-    "section": "💩 Sacko History (12th Place)",
-    "text": "💩 Sacko History (12th Place)\n\n\n\n\n\n\n\nSacko Leaderboard"
-  },
-  {
-    "objectID": "index.html#all-time-win",
-    "href": "index.html#all-time-win",
-    "title": "12 Pimps No Hoes",
-    "section": "All-Time Win%",
-    "text": "All-Time Win%\nRegular season only. Ties counted separately."
-  },
-  {
-    "objectID": "index.html#luck-vs-skill",
-    "href": "index.html#luck-vs-skill",
-    "title": "12 Pimps No Hoes",
-    "section": "Luck vs Skill",
-    "text": "Luck vs Skill\nWins Over Expected measures how often a manager wins games they “shouldn’t” based on their weekly scoring rank. Positive = clutch or lucky scheduling; Negative = snake-bitten. Regular season only.\n\nOverall\n\n\n\n\n\n\n\n\nBy Season"
-  },
-  {
-    "objectID": "index.html#points-above-weekly-median",
-    "href": "index.html#points-above-weekly-median",
-    "title": "12 Pimps No Hoes",
-    "section": "Points Above Weekly Median",
-    "text": "Points Above Weekly Median\nHow often does each manager outscore the weekly median? Higher = consistently above average. Regular season only.\n\nOverall\n\n\n\n\n\n\n\n\nOverall (vs Mean)\n\n\n\n\n\n\n\n\nBy Season\nEach manager’s season-by-season performance vs the weekly median."
-  },
-  {
-    "objectID": "index.html#scoring-trends-by-season",
-    "href": "index.html#scoring-trends-by-season",
-    "title": "12 Pimps No Hoes",
-    "section": "Scoring Trends by Season",
-    "text": "Scoring Trends by Season\nRegular season averages."
+    "objectID": "UPDATE_GUIDE.html#additional-ideas-implemented",
+    "href": "UPDATE_GUIDE.html#additional-ideas-implemented",
+    "title": "Fantasy League Website — Update Guide",
+    "section": "",
+    "text": "Most Points by Manager — Top 10 single-game performances for each manager\nPoints Above/Below Projection — Per-start vs projected, by season and position\nBoom/Bust Rate — Games at 2x projected (boom) vs 0.5x projected (bust)\nPlayer Consistency Score — Std dev and CV% of weekly scores (min 5 starts)\nPlayer Loyalty Index — Players rostered across 2+ seasons by same manager\nWaiver Wire Gems — (computed via draft join: undrafted players who produced)\nStreaming Success — One-week starts at K/DST/QB and their avg points\nPositional Scarcity Advantage — How much better than league avg at each position\nBest Individual Games — Searchable table of top single-week scores\nOPRK at Time of Start — (in data_prep.R, joinable): opponent rank when you started a player\n\nNote: OPRK is computed in nflverse_data.R but the join to individual starts requires matching the player’s opponent in that week to the defensive ranking. To add this to the player page, add this join in data_prep.R:\n# In the starters section, after joining player IDs:\nif (!is.null(nfl) && !is.null(nfl$oprk_weekly)) {\n  # Need opponent for each start: get from nflverse player_stats\n  active_starters &lt;- active_starters %&gt;%\n    left_join(\n      nfl$oprk_weekly %&gt;% select(season, week, defense, position, oprk_weekly),\n      by = c(\"season\", \"week\", \n             # 'team' here is the player's team, opponent is the defense\n             # Need to derive opponent — join via schedule\n             )\n    )\n}\n\n\n\n\nDraft Capital Efficiency — Points produced per pick by round, by manager\nRound-by-Round Hit Rate — % of picks finishing as top-24 at position\nPosition Run Analysis — When each position was first drafted each year\nBest Late Steals / Worst Early Busts — Round 5+ breakouts vs Rd 1-3 busts\nPositions Before Round X vs Team Points — Interactive scatter: adjust round threshold, see if drafting more RBs early correlates with winning\n\n\n\n\n\nTeam Diversity Index — Unique NFL teams started, per manager\nConference/Division Leanings — AFC vs NFC split, division breakdown\nPoints Production by Team — Total and per-start points from each NFL franchise\nTeam Efficiency — Avg points per start by NFL team (min 10 starts)\nTeam Logo Gallery — Visual display with logos, start counts, avg points"
   },
   {
     "objectID": "nfl_teams.html",
@@ -406,136 +518,24 @@
     "text": "Full Team Usage Table\n\nInputs.table(tu.map(d =&gt; ({\n  Team: d.team,\n  Name: d.team_name || \"\",\n  Conf: d.team_conf || \"\",\n  Div: d.team_division || \"\",\n  Starts: d.starts,\n  \"Avg Pts\": d.avg_pts,\n  \"Total Pts\": d.total_pts,\n  Players: d.unique_players\n})), {\n  rows: 20,\n  sort: \"Starts\",\n  reverse: true\n})"
   },
   {
-    "objectID": "records.html",
-    "href": "records.html",
-    "title": "Leaderboards & Records",
+    "objectID": "scatter.html",
+    "href": "scatter.html",
+    "title": "Points Scatter",
     "section": "",
-    "text": "Joined real game dates for month determination\nJoined 24771 of 26591 starter rows with nflverse IDs\n\n══════════════════════════════════════════════════════════════════\nData prep complete.\n══════════════════════════════════════════════════════════════════"
+    "text": "sdata = FileAttachment(\"scatter_data.json\").json()"
   },
   {
-    "objectID": "records.html#all-time-standings",
-    "href": "records.html#all-time-standings",
-    "title": "Leaderboards & Records",
-    "section": "All-Time Standings",
-    "text": "All-Time Standings\nRegular season only. Ties shown separately."
+    "objectID": "scatter.html#all-seasons-points-for-vs-points-against",
+    "href": "scatter.html#all-seasons-points-for-vs-points-against",
+    "title": "Points Scatter",
+    "section": "All Seasons: Points For vs Points Against",
+    "text": "All Seasons: Points For vs Points Against\nEvery team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed or in progress.\n\nviewof scatterOwner = Inputs.select(\n  [\"All Managers\", ...sdata.owners],\n  {label: \"Filter by Manager:\", value: \"All Managers\"}\n)\n\n\n\n\n\n\n\nss = sdata.scatter.filter(d =&gt; scatterOwner === \"All Managers\" || d.owner === scatterOwner)\n\n\n\n\n\n\n\n{\n  const colorMap = {gold: \"#FFD700\", green: \"#28a745\", red: \"#dc3545\", gray: \"#999\"};\n  const maxPF = Math.max(...ss.map(d =&gt; d.points_for)) + 50;\n  const minPF = Math.min(...ss.map(d =&gt; d.points_for)) - 50;\n  const maxPA = Math.max(...ss.map(d =&gt; d.points_against)) + 50;\n  const minPA = Math.min(...ss.map(d =&gt; d.points_against)) - 50;\n  \n  return Plot.plot({\n    width: 800,\n    height: 600,\n    x: {label: \"Points For\", domain: [minPF, maxPF], grid: true},\n    y: {label: \"Points Against\", domain: [maxPA, minPA], grid: true},\n    marks: [\n      // Diagonal reference line (PF = PA)\n      Plot.line([[minPF, minPF], [maxPF, maxPF]], {stroke: \"#ccc\", strokeDasharray: \"5,3\"}),\n      // Points\n      Plot.dot(ss, {\n        x: \"points_for\", y: \"points_against\",\n        fill: d =&gt; colorMap[d.point_color] || \"#999\",\n        stroke: d =&gt; d.point_color === \"gold\" ? \"#B8860B\" : \"#555\",\n        strokeWidth: d =&gt; d.point_color === \"gold\" ? 2 : 0.5,\n        r: d =&gt; d.point_color === \"gold\" ? 8 : d.point_color === \"red\" ? 7 : 5,\n        tip: true,\n        title: d =&gt; d.owner + \" \" + d.season + \" (\" + (d.team_name || \"\") + \") - PF: \" + d.points_for + \" PA: \" + d.points_against + (d.league_rank ? \" - #\" + d.league_rank : \" -\") + \" \" + d.point_label\n      }),\n      // Labels for champions and sackos\n      Plot.text(ss.filter(d =&gt; d.is_champion || d.is_sacko), {\n        x: \"points_for\", y: \"points_against\",\n        text: d =&gt; d.owner.split(\" \")[0] + \" '\" + String(d.season).slice(2),\n        fontSize: 9,\n        dx: 10, dy: -2\n      })\n    ]\n  });\n}\n\n\n\n\n\n\n\nLegend\n\nhtml`\n&lt;div style=\"display:flex; gap:20px; justify-content:center; margin:10px 0;\"&gt;\n  &lt;span&gt;&lt;span style=\"display:inline-block; width:14px; height:14px; background:#FFD700; border:2px solid #B8860B; border-radius:50%; vertical-align:middle;\"&gt;&lt;/span&gt; Champion&lt;/span&gt;\n  &lt;span&gt;&lt;span style=\"display:inline-block; width:12px; height:12px; background:#28a745; border-radius:50%; vertical-align:middle;\"&gt;&lt;/span&gt; Playoffs&lt;/span&gt;\n  &lt;span&gt;&lt;span style=\"display:inline-block; width:12px; height:12px; background:#dc3545; border-radius:50%; vertical-align:middle;\"&gt;&lt;/span&gt; Sacko&lt;/span&gt;\n  &lt;span&gt;&lt;span style=\"display:inline-block; width:12px; height:12px; background:#999; border-radius:50%; vertical-align:middle;\"&gt;&lt;/span&gt; Missed&lt;/span&gt;\n&lt;/div&gt;\n&lt;p style=\"text-align:center; color:#666; font-size:0.85em;\"&gt;Above the diagonal = outscored opponents overall. Below = outscored by opponents.&lt;/p&gt;\n`"
   },
   {
-    "objectID": "records.html#sacko-leaderboard-12th-place",
-    "href": "records.html#sacko-leaderboard-12th-place",
-    "title": "Leaderboards & Records",
-    "section": "Sacko Leaderboard (12th Place)",
-    "text": "Sacko Leaderboard (12th Place)"
-  },
-  {
-    "objectID": "records.html#wins-over-expected",
-    "href": "records.html#wins-over-expected",
-    "title": "Leaderboards & Records",
-    "section": "Wins Over Expected",
-    "text": "Wins Over Expected\nRegular season only.\n\nOverall\n\n\n\n\n\n\n\n\nBy Season"
-  },
-  {
-    "objectID": "records.html#scoring-consistency",
-    "href": "records.html#scoring-consistency",
-    "title": "Leaderboards & Records",
-    "section": "Scoring Consistency",
-    "text": "Scoring Consistency\nLower CV% = more consistent week to week. Regular season only.\n\nOverall\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBy Season (Scatterplot)"
-  },
-  {
-    "objectID": "records.html#postseason-success",
-    "href": "records.html#postseason-success",
-    "title": "Leaderboards & Records",
-    "section": "Postseason Success",
-    "text": "Postseason Success\nAll post-regular-season games, including both playoff bracket (seeds 1–6) and sacko bracket (seeds 7–12). Note: 1st and 2nd place teams receive a first-round bye, so top seeds may have fewer total postseason games.\n\nOverall Postseason\n\n\n\n\n\n\n\n\nPlayoff Success (Seeds 1–6)\nRecord for teams that finished in the top 6 during regular season.\n\n\n\n\n\n\n\n\nSacko Success (Seeds 7–12)\nRecord for teams that finished 7th–12th during regular season."
-  },
-  {
-    "objectID": "records.html#close-game-kings",
-    "href": "records.html#close-game-kings",
-    "title": "Leaderboards & Records",
-    "section": "Close Game Kings",
-    "text": "Close Game Kings\nRegular season only."
-  },
-  {
-    "objectID": "records.html#record-by-month",
-    "href": "records.html#record-by-month",
-    "title": "Leaderboards & Records",
-    "section": "Record by Month",
-    "text": "Record by Month\nRegular season only. Shows W-L(-T) record and win %."
-  },
-  {
-    "objectID": "records.html#position-averages-2018",
-    "href": "records.html#position-averages-2018",
-    "title": "Leaderboards & Records",
-    "section": "Position Averages (2018+)",
-    "text": "Position Averages (2018+)\n\nOverall\n\n\n\n\n\n\n\n\nBy Season (All Managers)\nFind the highest-scoring QB season ever, best WR average, etc."
-  },
-  {
-    "objectID": "records.html#flex-tendencies-2018",
-    "href": "records.html#flex-tendencies-2018",
-    "title": "Leaderboards & Records",
-    "section": "Flex Tendencies (2018+)",
-    "text": "Flex Tendencies (2018+)\n\nOverall\n\n\n\n\n\n\n\n\nBy Season"
-  },
-  {
-    "objectID": "records.html#flex-points-by-position-2018",
-    "href": "records.html#flex-points-by-position-2018",
-    "title": "Leaderboards & Records",
-    "section": "Flex Points by Position (2018+)",
-    "text": "Flex Points by Position (2018+)\n\nOverall\n\n\n\n\n\n\n\n\nBy Season"
-  },
-  {
-    "objectID": "records.html#unique-players-started-2018",
-    "href": "records.html#unique-players-started-2018",
-    "title": "Leaderboards & Records",
-    "section": "Unique Players Started (2018+)",
-    "text": "Unique Players Started (2018+)\nMost unique players = most roster churn. Fewest = ride or die."
-  },
-  {
-    "objectID": "records.html#single-season-records",
-    "href": "records.html#single-season-records",
-    "title": "Leaderboards & Records",
-    "section": "Single-Season Records",
-    "text": "Single-Season Records\nRegular season only."
-  },
-  {
-    "objectID": "seasons.html",
-    "href": "seasons.html",
-    "title": "Season Explorer",
-    "section": "",
-    "text": "Joined real game dates for month determination\nJoined 24771 of 26591 starter rows with nflverse IDs\n\n══════════════════════════════════════════════════════════════════\nData prep complete.\n══════════════════════════════════════════════════════════════════\nviewof selectedSeason = Inputs.select(seasons_js, {label: \"Select Season\", value: seasons_js[0]})\nall_standings = transpose(standings_js)\nall_weekly    = transpose(weekly_js)\nall_woe       = transpose(season_woe_js)\nall_champs    = transpose(champions_js)\nall_sackos    = transpose(sackos_js)\n\nstand = all_standings.filter(d =&gt; d.season === selectedSeason).sort((a, b) =&gt; a.league_rank - b.league_rank)\nweeks = all_weekly.filter(d =&gt; d.season === selectedSeason)\nwoe   = all_woe.filter(d =&gt; d.season === selectedSeason)\nchamp = all_champs.filter(d =&gt; d.season === selectedSeason)\nsacko = all_sackos.filter(d =&gt; d.season === selectedSeason)\nhtml`&lt;div class=\"manager-header\"&gt;\n  &lt;h2 style=\"margin-bottom:0.3em\"&gt;${selectedSeason} Season&lt;/h2&gt;\n  &lt;div style=\"font-size:1.2em; color: var(--accent)\"&gt;\n    🏆 Champion: ${champ.length &gt; 0 ? champ[0].owner + ' (' + champ[0].team_name + ')' : 'N/A'}\n  &lt;/div&gt;\n  &lt;div style=\"font-size:1.0em; color: #dc3545; margin-top: 0.3em\"&gt;\n    💩 Sacko: ${sacko.length &gt; 0 ? sacko[0].owner + ' (' + sacko[0].team_name + ')' : 'N/A'}\n  &lt;/div&gt;\n&lt;/div&gt;`"
-  },
-  {
-    "objectID": "seasons.html#final-standings",
-    "href": "seasons.html#final-standings",
-    "title": "Season Explorer",
-    "section": "Final Standings",
-    "text": "Final Standings\nRegular season record. Team name shown.\n\nInputs.table(stand.map(d =&gt; ({\n  Rank: d.league_rank,\n  Team: d.team_name || d.owner,\n  Owner: d.owner,\n  Record: d.h2h_wins + \"-\" + d.h2h_losses,\n  PF: d.points_for ? d.points_for.toFixed(1) : \"—\",\n  PA: d.points_against ? d.points_against.toFixed(1) : \"—\",\n  Status: d.league_rank &lt;= 6 ? \"✅ Playoffs\" : d.league_rank === 12 ? \"💩 Sacko\" : \"—\"\n})), {\n  columns: [\"Rank\", \"Team\", \"Owner\", \"Record\", \"PF\", \"PA\", \"Status\"],\n  rows: 12,\n  sort: \"Rank\"\n})"
-  },
-  {
-    "objectID": "seasons.html#points-for",
-    "href": "seasons.html#points-for",
-    "title": "Season Explorer",
-    "section": "Points For",
-    "text": "Points For\n\nPlot.plot({\n  width: 900,\n  height: 400,\n  marginLeft: 140,\n  x: {label: \"Points For (Regular Season)\"},\n  y: {label: \"\"},\n  marks: [\n    Plot.barX(stand.sort((a,b) =&gt; a.points_for - b.points_for), {\n      y: d =&gt; d.team_name || d.owner,\n      x: \"points_for\",\n      fill: d =&gt; d.made_playoffs ? \"#28a745\" : \"#dc3545\",\n      tip: true,\n      title: d =&gt; `${d.team_name || d.owner} (${d.owner})\\nPF: ${d.points_for ? d.points_for.toFixed(1) : '—'}`\n    })\n  ]\n})"
-  },
-  {
-    "objectID": "seasons.html#wins-over-expected",
-    "href": "seasons.html#wins-over-expected",
-    "title": "Season Explorer",
-    "section": "Wins Over Expected",
-    "text": "Wins Over Expected\nRegular season only.\n\nPlot.plot({\n  width: 900,\n  height: 400,\n  marginLeft: 140,\n  x: {label: \"Wins Over Expected\"},\n  y: {label: \"\"},\n  marks: [\n    Plot.barX(woe.sort((a,b) =&gt; a.woe - b.woe), {\n      y: \"owner\",\n      x: \"woe\",\n      fill: d =&gt; d.woe &gt;= 0 ? \"#28a745\" : \"#dc3545\",\n      tip: true,\n      title: d =&gt; `${d.owner}: ${d.woe &gt; 0 ? '+' : ''}${d.woe}`\n    }),\n    Plot.ruleX([0])\n  ]\n})"
-  },
-  {
-    "objectID": "seasons.html#weekly-scores",
-    "href": "seasons.html#weekly-scores",
-    "title": "Season Explorer",
-    "section": "Weekly Scores",
-    "text": "Weekly Scores\nAll weeks shown. Regular season and postseason.\n\nPlot.plot({\n  width: 900,\n  height: 400,\n  marginBottom: 40,\n  x: {label: \"Week\"},\n  y: {label: \"Score\", grid: true},\n  color: {legend: true},\n  marks: [\n    Plot.line(weeks.filter(d =&gt; d.is_reg), {\n      x: \"week\", y: \"franchise_score\",\n      stroke: \"owner\",\n      strokeWidth: 1.5,\n      curve: \"monotone-x\"\n    }),\n    Plot.dot(weeks, {\n      x: \"week\", y: \"franchise_score\",\n      stroke: \"owner\",\n      fill: \"owner\",\n      r: 3,\n      tip: true,\n      title: d =&gt; `${d.owner} Wk ${d.week}${d.is_playoff ? ' (Post)' : ''}\\nScore: ${d.franchise_score}\\nvs ${d.opponent}: ${d.opponent_score}\\n${d.result} (${d.margin &gt; 0 ? '+' : ''}${d.margin.toFixed(1)})`\n    })\n  ]\n})"
-  },
-  {
-    "objectID": "seasons.html#full-results-table",
-    "href": "seasons.html#full-results-table",
-    "title": "Season Explorer",
-    "section": "Full Results Table",
-    "text": "Full Results Table\n\nInputs.table(weeks.map(d =&gt; ({\n  Week: d.week,\n  Type: d.is_reg ? \"Reg\" : \"Post\",\n  Owner: d.owner,\n  Score: d.franchise_score,\n  Opponent: d.opponent,\n  \"Opp Score\": d.opponent_score,\n  \"W/L\": d.result,\n  Margin: d.margin &gt; 0 ? \"+\" + d.margin.toFixed(1) : d.margin.toFixed(1),\n  Rank: d.week_rank\n})), {\n  rows: 15,\n  sort: \"Week\"\n})"
+    "objectID": "scatter.html#by-manager",
+    "href": "scatter.html#by-manager",
+    "title": "Points Scatter",
+    "section": "By Manager",
+    "text": "By Manager\n\nviewof mgrFilter = Inputs.select(sdata.owners, {label: \"Manager:\", value: sdata.owners[0]})\n\n\n\n\n\n\n\nmgrSS = sdata.scatter.filter(d =&gt; d.owner === mgrFilter)\n\n\n\n\n\n\n\n{\n  const colorMap = {gold: \"#FFD700\", green: \"#28a745\", red: \"#dc3545\", gray: \"#999\"};\n  return Plot.plot({\n    width: 700,\n    height: 450,\n    x: {label: \"Points For\", grid: true},\n    y: {label: \"Points Against\", grid: true},\n    marks: [\n      Plot.dot(mgrSS, {\n        x: \"points_for\", y: \"points_against\",\n        fill: d =&gt; colorMap[d.point_color] || \"#999\",\n        stroke: \"#333\",\n        strokeWidth: 0.5,\n        r: 6,\n        tip: true,\n        title: d =&gt; d.season + \" (\" + (d.team_name || \"\") + \") - PF: \" + d.points_for + \" PA: \" + d.points_against + (d.league_rank ? \" #\" + d.league_rank : \"\") + \" \" + d.point_label\n      }),\n      Plot.text(mgrSS, {\n        x: \"points_for\", y: \"points_against\",\n        text: d =&gt; \"'\" + String(d.season).slice(2),\n        fontSize: 10, dy: -10\n      })\n    ]\n  });\n}\n\n\n\n\n\n\n\nInputs.table(mgrSS.sort((a, b) =&gt; a.season - b.season).map(d =&gt; ({\n  Season: d.season,\n  Team: d.team_name || \"\",\n  PF: d.points_for,\n  PA: d.points_against,\n  Rank: d.league_rank ?? \"TBD\",\n  Result: d.point_label\n})), {\n  rows: 15\n})"
   }
 ]
