@@ -41,12 +41,12 @@ source("R/update_data.R")
 
 1. Create a new GitHub repo
 2. Push this project to it
-3. In repo Settings → Pages → set source to "Deploy from a branch" → `gh-pages`
+3. In repo Settings → Pages → set source to "Deploy from a branch" → `main` → `/docs`
 4. Add repo Secrets (Settings → Secrets → Actions):
    - `ESPN_SWID` — your SWID cookie
    - `ESPN_S2` — your espn_s2 cookie  
    - `LEAGUE_ID` — `556820`
-5. The GitHub Action runs every Tuesday at 10am ET during the season, or trigger manually from the Actions tab
+5. The GitHub Action runs Tuesday mornings, September-January, or trigger it manually from the Actions tab. It commits the rebuilt site to `main`, so run `git pull` before editing locally. GitHub disables scheduled workflows after 60 days without repo activity, so re-enable it on the Actions tab each September.
 
 ## Project Structure
 

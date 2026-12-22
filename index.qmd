@@ -1,6 +1,6 @@
 ---
 title: "12 Pimps No Hoes"
-subtitle: "15 Seasons · 12 Managers · 1 Sacko"
+subtitle: "Every Season Since 2011 · 12 Managers · 1 Sacko"
 ---
 
 ```{r}
@@ -11,7 +11,7 @@ library(DT)
 
 ::: {.grid-4}
 ::: {.stat-card}
-[15]{.stat-value}
+[`r length(seasons_covered)`]{.stat-value}
 [Seasons]{.stat-label}
 :::
 ::: {.stat-card}
@@ -250,7 +250,7 @@ p_median_season <- plot_ly() %>%
     legend = list(orientation = "h", y = -0.15),
     hovermode = "closest",
     shapes = list(
-      list(type = "line", x0 = 2011, x1 = 2025, y0 = 0, y1 = 0,
+      list(type = "line", x0 = 2011, x1 = latest_season, y0 = 0, y1 = 0,
            line = list(dash = "dash", color = "#888", width = 1))
     ),
     plot_bgcolor = "rgba(0,0,0,0)",

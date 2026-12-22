@@ -20,7 +20,7 @@ sdata = FileAttachment("scatter_data.json").json()
 
 ## All Seasons: Points For vs Points Against
 
-*Every team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed.*
+*Every team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed or in progress.*
 
 ```{ojs}
 viewof scatterOwner = Inputs.select(
@@ -57,7 +57,7 @@ ss = sdata.scatter.filter(d => scatterOwner === "All Managers" || d.owner === sc
         strokeWidth: d => d.point_color === "gold" ? 2 : 0.5,
         r: d => d.point_color === "gold" ? 8 : d.point_color === "red" ? 7 : 5,
         tip: true,
-        title: d => d.owner + " " + d.season + " (" + (d.team_name || "") + ") - PF: " + d.points_for + " PA: " + d.points_against + " - #" + d.league_rank + " " + d.point_label
+        title: d => d.owner + " " + d.season + " (" + (d.team_name || "") + ") - PF: " + d.points_for + " PA: " + d.points_against + (d.league_rank ? " - #" + d.league_rank : " -") + " " + d.point_label
       }),
       // Labels for champions and sackos
       Plot.text(ss.filter(d => d.is_champion || d.is_sacko), {
@@ -111,7 +111,7 @@ mgrSS = sdata.scatter.filter(d => d.owner === mgrFilter)
         strokeWidth: 0.5,
         r: 6,
         tip: true,
-        title: d => d.season + " (" + (d.team_name || "") + ") - PF: " + d.points_for + " PA: " + d.points_against + " #" + d.league_rank + " " + d.point_label
+        title: d => d.season + " (" + (d.team_name || "") + ") - PF: " + d.points_for + " PA: " + d.points_against + (d.league_rank ? " #" + d.league_rank : "") + " " + d.point_label
       }),
       Plot.text(mgrSS, {
         x: "points_for", y: "points_against",
@@ -129,7 +129,7 @@ Inputs.table(mgrSS.sort((a, b) => a.season - b.season).map(d => ({
   Team: d.team_name || "",
   PF: d.points_for,
   PA: d.points_against,
-  Rank: d.league_rank,
+  Rank: d.league_rank ?? "TBD",
   Result: d.point_label
 })), {
   rows: 15

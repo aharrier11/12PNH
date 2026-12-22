@@ -124,7 +124,7 @@ html`<div class="grid-4">
 
 ## Season-by-Season
 
-*Regular season only. Green = made playoffs, Red = missed. Team name shown for each season.*
+*Regular season only. Green = made playoffs, Red = missed, Gray = season in progress. Team name shown for each season.*
 
 ```{ojs}
 Inputs.table(seasons.map(d => ({
@@ -136,8 +136,8 @@ Inputs.table(seasons.map(d => ({
   Margin: d.margin,
   "Std Dev": d.std_dev,
   WOE: d.woe,
-  Rank: d.league_rank,
-  Playoffs: d.made_playoffs ? "Yes" : "No"
+  Rank: d.league_rank ?? "TBD",
+  Playoffs: d.made_playoffs == null ? "TBD" : d.made_playoffs ? "Yes" : "No"
 })), {
   rows: 20,
   sort: "Season"
@@ -155,9 +155,9 @@ Plot.plot({
   marks: [
     Plot.barY(seasons, {
       x: "season", y: "wins",
-      fill: d => d.made_playoffs ? "#28a745" : "#dc3545",
+      fill: d => d.made_playoffs == null ? "#999" : d.made_playoffs ? "#28a745" : "#dc3545",
       tip: true,
-      title: d => d.season + ": " + (d.franchise_name || selectedOwner) + " | " + d.wins + "-" + d.losses + " (" + d.avg_pf + " ppg) | Rank: " + d.league_rank
+      title: d => d.season + ": " + (d.franchise_name || selectedOwner) + " | " + d.wins + "-" + d.losses + " (" + d.avg_pf + " ppg) | Rank: " + (d.league_rank ?? "TBD")
     })
   ]
 })

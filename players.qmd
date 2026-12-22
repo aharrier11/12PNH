@@ -23,7 +23,7 @@ write_json(player_json, "players_data.json", auto_unbox = TRUE)
 ```
 
 ::: {.callout-note}
-Player data available from **2018-2025** (ESPN API limitation). Headshots from nflverse.
+Player data available from **2018-`r latest_season`** (ESPN API limitation). Headshots from nflverse.
 :::
 
 ```{ojs}

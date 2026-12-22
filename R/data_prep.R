@@ -33,6 +33,12 @@ sched <- d$schedule %>%
   left_join(owner_map %>% rename(opponent_id = franchise_id, opponent = owner),
             by = "opponent_id")
 
+# Drop games with no score yet. Playoff byes have a score but no opponent, and
+# ESPN data marks them "W"; label them BYE so they don't count as wins.
+sched <- sched %>%
+  filter(franchise_score > 0 | opponent_score > 0) %>%
+  mutate(result = if_else(is.na(opponent_id), "BYE", result))
+
 # Regular season cutoffs
 sched <- sched %>%
   mutate(
@@ -49,7 +55,7 @@ if (!is.null(nfl) && !is.null(nfl$week_dates)) {
       nfl$week_dates %>% select(season, week, gameday, month),
       by = c("season", "week")
     )
-  cat("Joined real game dates for month determination\n")
+  message("Joined real game dates for month determination\n")
 } else {
   # Fallback: week-number approximation (less accurate)
   sched <- sched %>%
@@ -62,7 +68,7 @@ if (!is.null(nfl) && !is.null(nfl$week_dates)) {
         TRUE       ~ "Dec+"
       )
     )
-  cat("Using week-number approximation for months (no nflverse data)\n")
+  message("Using week-number approximation for months (no nflverse data)\n")
 }
 
 # ── n_teams per week (handle playoff weeks with fewer teams) ─────────────────
@@ -104,7 +110,20 @@ franchise_names <- d$franchises %>%
 # ── Standings with owners ────────────────────────────────────────────────────
 standings <- d$standings %>%
   left_join(owner_map, by = "franchise_id") %>%
-  mutate(made_playoffs = league_rank <= 6)
+  # ESPN only fills in final ranks once the season is over. Until then, leave
+  # rank and playoff status blank so nobody is credited early.
+  mutate(
+    season_final = all(!is.na(league_rank) & league_rank >= 1) &
+                   n_distinct(league_rank) == n(),
+    .by = season
+  ) %>%
+  mutate(
+    league_rank   = if_else(season_final, league_rank, NA_integer_),
+    made_playoffs = league_rank <= 6
+  )
+
+seasons_covered <- sort(unique(sched$season))
+latest_season   <- max(seasons_covered)
 
 # ── Championship history ─────────────────────────────────────────────────────
 champions <- standings %>%
@@ -167,6 +186,7 @@ alltime_records <- alltime_records %>%
 
 # ── Playoff berths ───────────────────────────────────────────────────────────
 playoff_berths <- standings %>%
+  filter(season_final) %>%
   summarise(
     berths  = sum(made_playoffs),
     seasons = n(),
@@ -184,7 +204,7 @@ playoff_berths <- standings %>%
 
 # Overall postseason record (all teams in weeks past reg_end)
 postseason_records <- sched %>%
-  filter(is_playoff) %>%
+  filter(is_playoff, result != "BYE") %>%
   summarise(
     p_wins   = sum(result == "W"),
     p_losses = sum(result == "L"),
@@ -204,7 +224,7 @@ postseason_records <- owner_map %>%
 
 # "Playoff" record: postseason games for teams that finished 1-6
 playoff_records <- sched %>%
-  filter(is_playoff) %>%
+  filter(is_playoff, result != "BYE") %>%
   left_join(standings %>% select(season, franchise_id, league_rank), 
             by = c("season", "franchise_id")) %>%
   filter(league_rank <= 6) %>%
@@ -224,7 +244,7 @@ playoff_records <- owner_map %>%
 
 # "Sacko" record: postseason games for teams that finished 7-12
 sacko_records <- sched %>%
-  filter(is_playoff) %>%
+  filter(is_playoff, result != "BYE") %>%
   left_join(standings %>% select(season, franchise_id, league_rank),
             by = c("season", "franchise_id")) %>%
   filter(league_rank >= 7) %>%
@@ -247,6 +267,7 @@ sacko_records <- owner_map %>%
 
 monthly_records <- sched %>%
   # Include ALL games (reg + postseason) — month already set from real dates
+  filter(result != "BYE") %>%
   summarise(
     wins    = sum(result == "W"),
     losses  = sum(result == "L"),
@@ -329,6 +350,7 @@ season_scatter <- standings %>%
       TRUE         ~ "gray"
     ),
     point_label = case_when(
+      !season_final ~ "In progress",
       is_champion ~ "Champion",
       is_sacko    ~ "Sacko",
       made_playoffs ~ "Playoffs",
@@ -468,7 +490,11 @@ h2h <- sched %>%
 
 if (!is.null(d$starters)) {
   starters <- d$starters %>%
-    left_join(owner_map, by = "franchise_id")
+    left_join(owner_map, by = "franchise_id") %>%
+    # ESPN data and nflverse use different codes for these teams
+    mutate(team = recode(team, KCC = "KC", NEP = "NE", GBP = "GB", TBB = "TB",
+                         SFO = "SF", NOS = "NO", JAC = "JAX", LAR = "LA",
+                         OAK = "LV"))
 
   # Join nflverse player IDs for headshots and GSIS IDs
   if (!is.null(nfl) && !is.null(nfl$player_ids)) {
@@ -479,7 +505,7 @@ if (!is.null(d$starters)) {
                                    birth_date, draft_club, draft_number),
         by = c("player_id_chr" = "espn_id")
       )
-    cat("Joined", sum(!is.na(starters$gsis_id)), "of", nrow(starters), 
+    message("Joined", sum(!is.na(starters$gsis_id)), "of", nrow(starters), 
         "starter rows with nflverse IDs\n")
   }
 
@@ -751,6 +777,7 @@ if (!is.null(d$starters)) {
   # Conference/division leanings
   if ("team_conf" %in% names(nfl_team_usage)) {
     conf_leanings <- nfl_team_usage %>%
+      filter(!is.na(team_conf)) %>%
       summarise(
         starts = sum(starts),
         .by = c(owner, team_conf)
@@ -758,6 +785,7 @@ if (!is.null(d$starters)) {
       mutate(pct = round(starts / sum(starts) * 100, 1), .by = owner)
 
     div_leanings <- nfl_team_usage %>%
+      filter(!is.na(team_division)) %>%
       summarise(
         starts = sum(starts),
         .by = c(owner, team_division)
@@ -775,6 +803,6 @@ if (!is.null(d$starters)) {
     )
 }
 
-cat("\n══════════════════════════════════════════════════════════════════\n")
-cat("Data prep complete.\n")
-cat("══════════════════════════════════════════════════════════════════\n")
+message("\n══════════════════════════════════════════════════════════════════\n")
+message("Data prep complete.\n")
+message("══════════════════════════════════════════════════════════════════\n")

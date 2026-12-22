@@ -1,9 +1,9 @@
 name: Update Fantasy League Site
 
 on:
-  # Run every Tuesday at 10am ET (after MNF scores are final)
+  # Tuesdays at 14:00 UTC (9am Central, 8am after clocks change), Sep-Jan
   schedule:
-    - cron: '0 14 * * 2'  # 14:00 UTC = 10:00 AM ET
+    - cron: '0 14 * 9-12,1 2'
 
   # Also allow manual trigger
   workflow_dispatch:
@@ -12,9 +12,16 @@ on:
   push:
     branches: [main]
 
+# Lets the job commit the rebuilt site back to main
+permissions:
+  contents: write
+
+concurrency:
+  group: update-site
+
 jobs:
   build-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
     - name: Checkout repo
@@ -24,6 +31,7 @@ jobs:
       uses: r-lib/actions/setup-r@v2
       with:
         r-version: '4.3.3'
+        use-public-rspm: true
 
     - name: Install R packages
       uses: r-lib/actions/setup-r-dependencies@v2
@@ -34,7 +42,11 @@ jobs:
           any::plotly
           any::DT
           any::ffscrapr
+          any::nflreadr
+          any::jsonlite
           any::htmltools
+          any::knitr
+          any::rmarkdown
 
     - name: Setup Quarto
       uses: quarto-dev/quarto-actions/setup@v2
@@ -44,14 +56,21 @@ jobs:
         ESPN_SWID: ${{ secrets.ESPN_SWID }}
         ESPN_S2: ${{ secrets.ESPN_S2 }}
         LEAGUE_ID: ${{ secrets.LEAGUE_ID }}
-      run: |
-        Rscript R/update_data.R
+      run: Rscript R/update_data.R
+
+    - name: Refresh NFL data (dates, headshots, logos)
+      run: Rscript R/nflverse_data.R
 
     - name: Render Quarto site
       run: quarto render
 
-    - name: Deploy to GitHub Pages
-      uses: peaceiris/actions-gh-pages@v3
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: ./docs
+    # GitHub Pages serves the docs/ folder on main, so committing it publishes it.
+    # nflverse_joined.rds is rebuilt every run and is too big to commit weekly.
+    - name: Publish
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add docs data/all_seasons_combined.rds ./*_data.json
+        git diff --cached --quiet && echo "Nothing changed" && exit 0
+        git commit -m "Weekly site update"
+        git push

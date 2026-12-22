@@ -154,7 +154,7 @@ ddata = FileAttachment("draft_data.json").json()
 ```{ojs}
 viewof draftSeason = Inputs.select(
   [...new Set(ddata.draft_analysis.map(d => d.season))].sort(),
-  {label: "Season:", value: 2024}
+  {label: "Season:", value: Math.max(...ddata.draft_analysis.map(d => d.season))}
 )
 ```
 

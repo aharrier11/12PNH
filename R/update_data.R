@@ -1,90 +1,98 @@
 ###############################################################################
-# R/update_data.R — Pull latest ESPN data and rebuild combined RDS
+# R/update_data.R — Pull the current season from ESPN into the archive
 #
 # Called by GitHub Actions. Reads credentials from environment variables.
+# Only the current season is pulled. Earlier seasons stay exactly as archived,
+# so a failed pull (or ESPN dropping old seasons) can never erase them.
 ###############################################################################
 
 library(ffscrapr)
 library(dplyr)
-library(purrr)
 
-league_id <- Sys.getenv("LEAGUE_ID")
-swid      <- Sys.getenv("ESPN_SWID")
-espn_s2   <- Sys.getenv("ESPN_S2")
+archive_path <- "data/all_seasons_combined.rds"
 
-# Determine current season (March+ = current year, else previous)
-current_year <- as.integer(format(Sys.Date(), "%Y"))
-current_month <- as.integer(format(Sys.Date(), "%m"))
-current_season <- if (current_month >= 3) current_year else current_year - 1L
+env_or <- function(name, default) {
+  value <- Sys.getenv(name)
+  if (nzchar(value)) value else default
+}
+league_id <- env_or("LEAGUE_ID", "556820")
+swid      <- env_or("ESPN_SWID", NA_character_)
+espn_s2   <- env_or("ESPN_S2", NA_character_)
 
-first_year <- 2011
-
-cat("Updating data for seasons", first_year, "to", current_season, "\n")
-
-dir.create("data", showWarnings = FALSE)
-
-# ── Pull function (same as in espn_pull.R) ───────────────────────────────────
-pull_season <- function(year) {
-  cat("  Pulling", year, "... ")
-  conn <- espn_connect(season = year, league_id = league_id,
-                       swid = swid, espn_s2 = espn_s2)
-
-  league_info <- tryCatch(ff_league(conn), error = function(e) NULL)
-  if (is.null(league_info)) { cat("SKIP\n"); return(NULL) }
-
-  reg_weeks <- if (!is.null(league_info$reg_season_weeks)) {
-    league_info$reg_season_weeks
-  } else {
-    ifelse(year >= 2021, 14, 13)
-  }
-
-  list(
-    league_info       = league_info,
-    franchises        = tryCatch({ x <- ff_franchises(conn); x$season <- year; x }, error = function(e) NULL),
-    schedule          = tryCatch({ x <- ff_schedule(conn); x$season <- year; x }, error = function(e) NULL),
-    standings         = tryCatch({ x <- ff_standings(conn); x$season <- year; x }, error = function(e) NULL),
-    starters          = tryCatch(
-      { x <- ff_starters(conn, weeks = 1:(reg_weeks + 4)); x$season <- year; x },
-      error = function(e) {
-        tryCatch({ x <- ff_starters(conn, weeks = 1:reg_weeks); x$season <- year; x },
-                 error = function(e2) NULL)
-      }
-    ),
-    rosters           = tryCatch({ x <- ff_rosters(conn); x$season <- year; x }, error = function(e) NULL),
-    scoring           = tryCatch({ x <- ff_scoring(conn); x$season <- year; x }, error = function(e) NULL),
-    draft             = tryCatch({ x <- ff_draft(conn); x$season <- year; x }, error = function(e) NULL),
-    starter_positions = tryCatch({ x <- ff_starter_positions(conn); x$season <- year; x }, error = function(e) NULL)
-  )
+if (is.na(swid) || is.na(espn_s2)) {
+  stop("ESPN_SWID and/or ESPN_S2 is not set. Add both under repo Settings > ",
+       "Secrets and variables > Actions.")
 }
 
-# ── Pull all seasons ─────────────────────────────────────────────────────────
-all_seasons <- list()
-for (year in first_year:current_season) {
-  result <- pull_season(year)
-  if (!is.null(result)) all_seasons[[as.character(year)]] <- result
-  Sys.sleep(1)
+# September onward = this year's season; January-August = last year's
+today  <- Sys.Date()
+season <- as.integer(format(today, "%Y")) - (as.integer(format(today, "%m")) < 9)
+cat("Updating season", season, "\n")
+
+# ── Which NFL weeks are finished? (skip weeks still being played) ────────────
+finished_weeks <- nflreadr::load_schedules(seasons = season) %>%
+  filter(game_type == "REG") %>%
+  summarise(done = all(!is.na(result)), .by = week) %>%
+  filter(done) %>%
+  pull(week)
+
+if (length(finished_weeks) == 0) {
+  cat("No finished weeks yet. Archive left unchanged.\n")
+  quit(save = "no", status = 0)
 }
 
-# ── Combine ──────────────────────────────────────────────────────────────────
-safe_bind <- function(field) {
-  dfs <- compact(map(all_seasons, field))
-  if (length(dfs) == 0) return(NULL)
-  bind_rows(dfs)
+# ── Pull ─────────────────────────────────────────────────────────────────────
+conn <- espn_connect(season = season, league_id = league_id,
+                     swid = swid, espn_s2 = espn_s2)
+
+pull <- function(name, expr, required = FALSE) {
+  tryCatch({
+    x <- expr
+    if (is.data.frame(x)) x$season <- season
+    cat("  ", name, "ok\n")
+    x
+  }, error = function(e) {
+    if (required) {
+      stop("Could not pull ", name, " from ESPN: ", conditionMessage(e),
+           "\nIf this says 401 or 'not authorized', the ESPN cookies have ",
+           "expired: refresh the ESPN_SWID and ESPN_S2 secrets.", call. = FALSE)
+    }
+    cat("  ", name, "FAILED, keeping archived copy:", conditionMessage(e), "\n")
+    NULL
+  })
 }
 
-combined <- list(
-  franchises        = safe_bind("franchises"),
-  schedule          = safe_bind("schedule"),
-  standings         = safe_bind("standings"),
-  starters          = safe_bind("starters"),
-  rosters           = safe_bind("rosters"),
-  scoring           = safe_bind("scoring"),
-  draft             = safe_bind("draft"),
-  starter_positions = safe_bind("starter_positions"),
-  league_info       = compact(map(all_seasons, "league_info"))
+league_info <- pull("league_info", ff_league(conn), required = TRUE)
+fresh <- list(
+  franchises        = pull("franchises", ff_franchises(conn), required = TRUE),
+  schedule          = pull("schedule",   ff_schedule(conn),   required = TRUE),
+  standings         = pull("standings",  ff_standings(conn),  required = TRUE),
+  starters          = pull("starters",
+                           ff_starters(conn, weeks = seq_len(max(finished_weeks))),
+                           required = TRUE),
+  rosters           = pull("rosters", ff_rosters(conn)),
+  scoring           = pull("scoring", ff_scoring(conn)),
+  draft             = pull("draft",   ff_draft(conn)),
+  starter_positions = pull("starter_positions", ff_starter_positions(conn))
 )
+fresh$schedule <- filter(fresh$schedule, week %in% finished_weeks)
+fresh$starters <- filter(fresh$starters, week %in% finished_weeks)
 
-saveRDS(combined, "data/all_seasons_combined.rds")
-cat("\nDone! Saved data/all_seasons_combined.rds\n")
-cat("Seasons:", paste(names(all_seasons), collapse = ", "), "\n")
-```
+if (nrow(fresh$schedule) == 0 || nrow(fresh$starters) == 0) {
+  stop("ESPN returned no games or lineups for ", season, ". Archive left unchanged.")
+}
+
+# ── Swap this season into the archive ────────────────────────────────────────
+archive <- readRDS(archive_path)
+this_season <- season
+for (field in names(fresh)) {
+  if (!is.null(fresh[[field]])) {
+    archive[[field]] <- archive[[field]] %>%
+      filter(season != this_season) %>%
+      bind_rows(fresh[[field]])
+  }
+}
+archive$league_info[[as.character(season)]] <- league_info
+
+saveRDS(archive, archive_path)
+cat("Done. Season", season, "saved through week", max(fresh$schedule$week), "\n")

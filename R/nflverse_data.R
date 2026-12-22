@@ -16,13 +16,17 @@ library(nflreadr)
 library(dplyr)
 library(tidyr)
 
+# September onward = this year's season; January-August = last year's
+last_season <- as.integer(format(Sys.Date(), "%Y")) -
+  (as.integer(format(Sys.Date(), "%m")) < 9)
+
 cat("═══════════════════════════════════════════════════════════════\n")
 cat("Downloading nflverse data...\n")
 cat("═══════════════════════════════════════════════════════════════\n\n")
 
 # ── 1. GAME DATES (season + week → actual date + month) ─────────────────────
 cat("1. Loading NFL schedules for game dates...\n")
-nfl_schedule <- load_schedules(seasons = 2011:2025)
+nfl_schedule <- load_schedules(seasons = 2011:last_season)
 
 # One row per season + week with the primary gameday (Sunday)
 # Multiple games per week — take the first Sunday (or earliest day)
@@ -53,7 +57,7 @@ cat("   ", nrow(week_dates), "season-week date mappings\n")
 cat("2. Loading rosters for player IDs and headshots...\n")
 
 # Load rosters for all available seasons
-all_rosters <- bind_rows(lapply(2011:2025, function(yr) {
+all_rosters <- bind_rows(lapply(2011:last_season, function(yr) {
   tryCatch({
     r <- load_rosters(seasons = yr)
     r$season <- yr
@@ -117,7 +121,7 @@ cat("   ", nrow(team_info), "teams loaded\n")
 # ── 4. PLAYER WEEKLY STATS (for opponent analysis / OPRK) ───────────────────
 cat("4. Loading player stats for opponent rank calculations...\n")
 
-player_stats <- bind_rows(lapply(2018:2025, function(yr) {
+player_stats <- bind_rows(lapply(2018:last_season, function(yr) {
   tryCatch({
     load_player_stats(seasons = yr, stat_type = "offense")
   }, error = function(e) NULL)

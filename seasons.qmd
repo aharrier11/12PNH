@@ -52,7 +52,10 @@ all_woe       = transpose(season_woe_js)
 all_champs    = transpose(champions_js)
 all_sackos    = transpose(sackos_js)
 
-stand = all_standings.filter(d => d.season === selectedSeason).sort((a, b) => a.league_rank - b.league_rank)
+stand = all_standings.filter(d => d.season === selectedSeason)
+  // Final rank once the season is over; until then, record and then points
+  .sort((a, b) => (a.league_rank ?? 0) - (b.league_rank ?? 0) || b.h2h_wins - a.h2h_wins || b.points_for - a.points_for)
+  .map((d, i) => ({...d, in_progress: d.league_rank == null, show_rank: d.league_rank ?? i + 1}))
 weeks = all_weekly.filter(d => d.season === selectedSeason)
 woe   = all_woe.filter(d => d.season === selectedSeason)
 champ = all_champs.filter(d => d.season === selectedSeason)
@@ -63,27 +66,27 @@ sacko = all_sackos.filter(d => d.season === selectedSeason)
 html`<div class="manager-header">
   <h2 style="margin-bottom:0.3em">${selectedSeason} Season</h2>
   <div style="font-size:1.2em; color: var(--accent)">
-    🏆 Champion: ${champ.length > 0 ? champ[0].owner + ' (' + champ[0].team_name + ')' : 'N/A'}
+    🏆 Champion: ${champ.length > 0 ? champ[0].owner + ' (' + champ[0].team_name + ')' : stand[0].in_progress ? 'TBD' : 'N/A'}
   </div>
   <div style="font-size:1.0em; color: #dc3545; margin-top: 0.3em">
-    💩 Sacko: ${sacko.length > 0 ? sacko[0].owner + ' (' + sacko[0].team_name + ')' : 'N/A'}
+    💩 Sacko: ${sacko.length > 0 ? sacko[0].owner + ' (' + sacko[0].team_name + ')' : stand[0].in_progress ? 'TBD' : 'N/A'}
   </div>
 </div>`
 ```
 
-## Final Standings
+## Standings
 
-*Regular season record. Team name shown.*
+*Regular season record. Team name shown. Ranks are final once the season ends; until then they go by record, then points.*
 
 ```{ojs}
 Inputs.table(stand.map(d => ({
-  Rank: d.league_rank,
+  Rank: d.show_rank,
   Team: d.team_name || d.owner,
   Owner: d.owner,
   Record: d.h2h_wins + "-" + d.h2h_losses,
   PF: d.points_for ? d.points_for.toFixed(1) : "—",
   PA: d.points_against ? d.points_against.toFixed(1) : "—",
-  Status: d.league_rank <= 6 ? "✅ Playoffs" : d.league_rank === 12 ? "💩 Sacko" : "—"
+  Status: d.in_progress ? "In progress" : d.league_rank <= 6 ? "✅ Playoffs" : d.league_rank === 12 ? "💩 Sacko" : "—"
 })), {
   columns: ["Rank", "Team", "Owner", "Record", "PF", "PA", "Status"],
   rows: 12,
@@ -104,7 +107,7 @@ Plot.plot({
     Plot.barX(stand.sort((a,b) => a.points_for - b.points_for), {
       y: d => d.team_name || d.owner,
       x: "points_for",
-      fill: d => d.made_playoffs ? "#28a745" : "#dc3545",
+      fill: d => d.in_progress ? "#999" : d.made_playoffs ? "#28a745" : "#dc3545",
       tip: true,
       title: d => `${d.team_name || d.owner} (${d.owner})\nPF: ${d.points_for ? d.points_for.toFixed(1) : '—'}`
     })
@@ -161,7 +164,7 @@ Plot.plot({
       fill: "owner",
       r: 3,
       tip: true,
-      title: d => `${d.owner} Wk ${d.week}${d.is_playoff ? ' (Post)' : ''}\nScore: ${d.franchise_score}\nvs ${d.opponent}: ${d.opponent_score}\n${d.result} (${d.margin > 0 ? '+' : ''}${d.margin.toFixed(1)})`
+      title: d => `${d.owner} Wk ${d.week}${d.is_playoff ? ' (Post)' : ''}\nScore: ${d.franchise_score}\n${d.opponent ? 'vs ' + d.opponent + ': ' + d.opponent_score : 'Bye week'}\n${d.result} (${d.margin > 0 ? '+' : ''}${d.margin.toFixed(1)})`
     })
   ]
 })

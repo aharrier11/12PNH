@@ -351,7 +351,9 @@ datatable(uq_display,
 
 ```{r}
 # Best records
+# (13+ games = full regular season, so early-season hot starts don't qualify)
 best_record <- season_records %>%
+  filter(games >= 13) %>%
   mutate(win_pct = wins / games,
          Team = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
   slice_max(win_pct, n = 10) %>%
@@ -367,6 +369,7 @@ datatable(best_record,
 ```{r}
 # Highest scoring seasons
 high_scoring <- season_records %>%
+  filter(games >= 13) %>%
   mutate(Team = if_else(!is.na(franchise_name), franchise_name, owner)) %>%
   slice_max(avg_pf, n = 10) %>%
   mutate(Record = paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), ""))) %>%
