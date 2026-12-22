@@ -36,12 +36,14 @@ jobs:
     - name: Install R packages
       uses: r-lib/actions/setup-r-dependencies@v2
       with:
+        # ffscrapr comes from GitHub: the CRAN version calls an ESPN address
+        # that no longer works
         packages: |
           any::dplyr
           any::tidyr
           any::plotly
           any::DT
-          any::ffscrapr
+          github::ffverse/ffscrapr@b6990181e125507a1b4642cea6bc9778d9acd6f3
           any::nflreadr
           any::jsonlite
           any::htmltools

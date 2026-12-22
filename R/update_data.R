@@ -12,12 +12,15 @@ library(dplyr)
 archive_path <- "data/all_seasons_combined.rds"
 
 env_or <- function(name, default) {
-  value <- Sys.getenv(name)
+  value <- trimws(Sys.getenv(name))
   if (nzchar(value)) value else default
 }
 league_id <- env_or("LEAGUE_ID", "556820")
 swid      <- env_or("ESPN_SWID", NA_character_)
 espn_s2   <- env_or("ESPN_S2", NA_character_)
+
+# The SWID cookie needs its curly braces; add them if they were left off
+if (!is.na(swid) && !startsWith(swid, "{")) swid <- paste0("{", swid, "}")
 
 if (is.na(swid) || is.na(espn_s2)) {
   stop("ESPN_SWID and/or ESPN_S2 is not set. Add both under repo Settings > ",
@@ -45,6 +48,18 @@ if (length(finished_weeks) == 0) {
 conn <- espn_connect(season = season, league_id = league_id,
                      swid = swid, espn_s2 = espn_s2)
 
+# Check the login first, so a cookie problem gives a clear message
+status <- tryCatch(
+  httr::status_code(suppressWarnings(espn_getendpoint(conn, view = "mSettings"))$response),
+  error = function(e) stop("ESPN did not return data: ", conditionMessage(e), call. = FALSE)
+)
+if (status %in% c(401, 403)) {
+  stop("ESPN rejected the login (", status, "). Refresh the ESPN_SWID and ",
+       "ESPN_S2 secrets with new cookies from espn.com.", call. = FALSE)
+} else if (status != 200) {
+  stop("ESPN returned HTTP status ", status, " for league ", league_id, call. = FALSE)
+}
+
 pull <- function(name, expr, required = FALSE) {
   tryCatch({
     x <- expr
@@ -62,7 +77,7 @@ pull <- function(name, expr, required = FALSE) {
   })
 }
 
-league_info <- pull("league_info", ff_league(conn), required = TRUE)
+league_info <- pull("league_info", ff_league(conn))
 fresh <- list(
   franchises        = pull("franchises", ff_franchises(conn), required = TRUE),
   schedule          = pull("schedule",   ff_schedule(conn),   required = TRUE),
@@ -92,7 +107,9 @@ for (field in names(fresh)) {
       bind_rows(fresh[[field]])
   }
 }
-archive$league_info[[as.character(season)]] <- league_info
+if (!is.null(league_info)) {
+  archive$league_info[[as.character(season)]] <- league_info
+}
 
 saveRDS(archive, archive_path)
 cat("Done. Season", season, "saved through week", max(fresh$schedule$week), "\n")
