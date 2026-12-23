@@ -121,3 +121,24 @@ form, [data-type="text"] {
   color: var(--muted);
   font-style: italic;
 }
+
+
+/* ── SHADED TABLES, CARDS AND FILTER ROWS ────────────────── */
+table.heat { border-collapse: separate; border-spacing: 2px; font-size: 0.86em; margin-bottom: 1em; }
+table.heat th { font-weight: 600; padding: 4px 8px; white-space: nowrap; }
+table.heat td { text-align: center; padding: 6px 8px; min-width: 52px; border-radius: 4px; color: #191919; font-variant-numeric: tabular-nums; }
+table.heat td.none { color: #999; }
+.stat-sub { font-size: 0.85em; opacity: 0.85; margin-top: 0.25em; }
+.stat-card { margin-bottom: 0.4em; }
+.card-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8em; margin-bottom: 1em; }
+.pcard { border: 1px solid #dfe2e6; border-radius: 10px; padding: 0.7em 0.9em; background: #fff; }
+.pcard .k { font-size: 0.75em; text-transform: uppercase; letter-spacing: 0.05em; color: #666; }
+.pcard .h { font-weight: 700; font-size: 1.05em; }
+.pcard .s { font-size: 0.88em; color: #555; }
+.pcard .row1 { display: flex; gap: 0.7em; align-items: center; }
+.navbar-nav .nav-link { white-space: nowrap; }
+table.heat.dense td { min-width: 40px; padding: 5px 3px; }
+table.heat.dense th { padding: 4px 5px; }
+form { margin-bottom: 0.5em !important; }
+form form { margin-bottom: 0.25em !important; }
+.card-row { margin-top: 0.4em; }

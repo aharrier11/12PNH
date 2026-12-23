@@ -3,25 +3,27 @@ project:
   output-dir: docs
 
 website:
-  title: "12 Pimps No Hoes — League History & Analytics"
+  title: "12PNH"
   navbar:
     background: "#1a1a2e"
     foreground: "#e0e0e0"
     left:
       - href: index.qmd
         text: Home
+      - href: current.qmd
+        text: This Season
       - href: managers.qmd
-        text: Manager Profiles
+        text: Managers
       - href: records.qmd
         text: Leaderboards
       - href: h2h.qmd
         text: Head-to-Head
       - href: seasons.qmd
-        text: Season Explorer
+        text: Seasons
       - href: players.qmd
-        text: Player Profiles
+        text: Players
       - href: draft.qmd
-        text: Draft Analysis
+        text: Draft
       - href: nfl_teams.qmd
         text: NFL Teams
       - href: scatter.qmd

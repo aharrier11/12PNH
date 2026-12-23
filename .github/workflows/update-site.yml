@@ -63,6 +63,11 @@ jobs:
     - name: Refresh NFL data (dates, headshots, logos)
       run: Rscript R/nflverse_data.R
 
+    - name: Replay this season's matchups play by play
+      # Nice to have: the site still builds without it
+      continue-on-error: true
+      run: Rscript R/game_flow.R
+
     - name: Render Quarto site
       run: quarto render
 

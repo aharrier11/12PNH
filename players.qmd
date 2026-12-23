@@ -2,233 +2,231 @@
 title: "Player Profiles"
 ---
 
+{{< include _helpers.qmd >}}
+
 ```{r}
 #| include: false
 source("R/data_prep.R")
-library(plotly)
-library(DT)
-
-# Write player data to JSON for OJS
-player_json <- list(
-  owners      = owners_list,
-  fav_players = fav_players,
-  top_players = top_players,
-  boom_bust   = player_boom_bust,
-  consistency = player_consistency,
-  loyalty     = player_loyalty,
-  streaming   = streaming,
-  best_games  = best_player_games
-)
-write_json(player_json, "players_data.json", auto_unbox = TRUE)
+source("R/player_data.R")
+write_json(list(
+  owners = owners_list, rows = player_seasons, info = player_info, games = best_games,
+  pos_rank = pos_by_owner, lines = bb_thresh
+), "players_data.json", auto_unbox = TRUE)
 ```
 
 ::: {.callout-note}
-Player data available from **2018-`r latest_season`** (ESPN API limitation). Headshots from nflverse.
+Player data starts in **2018** (ESPN doesn't keep older lineups) and runs through **`r latest_season`**. Everything here counts only games a manager actually started the player.
 :::
 
 ```{ojs}
 data = FileAttachment("players_data.json").json()
+info = new Map(data.info.map(d => [d.pid, d]))
+allRows = data.rows.map(d => ({...d, name: info.get(d.pid)?.name, img: info.get(d.pid)?.img}))
+years = [...new Set(allRows.map(d => d.season))].sort((a, b) => b - a)
+```
+
+## Pick Your View
+
+*These filters control every section below.*
+
+```{ojs}
+viewof f = Inputs.form({
+  mgr: pick(["All managers", ...data.owners], {label: "Manager"}),
+  pos: pick(["All positions", ...posList], {label: "Position"}),
+  yr: pick(["All seasons", ...years], {label: "Season"})
+}, {template: x => html`<div style="display:flex;flex-wrap:wrap;gap:4px 24px">${Object.values(x)}</div>`})
 ```
 
 ```{ojs}
-viewof selectedOwner = Inputs.select(data.owners, {label: "Select Manager:", value: data.owners[0]})
+isAll = f.mgr === "All managers"
+view = allRows.filter(d => (isAll || d.owner === f.mgr) && (f.pos === "All positions" || d.pos === f.pos) && (f.yr === "All seasons" || d.season === f.yr))
+others = isAll ? [] : allRows.filter(d => d.owner !== f.mgr && (f.pos === "All positions" || d.pos === f.pos) && (f.yr === "All seasons" || d.season === f.yr))
+// Add up seasons into one line per player + manager (or whatever key is asked for)
+agg = (rows, key = d => d.pid + "|" + d.owner) => Array.from(d3.group(rows, key), ([k, v]) => {
+  const n = sum(v, d => d.n), pts = sum(v, d => d.pts), sq = sum(v, d => d.sq), nb = sum(v, d => d.nb), l = v[v.length - 1];
+  const sd = n > 1 ? Math.sqrt(Math.max(0, (sq - pts * pts / n) / (n - 1))) : null;
+  return {pid: l.pid, name: l.name, img: l.img, pos: l.pos, team: l.team, owner: l.owner, season: l.season, own: l.own, seasons: new Set(v.map(d => d.season)).size,
+    n, pts, ppg: pts / n, sd, cv: sd == null ? null : 100 * sd / (pts / n), proj: sum(v, d => d.proj) / n, nb,
+    boom: nb ? 100 * sum(v, d => d.boom) / nb : null, bust: nb ? 100 * sum(v, d => d.bust) / nb : null};
+})
+// Scatter with pictures. The most-started players get faces; the rest are dots so it stays readable.
+faces = ({rows, back = [], x, y, xl, yl, tip, faceMax = 45, xr, yr, marks = [], height = 520}) => {
+  const s = rows.slice().sort((a, b) => b.n - a.n), top = s.slice(0, faceMax), rest = s.slice(faceMax);
+  return Plot.plot({
+    width: W, height, marginLeft: 50, marginBottom: 45, marginTop: 25, marginRight: 25,
+    x: {label: xl, grid: true, nice: true, ...xr}, y: {label: yl, grid: true, nice: true, ...yr},
+    marks: [
+      ...marks,
+      Plot.dot(back, {x, y, r: 2.5, fill: GRAY}),
+      Plot.dot(rest, {x, y, r: 4.5, fill: d => posColor[d.pos], fillOpacity: 0.7}),
+      Plot.dot(top, {x, y, r: 15.5, fill: "#f2f4f6", stroke: d => posColor[d.pos], strokeWidth: 2}),
+      Plot.image(top, {x, y, src: "img", width: 28, height: 28, r: 14, preserveAspectRatio: "xMidYMin slice"}),
+      Plot.tip([...back, ...rows], Plot.pointer({x, y, title: tip, maxRadius: 30}))
+    ]
+  });
+}
 ```
 
-## Most-Started Players by Position
-
-```{ojs}
-tp = data.top_players.filter(d => d.owner === selectedOwner)
-```
+## Most-Started Players
 
 ```{ojs}
 {
-  const posOrder = ["QB", "RB", "WR", "TE", "K", "DST"];
-  const sorted = tp.slice().sort((a, b) => posOrder.indexOf(a.pos) - posOrder.indexOf(b.pos));
-  
-  // Build cards with headshots
-  const cards = sorted.map(d => {
-    const imgSrc = d.headshot_url || "https://via.placeholder.com/80?text=" + d.pos;
-    return `
-      <div style="display:inline-block; width:140px; text-align:center; margin:8px; padding:10px; border:1px solid #ddd; border-radius:8px;">
-        <img src="${imgSrc}" width="80" height="80" style="border-radius:50%; object-fit:cover;" onerror="this.src='https://via.placeholder.com/80?text=${d.pos}'">
-        <div style="font-weight:bold; margin-top:6px;">${d.player_name}</div>
-        <div style="color:#666; font-size:0.85em;">${d.pos} - ${d.team}</div>
-        <div style="font-size:0.85em;">${d.starts} starts | ${d.avg_pts} ppg</div>
-        <div style="font-size:0.85em;">${d.total_pts} total pts</div>
-      </div>
-    `;
-  });
-  return html`<div style="display:flex; flex-wrap:wrap; justify-content:center;">${cards.join("")}</div>`;
+  const a = agg(view), out = [];
+  const ps = f.pos === "All positions" ? posList : [f.pos], per = f.pos === "All positions" ? (isAll ? 2 : 1) : 8;
+  ps.forEach(p => out.push(...a.filter(d => d.pos === p).sort((x, y) => y.n - x.n || y.pts - x.pts).slice(0, per)));
+  return html`<div class="card-row">${out.map(d => html`<div class="pcard" style="border-top:3px solid ${posColor[d.pos]}"><div class="row1">${face(d.img, 56)}<div>
+    <div class="h">${d.name}</div><div class="s">${d.pos} · ${d.team}${isAll ? " · " + d.owner : ""}</div>
+    <div class="s">${d.n} starts · ${fx(d.ppg)} PPG</div><div class="s">${Math.round(d.pts).toLocaleString()} total points</div></div></div></div>`)}</div>`;
 }
+```
+
+## How Each Manager's Positions Stack Up
+
+*Points per start at each position, 2018 to now, against every other manager. Blue = above the league average, orange = below. The small number is the rank out of 12.*
+
+```{ojs}
+heat({
+  rows: data.owners.slice().sort((a, b) => (b === f.mgr) - (a === f.mgr) || a.localeCompare(b)).map(o => ({key: o, label: o === f.mgr ? "▶ " + o : o})),
+  cols: posList, corner: "Manager",
+  get: (o, p) => { const d = data.pos_rank.find(r => r.owner === o && r.pos === p); return d && {v: d.ppg - d.lg, l: html`${d.ppg.toFixed(1)} <span style="font-size:0.75em;color:#555">#${d.rank}</span>`, t: `${o}, ${p}: ${d.ppg} per start (league ${d.lg})`}; },
+  color: diverge(1.6)
+})
 ```
 
 ## Top Single-Game Performances
 
-*Best individual player scores for this manager.*
+```{ojs}
+tbl(data.games.filter(d => (isAll || d.owner === f.mgr) && (f.pos === "All positions" || d.pos === f.pos) && (f.yr === "All seasons" || d.season === f.yr))
+  .sort((a, b) => b.score - a.score).slice(0, 100).map(d => ({
+    " ": info.get(d.pid)?.img, Player: info.get(d.pid)?.name, Pos: d.pos, Team: d.team, Manager: d.owner, Season: d.season, Week: d.week,
+    Score: d.score, Projected: d.proj, "Over Proj": d.score - d.proj, Result: d.result
+  })), {rows: 12, maxHeight: 420, format: {" ": s => face(s, 24), "Over Proj": d => sgn(d), Projected: d => fx(d), Score: d => fx(d, 2)}})
+```
+
+*Holds each manager's 40 best games plus the league's top 100, so narrow filters can come up short.*
+
+## Boom or Bust
+
+**How it works:** for each position, take every rostered player ESPN projected for about the same score since 2018 and look at what they really did. The top quarter of those outcomes is a **boom** and the bottom quarter is a **bust**. So the bar moves with the projection: a WR projected for 10 booms at `r filter(bb_thresh, pos == "WR", use == 10)$boom_line`, but one projected for 20 needs `r filter(bb_thresh, pos == "WR", use == 20)$boom_line`. An average player lands around 25% on both.
 
 ```{ojs}
-bg = data.best_games.filter(d => d.owner === selectedOwner)
-  .sort((a, b) => b.player_score - a.player_score)
+viewof bbMin = Inputs.range([1, 60], {label: "Minimum starts", step: 1, value: isAll ? 25 : f.yr === "All seasons" ? 8 : 4})
 ```
 
 ```{ojs}
-Inputs.table(bg.map(d => ({
-  Player: d.player_name,
-  Pos: d.pos,
-  Team: d.team,
-  Season: d.season,
-  Week: d.week,
-  Score: d.player_score,
-  Projected: d.projected_score || "N/A",
-  Slot: d.lineup_slot
-})), {
-  rows: 10,
-  sort: "Score",
-  reverse: true
+posLegend()
+```
+
+```{ojs}
+faces({
+  rows: agg(view).filter(d => d.nb >= bbMin), back: agg(others).filter(d => d.nb >= Math.max(bbMin, 8)),
+  x: "bust", y: "boom", xl: "Bust rate (%) →", yl: "↑ Boom rate (%)",
+  marks: [Plot.ruleX([25], {stroke: "#999", strokeDasharray: "4,3"}), Plot.ruleY([25], {stroke: "#999", strokeDasharray: "4,3"}),
+    Plot.text(["Mostly boom"], {frameAnchor: "top-left", dx: 6, dy: 4, fill: "#777"}), Plot.text(["Mostly bust"], {frameAnchor: "bottom-right", dx: -6, dy: -4, fill: "#777"})],
+  tip: d => `${d.name} (${d.pos})\n${d.owner}\nBoom ${fx(d.boom, 0)}%, bust ${fx(d.bust, 0)}% in ${d.nb} starts\n${fx(d.ppg)} PPG, projected ${fx(d.proj)}`
 })
 ```
 
-## Boom/Bust Rates (2018+)
-
-*Boom = 2x projected or more. Bust = 0.5x projected or less. Min 3 starts.*
+*${isAll ? "One mark per player and manager." : "Gray dots are everyone else's players, for comparison."} The most-started players show faces. Dashed lines mark the league-typical 25%.*
 
 ```{ojs}
-bb = data.boom_bust.filter(d => d.owner === selectedOwner && d.starts >= 5)
-  .sort((a, b) => b.boom_rate - a.boom_rate)
+tbl(agg(view).filter(d => d.nb >= bbMin).sort((a, b) => b.boom - a.boom).map(d => ({
+  " ": d.img, Player: d.name, Pos: d.pos, Manager: d.owner, Starts: d.n, PPG: d.ppg, "Avg Proj": d.proj, "Boom %": d.boom, "Bust %": d.bust, "Boom − Bust": d.boom - d.bust
+})), {rows: 12, maxHeight: 420, format: {" ": s => face(s, 24), PPG: d => fx(d), "Avg Proj": d => fx(d), "Boom %": d => fx(d, 0), "Bust %": d => fx(d, 0), "Boom − Bust": d => sgn(d, 0)}})
 ```
+
+### The Boom and Bust Lines
+
+```{ojs}
+viewof linePos = pick(posList, {label: "Position", value: "WR"})
+```
+
+```{ojs}
+tbl(data.lines.filter(d => d.pos === linePos).map((d, i, a) => ({
+  "Projected": (i === 0 ? "under " + (d.use + 2) : i === a.length - 1 ? d.use + "+" : d.use + " to " + (d.use + 2)),
+  "Bust: at or below": d.bust_line, "Typical score": d.median, "Boom: at or above": d.boom_line, "Games in sample": d.n
+})), {rows: 14, format: {"Bust: at or below": d => fx(d), "Typical score": d => fx(d), "Boom: at or above": d => fx(d)}})
+```
+
+## Consistency vs Scoring
+
+*Top right is the dream: high scoring and steady. "Swing" is the standard deviation, the typical distance from a player's own average. The scale is flipped so steadier players sit higher.*
+
+```{ojs}
+viewof conMin = Inputs.range([3, 60], {label: "Minimum starts", step: 1, value: isAll ? 25 : f.yr === "All seasons" ? 8 : 5})
+```
+
+```{ojs}
+faces({
+  rows: agg(view).filter(d => d.n >= conMin && d.sd != null), back: agg(others).filter(d => d.n >= Math.max(conMin, 8) && d.sd != null),
+  x: "ppg", y: "sd", xl: "Points per game →", yl: "↑ Steadier (typical swing, points)", yr: {reverse: true},
+  tip: d => `${d.name} (${d.pos})\n${d.owner}\n${fx(d.ppg)} PPG, typical swing ±${fx(d.sd)}\n${d.n} starts`
+})
+```
+
+```{ojs}
+tbl(agg(view).filter(d => d.n >= conMin && d.sd != null).sort((a, b) => a.cv - b.cv).map(d => ({
+  " ": d.img, Player: d.name, Pos: d.pos, Manager: d.owner, Starts: d.n, PPG: d.ppg, "Swing (SD)": d.sd, "Swing as % of PPG": d.cv
+})), {rows: 12, maxHeight: 420, format: {" ": s => face(s, 24), PPG: d => fx(d), "Swing (SD)": d => fx(d), "Swing as % of PPG": d => fx(d, 0) + "%"}})
+```
+
+## Pickup Success
+
+*Any start by a player this manager **didn't draft** that season: waivers, free agents and trades. Each mark is one player in one season.*
+
+```{ojs}
+viewof puMin = Inputs.range([1, 12], {label: "Minimum starts", step: 1, value: isAll ? 4 : 2})
+```
+
+```{ojs}
+pickups = agg(view.filter(d => !d.own), d => d.pid + "|" + d.owner + "|" + d.season)
+```
+
+```{ojs}
+faces({
+  rows: pickups.filter(d => d.n >= puMin), back: agg(others.filter(d => !d.own), d => d.pid + "|" + d.owner + "|" + d.season).filter(d => d.n >= puMin),
+  x: "n", y: "ppg", xl: "Starts that season →", yl: "↑ Average points per start", faceMax: 40,
+  tip: d => `${d.name} (${d.pos}), ${d.season}\n${d.owner}\n${d.n} starts, ${fx(d.ppg)} PPG\n${fx(d.pts)} total points`
+})
+```
+
+```{ojs}
+tbl(pickups.sort((a, b) => b.pts - a.pts).slice(0, 300).map(d => ({
+  " ": d.img, Player: d.name, Pos: d.pos, Manager: d.owner, Season: d.season, Starts: d.n, PPG: d.ppg, "Total Pts": d.pts
+})), {rows: 12, maxHeight: 420, format: {" ": s => face(s, 24), PPG: d => fx(d), "Total Pts": d => fx(d)}})
+```
+
+### Who Works the Wire Best?
+
+*All managers, for the position and season picked above.*
 
 ```{ojs}
 {
-  return Plot.plot({
-    width: 800,
-    height: 400,
-    marginBottom: 60,
-    x: {label: "Bust Rate %", grid: true},
-    y: {label: "Boom Rate %", grid: true},
-    marks: [
-      Plot.dot(bb, {
-        x: "bust_rate", y: "boom_rate",
-        r: d => Math.sqrt(d.starts) * 2,
-        fill: d => d.pos === "QB" ? "#e41a1c" : d.pos === "RB" ? "#377eb8" : d.pos === "WR" ? "#4daf4a" : d.pos === "TE" ? "#ff7f00" : "#984ea3",
-        opacity: 0.7,
-        tip: true,
-        title: d => d.player_name + " (" + d.pos + ") - " + d.starts + " starts - Boom: " + d.boom_rate + "% Bust: " + d.bust_rate + "%"
-      }),
-      Plot.ruleX([50], {stroke: "#ccc", strokeDasharray: "3,3"}),
-      Plot.ruleY([50], {stroke: "#ccc", strokeDasharray: "3,3"})
-    ]
-  });
+  const base = allRows.filter(d => (f.pos === "All positions" || d.pos === f.pos) && (f.yr === "All seasons" || d.season === f.yr));
+  return tbl(data.owners.map(o => {
+    const r = base.filter(d => d.owner === o), p = r.filter(d => !d.own), q = r.filter(d => d.own);
+    const nr = sum(r, d => d.n), np = sum(p, d => d.n), nq = sum(q, d => d.n), s = new Set(r.map(d => d.season)).size;
+    return {Manager: o, "Pickup Starts": np, "Share of Starts": 100 * np / nr, "Pickup PPG": sum(p, d => d.pts) / np, "Drafted PPG": sum(q, d => d.pts) / nq, "Pickup Pts per Season": sum(p, d => d.pts) / s};
+  }).sort((a, b) => b["Pickup Pts per Season"] - a["Pickup Pts per Season"]), {rows: 12, format: {"Share of Starts": d => fx(d, 0) + "%", "Pickup PPG": d => fx(d), "Drafted PPG": d => fx(d), "Pickup Pts per Season": d => fx(d, 0)}});
 }
 ```
 
+## Player Loyalty
+
+*Players started in two or more seasons by the same manager.*
+
 ```{ojs}
-Inputs.table(bb.map(d => ({
-  Player: d.player_name,
-  Pos: d.pos,
-  Starts: d.starts,
-  "Avg Pts": d.avg_pts,
-  "Avg Proj": d.avg_proj,
-  "Boom %": d.boom_rate,
-  "Bust %": d.bust_rate
-})), {
-  rows: 15,
-  sort: "Boom %",
-  reverse: true
-})
+tbl(agg(allRows.filter(d => (isAll || d.owner === f.mgr) && (f.pos === "All positions" || d.pos === f.pos))).filter(d => d.seasons >= 2)
+  .sort((a, b) => b.seasons - a.seasons || b.n - a.n).map(d => ({" ": d.img, Player: d.name, Pos: d.pos, Manager: d.owner, Seasons: d.seasons, "Total Starts": d.n, PPG: d.ppg})),
+  {rows: 12, maxHeight: 420, format: {" ": s => face(s, 24), PPG: d => fx(d)}})
 ```
 
-## Player Consistency
-
-*Lower CV% = more consistent. Min 5 starts.*
+## All Players Started
 
 ```{ojs}
-pc = data.consistency.filter(d => d.owner === selectedOwner)
-  .sort((a, b) => a.cv - b.cv)
+viewof found = Inputs.search(agg(view).sort((a, b) => b.n - a.n).map(d => ({" ": d.img, Player: d.name, Pos: d.pos, Team: d.team, Manager: d.owner, Starts: d.n, PPG: d.ppg, "Total Pts": d.pts})), {placeholder: "Search players", columns: ["Player", "Pos", "Team", "Manager"]})
 ```
 
 ```{ojs}
-{
-  const top20 = pc.slice(0, 20);
-  return Plot.plot({
-    width: 800,
-    height: 400,
-    marginLeft: 130,
-    x: {label: "Coefficient of Variation (%)", grid: true},
-    marks: [
-      Plot.barX(top20, {
-        y: "player_name",
-        x: "cv",
-        fill: d => d.pos === "QB" ? "#e41a1c" : d.pos === "RB" ? "#377eb8" : d.pos === "WR" ? "#4daf4a" : "#ff7f00",
-        sort: {y: "x"},
-        tip: true,
-        title: d => d.player_name + " (" + d.pos + ") - " + d.starts + " starts - Avg: " + d.avg_pts + " SD: " + d.std_dev
-      })
-    ]
-  });
-}
-```
-
-## Player Loyalty (Multi-Season Players)
-
-*Players rostered across 2+ seasons by this manager.*
-
-```{ojs}
-loy = data.loyalty.filter(d => d.owner === selectedOwner)
-  .sort((a, b) => b.seasons_rostered - a.seasons_rostered || b.total_starts - a.total_starts)
-```
-
-```{ojs}
-Inputs.table(loy.map(d => ({
-  Player: d.player_name,
-  Pos: d.pos,
-  Seasons: d.seasons_rostered,
-  "Total Starts": d.total_starts,
-  "Avg Pts": d.avg_pts
-})), {
-  rows: 15,
-  sort: "Seasons",
-  reverse: true
-})
-```
-
-## Streaming Success (K / DST / QB)
-
-*One-week rentals: players started exactly once in a season.*
-
-```{ojs}
-str = data.streaming.filter(d => d.owner === selectedOwner)
-```
-
-```{ojs}
-Inputs.table(str.map(d => ({
-  Position: d.pos,
-  "Stream Starts": d.stream_starts,
-  "Avg Points": d.avg_stream_pts
-})), {
-  rows: 5
-})
-```
-
-## All Players Started (2018+)
-
-*Full searchable table of every player started by this manager.*
-
-```{ojs}
-fp = data.fav_players.filter(d => d.owner === selectedOwner)
-  .sort((a, b) => b.starts - a.starts)
-```
-
-```{ojs}
-Inputs.table(fp.map(d => ({
-  Player: d.player_name,
-  Pos: d.pos,
-  Team: d.team,
-  Starts: d.starts,
-  "Avg Pts": d.avg_pts,
-  "Total Pts": d.total_pts
-})), {
-  rows: 20,
-  sort: "Starts",
-  reverse: true
-})
+tbl(found, {rows: 20, maxHeight: 560, format: {" ": s => face(s, 24), PPG: d => fx(d), "Total Pts": d => fx(d)}})
 ```

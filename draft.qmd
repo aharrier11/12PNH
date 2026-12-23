@@ -2,385 +2,345 @@
 title: "Draft Analysis"
 ---
 
+{{< include _helpers.qmd >}}
+
 ```{r}
 #| include: false
 source("R/data_prep.R")
-library(plotly)
-library(DT)
+source("R/draft_value.R")
+r1 <- function(x) round(x, 1)
+pick_cols <- picks %>%
+  transmute(s = season, o = owner, rd = round, pk = pick, ov = overall, n = player_name, p = pos, img,
+            t = r1(total), g = games, dr = draft_rk, fr = final_rk, e = r1(exp_pts), v = r1(value),
+            por = r1(por / share), hit = as.integer(hit), beat = as.integer(beat), done = as.integer(season_final))
+write_json(list(
+  owners = owners_list, picks = pick_cols,
+  curves = curves %>% filter(overall >= lo, overall <= hi, overall %% 2 == 1 | overall <= 24) %>%
+    transmute(p = pos, ov = overall, e = r1(exp_pts), por = r1(exp_por)),
+  early = early_counts %>% inner_join(team_out, by = c("season", "owner")) %>%
+    transmute(s = season, o = owner, thru, p = pos, n, FLEX = r1(FLEX), QB = r1(QB), RB = r1(RB), WR = r1(WR), TE = r1(TE), PPG = team_ppg, wins),
+  ripple = ripple %>% transmute(thru, p = pos, out, slope = round(slope, 2), se = round(se, 2), clear),
+  runs = runs %>% mutate(across(where(is.double), r1)),
+  firsts = picks %>% filter(pos %in% c("QB", "RB", "WR", "TE")) %>% slice_min(overall, n = 1, by = c(season, pos)) %>%
+    transmute(s = season, p = pos, ov = overall, n = player_name, o = owner)
+), "draft_data.json", auto_unbox = TRUE)
+n_flex <- n_distinct(team_out$season[team_out$season >= 2019])
+```
 
-# Only proceed if draft data exists and has performance joined
-if (!is.null(d$draft) && exists("draft")) {
-  
-  # Draft data with performance (2018+ only since starters start then)
-  # total_pts may not exist yet if data_prep join failed — that's OK, 
-  # we recompute from all_pos_season_pts below
-  draft_with_perf <- if ("total_pts" %in% names(draft)) {
-    draft %>% filter(season >= 2018, !is.na(total_pts))
-  } else {
-    draft %>% filter(season >= 2018)
-  }
-  
-  # Position rank in league that season (1 = best scorer at that position)
-  # Recompute cleanly: among all players started at each position, rank by total pts
-  all_pos_season_pts <- active_starters %>%
-    summarise(
-      total_pts = round(sum(player_score, na.rm = TRUE), 1),
-      starts    = n(),
-      .by = c(season, player_name, pos)
-    ) %>%
-    mutate(
-      league_pos_rank = rank(-total_pts, ties.method = "min"),
-      .by = c(season, pos)
-    )
-  
-  # Join league-wide position rank to draft picks
-  # Note: draft already has total_pts from data_prep.R join; 
-  # all_pos_season_pts also has total_pts — use suffix and prefer the league-wide one
-  draft_analysis <- draft %>%
-    filter(season >= 2018) %>%
-    left_join(
-      all_pos_season_pts %>% select(season, player_name, pos, league_pos_rank,
-                                     total_pts_league = total_pts),
-      by = c("season", "player_name", "pos")
-    ) %>%
-    filter(!is.na(league_pos_rank)) %>%
-    mutate(total_pts = coalesce(total_pts_league, total_pts))
-  
-  # Draft position rank vs final position rank
-  draft_analysis <- draft_analysis %>%
-    mutate(
-      # Among all picks of this position, what was the draft order?
-      draft_pos_rank = rank(overall_pick, ties.method = "min"),
-      rank_diff = draft_pos_rank - league_pos_rank  # positive = outperformed draft slot
-    ) %>%
-    group_by(season, pos) %>%
-    mutate(draft_pos_rank = rank(overall_pick, ties.method = "min")) %>%
-    ungroup()
-  
-  # Summary by round
-  round_summary <- draft_analysis %>%
-    summarise(
-      picks      = n(),
-      avg_pts    = round(mean(total_pts, na.rm = TRUE), 1),
-      avg_rank   = round(mean(league_pos_rank, na.rm = TRUE), 1),
-      hit_rate   = round(sum(league_pos_rank <= 24) / n() * 100, 1),  # top-24 = startable
-      .by = c(round, pos)
-    )
-  
-  # Round summary by year
-  round_by_year <- draft_analysis %>%
-    summarise(
-      picks      = n(),
-      avg_pts    = round(mean(total_pts, na.rm = TRUE), 1),
-      hit_rate   = round(sum(league_pos_rank <= 24) / n() * 100, 1),
-      .by = c(season, round)
-    )
-  
-  # Draft capital efficiency: total points per draft round for each manager
-  draft_efficiency <- draft_analysis %>%
-    summarise(
-      picks     = n(),
-      total_pts = round(sum(total_pts, na.rm = TRUE), 1),
-      avg_pts   = round(mean(total_pts, na.rm = TRUE), 1),
-      avg_rank  = round(mean(league_pos_rank, na.rm = TRUE), 1),
-      .by = c(owner, round)
-    )
-  
-  # Best and worst picks all-time
-  best_picks <- draft_analysis %>%
-    filter(round >= 5) %>%  # Late round steals
-    slice_min(league_pos_rank, n = 20, with_ties = FALSE) %>%
-    arrange(league_pos_rank)
-  
-  worst_picks <- draft_analysis %>%
-    filter(round <= 3) %>%  # Early round busts
-    slice_max(league_pos_rank, n = 20, with_ties = FALSE) %>%
-    arrange(desc(league_pos_rank))
-  
-  # Position run: when was each position first drafted, by year?
-  pos_first_pick <- draft %>%
-    filter(pos %in% c("QB", "RB", "WR", "TE", "K", "DST")) %>%
-    summarise(
-      first_overall_pick = min(overall_pick),
-      first_round = min(round),
-      drafter = owner[which.min(overall_pick)],
-      player = player_name[which.min(overall_pick)],
-      .by = c(season, pos)
-    )
-  
-  # Number of position X selected before round Y (for scatter)
-  # We'll precompute for all round thresholds
-  pos_before_round <- draft %>%
-    filter(pos %in% c("QB", "RB", "WR", "TE")) %>%
-    cross_join(tibble(round_threshold = 1:15)) %>%
-    filter(round <= round_threshold) %>%
-    summarise(
-      count = n(),
-      .by = c(season, owner, pos, round_threshold, franchise_id)
-    )
-  
-  # Join team total points for that season
-  season_totals <- sched %>%
-    filter(is_reg) %>%
-    summarise(team_pts = sum(franchise_score), .by = c(season, owner))
-  
-  pos_before_round <- pos_before_round %>%
-    left_join(season_totals, by = c("season", "owner"))
-  
-  # Write draft data to JSON
-  draft_json <- list(
-    owners         = owners_list,
-    draft_analysis = draft_analysis,
-    round_summary  = round_summary,
-    round_by_year  = round_by_year,
-    draft_efficiency = draft_efficiency,
-    best_picks     = best_picks,
-    worst_picks    = worst_picks,
-    pos_first_pick = pos_first_pick,
-    pos_before_round = pos_before_round
-  )
-  write_json(draft_json, "draft_data.json", auto_unbox = TRUE)
-}
+::: {.callout-note}
+## How draft value works here
+- **Points** are a player's full season under our scoring, `r min(seasons_covered)` to now, whether or not anyone started him.
+- **Expected points** are what players drafted at that position, around that pick, have gone on to score in our league.
+- **Value** is actual minus expected. Zero means the pick did what that pick usually does.
+- **Hit** means he finished as a weekly starter in a 12-team league: top 12 at QB, TE, K or D/ST, top 30 at RB, or top 36 at WR (the extra RBs and WRs cover the flex spots).
+- For `r latest_season`, expected points are scaled to the part of the season played so far.
+:::
+
+```{ojs}
+dd = FileAttachment("draft_data.json").json()
+yrs = [...new Set(dd.picks.map(d => d.s))].sort((a, b) => b - a)
+core = ["QB", "RB", "WR", "TE"]
+tipPick = d => `${d.n} (${d.p}), ${d.s}\nRound ${d.rd}, pick ${d.pk} by ${d.o}\nDrafted ${d.p}${d.dr}, finished ${d.p}${d.fr}\n${fx(d.t)} points, expected ${fx(d.e)} (${sgn(d.v)})`
+```
+
+## Every Pick
+
+*These filters control the next two charts. Pick several seasons with Ctrl or Cmd, or choose all.*
+
+```{ojs}
+viewof q = Inputs.form({
+  yr: Inputs.select(yrs, {label: "Seasons", multiple: 6, value: [yrs[0]], format: d => String(d)}),
+  all: Inputs.toggle({label: "All seasons", value: false}),
+  pos: pick(["All", ...core, "K", "DST"], {label: "Position"}),
+  mgr: pick(["All managers", ...dd.owners], {label: "Manager"})
+}, {template: x => html`<div style="display:flex;flex-wrap:wrap;gap:4px 24px;align-items:flex-start">${Object.values(x)}</div>`})
 ```
 
 ```{ojs}
-ddata = FileAttachment("draft_data.json").json()
+sel = dd.picks.filter(d => (q.all || q.yr.length === 0 || q.yr.includes(d.s)) && (q.pos === "All" || d.p === q.pos) && (q.mgr === "All managers" || d.o === q.mgr))
 ```
 
-## Draft Position vs Final Position Rank
+### Draft Rank vs Final Rank
 
-*How did each draft pick perform relative to where they were drafted? Points above the diagonal = outperformed draft slot.*
-
-```{ojs}
-viewof draftSeason = Inputs.select(
-  [...new Set(ddata.draft_analysis.map(d => d.season))].sort(),
-  {label: "Season:", value: Math.max(...ddata.draft_analysis.map(d => d.season))}
-)
-```
+*Where he was drafted at his position against where he finished. Above the line = beat his draft slot.*
 
 ```{ojs}
-viewof draftPos = Inputs.select(
-  ["QB", "RB", "WR", "TE", "All"],
-  {label: "Position:", value: "All"}
-)
-```
-
-```{ojs}
-da = ddata.draft_analysis
-  .filter(d => d.season === draftSeason)
-  .filter(d => draftPos === "All" || d.pos === draftPos)
+posLegend(q.pos === "All" ? posList : [q.pos])
 ```
 
 ```{ojs}
 {
-  const maxRank = Math.max(...da.map(d => Math.max(d.draft_pos_rank || 0, d.league_pos_rank || 0))) + 2;
+  const mx = Math.max(24, d3.max(sel, d => d.dr) + 2), cap = Math.max(mx, 90), many = sel.length > 250;
+  const rows = sel.map(d => ({...d, y: Math.min(d.fr, cap)}));
   return Plot.plot({
-    width: 700,
-    height: 500,
-    x: {label: "Draft Position Rank (at position)", domain: [1, maxRank]},
-    y: {label: "Final Season Rank (at position)", domain: [maxRank, 1]},
+    width: W, height: 520, marginLeft: 50, marginBottom: 45,
+    x: {label: "Draft rank at position →", domain: [0, mx], grid: true}, y: {label: "↑ Final rank at position (1 is best)", domain: [cap, 0], grid: true},
     marks: [
-      Plot.line([[1, 1], [maxRank, maxRank]], {stroke: "#ccc", strokeDasharray: "5,3"}),
-      Plot.dot(da, {
-        x: "draft_pos_rank",
-        y: "league_pos_rank",
-        fill: d => d.pos === "QB" ? "#e41a1c" : d.pos === "RB" ? "#377eb8" : d.pos === "WR" ? "#4daf4a" : "#ff7f00",
-        r: 5,
-        tip: true,
-        title: d => d.player_name + " (" + d.pos + ") - Rd " + d.round + " Pk " + d.pick + " by " + d.owner + " - Draft Rank: " + d.draft_pos_rank + " Final: " + d.league_pos_rank + " (" + (d.total_pts || 0) + " pts)"
-      }),
-      Plot.text(da.filter(d => Math.abs((d.draft_pos_rank || 0) - (d.league_pos_rank || 0)) > 5), {
-        x: "draft_pos_rank", y: "league_pos_rank",
-        text: "player_name",
-        fontSize: 9,
-        dx: 8
-      })
+      Plot.line([[0, 0], [mx, mx]], {stroke: "#888", strokeDasharray: "5,3"}),
+      Plot.dot(rows, {x: "dr", y: "y", r: many ? 3 : 5, fill: d => posColor[d.p], fillOpacity: many ? 0.45 : 0.8, stroke: many ? null : "white"}),
+      many ? null : Plot.text(rows.filter(d => Math.abs(d.v) > 90).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 14), {x: "dr", y: "y", text: "n", dy: -10, fontSize: 10, fill: "#333", stroke: "white", strokeWidth: 3}),
+      Plot.tip(rows, Plot.pointer({x: "dr", y: "y", title: tipPick}))
     ]
   });
 }
 ```
 
-## Position Rank Lost by Round
+*Players who finished worse than ${Math.max(90, Math.max(24, d3.max(sel, d => d.dr) + 2))}th sit on the bottom edge.*
 
-*Average finish rank by draft round — how much value drops off?*
+### Draft Pick vs Total Points
 
-```{ojs}
-rs = ddata.round_summary
-```
+*Curves show expected points for each position at that pick. Dots above their curve beat expectations.*
 
 ```{ojs}
 {
-  const filtered = rs.filter(d => ["QB","RB","WR","TE"].includes(d.pos));
+  const many = sel.length > 250, cs = dd.curves.filter(d => q.pos === "All" ? true : d.p === q.pos);
   return Plot.plot({
-    width: 800,
-    height: 400,
-    x: {label: "Draft Round", tickFormat: "d"},
-    y: {label: "Avg Final Position Rank", grid: true},
-    color: {legend: true},
+    width: W, height: 520, marginLeft: 50, marginBottom: 45, marginRight: 40,
+    x: {label: "Overall pick →", domain: [0, 194], grid: true}, y: {label: "↑ Season points", grid: true},
     marks: [
-      Plot.lineY(filtered, {
-        x: "round", y: "avg_rank",
-        stroke: "pos",
-        strokeWidth: 2,
-        tip: true,
-        title: d => d.pos + " Rd " + d.round + ": Avg Rank " + d.avg_rank + " (" + d.picks + " picks, " + d.hit_rate + "% hit rate)"
-      }),
-      Plot.dot(filtered, {x: "round", y: "avg_rank", fill: "pos", r: 4})
+      Plot.dot(sel, {x: "ov", y: "t", r: many ? 2.6 : 4.5, fill: d => posColor[d.p], fillOpacity: many ? 0.35 : 0.75}),
+      Plot.line(cs, {x: "ov", y: "e", z: "p", stroke: "white", strokeWidth: 5}),
+      Plot.line(cs, {x: "ov", y: "e", z: "p", stroke: d => posColor[d.p], strokeWidth: 2.5}),
+      Plot.text(cs, Plot.selectLast({x: "ov", y: "e", z: "p", text: "p", dx: 14, fontWeight: 700})),
+      Plot.tip(sel, Plot.pointer({x: "ov", y: "t", title: tipPick}))
     ]
   });
 }
 ```
 
-## Position Rank by Year and Round (Heatmap)
+## What Each Pick Is Worth by Position
+
+*The same curves with position differences removed: expected points above a replacement player (the best one who wouldn't be a weekly starter). Whichever line is highest at your pick has been the best use of it.*
 
 ```{ojs}
-rby = ddata.round_by_year
+posLegend(core)
 ```
 
 ```{ojs}
-Inputs.table(rby.sort((a, b) => a.season - b.season || a.round - b.round).map(d => ({
-  Season: d.season,
-  Round: d.round,
-  Picks: d.picks,
-  "Avg Pts": d.avg_pts,
-  "Hit Rate %": d.hit_rate
-})), {
-  rows: 20,
-  sort: "Season"
+Plot.plot({
+  width: W, height: 400, marginLeft: 50, marginBottom: 45, marginRight: 40,
+  x: {label: "Overall pick →", grid: true, domain: [1, 194]}, y: {label: "↑ Expected points above replacement", grid: true},
+  marks: [
+    Plot.ruleY([0], {stroke: "#333"}),
+    Plot.line(dd.curves.filter(d => core.includes(d.p)), {x: "ov", y: "por", z: "p", stroke: d => posColor[d.p], strokeWidth: 2.5}),
+    Plot.text(dd.curves.filter(d => core.includes(d.p)), Plot.selectLast({x: "ov", y: "por", z: "p", text: "p", dx: 14, fontWeight: 700})),
+    Plot.tip(dd.curves.filter(d => core.includes(d.p)), Plot.pointer({x: "ov", y: "por", title: d => `${d.p} at pick ${d.ov} (round ${Math.ceil(d.ov / 12)})\n${sgn(d.por, 0)} vs replacement\n${fx(d.e, 0)} expected points`}))
+  ]
 })
 ```
 
-## Positions Drafted Before Round X vs Team Points
+## Hit Rate by Round and Position
 
-*How does drafting more of a position early correlate with team success?*
-
-```{ojs}
-viewof scatterPos = Inputs.select(["QB", "RB", "WR", "TE"], {label: "Position:", value: "RB"})
-```
+*How often picks turned into weekly starters, completed seasons only. Darker = more hits. The small number is how many players were taken there, so go easy on cells with only a few.*
 
 ```{ojs}
-viewof roundThreshold = Inputs.range([1, 10], {label: "Before Round:", step: 1, value: 4})
-```
-
-```{ojs}
-pbr = ddata.pos_before_round
-  .filter(d => d.pos === scatterPos && d.round_threshold === roundThreshold)
-```
-
-```{ojs}
-{
-  return Plot.plot({
-    width: 700,
-    height: 400,
-    x: {label: scatterPos + "s drafted in rounds 1-" + roundThreshold},
-    y: {label: "Total Team Points (Regular Season)", grid: true},
-    marks: [
-      Plot.dot(pbr, {
-        x: "count", y: "team_pts",
-        fill: "owner",
-        r: 5,
-        tip: true,
-        title: d => d.owner + " " + d.season + " - " + d.count + " " + scatterPos + "s drafted - " + d.team_pts + " pts"
-      }),
-      Plot.linearRegressionY(pbr, {x: "count", y: "team_pts", stroke: "#999", strokeDasharray: "5,3"})
-    ]
-  });
-}
-```
-
-## Best Late-Round Steals (Round 5+)
-
-```{ojs}
-Inputs.table(ddata.best_picks.map(d => ({
-  Season: d.season,
-  Player: d.player_name,
-  Pos: d.pos,
-  Round: d.round,
-  Pick: d.pick,
-  Manager: d.owner,
-  "Pos Rank": d.league_pos_rank,
-  "Total Pts": d.total_pts
-})), {
-  rows: 20,
-  sort: "Pos Rank"
+heat({
+  rows: d3.range(1, 17).map(r => ({key: r, label: "Round " + r})), cols: posList, corner: "", wide: 80,
+  get: (r, p) => { const x = dd.picks.filter(d => d.done && d.rd === r && d.p === p); return x.length ? {v: mean(x, d => d.hit), l: html`${pc(mean(x, d => d.hit))} <span style="font-size:0.75em;color:#555">${x.length}</span>`, t: `Round ${r} ${p}: ${sum(x, d => d.hit)} of ${x.length} hit. Average finish ${p}${Math.round(mean(x, d => d.fr))}`} : null; },
+  color: oneHue(0.1, 1)
 })
 ```
 
-## Worst Early-Round Busts (Rounds 1-3)
+## Draft Classes: Value by Round and Year
+
+*Average points above or below expected for that round's 12 picks. Blue = a good round for the league, orange = a round of busts. The bottom row is the share of picks that beat expectations.*
 
 ```{ojs}
-Inputs.table(ddata.worst_picks.map(d => ({
-  Season: d.season,
-  Player: d.player_name,
-  Pos: d.pos,
-  Round: d.round,
-  Pick: d.pick,
-  Manager: d.owner,
-  "Pos Rank": d.league_pos_rank,
-  "Total Pts": d.total_pts
-})), {
-  rows: 20,
-  sort: "Pos Rank",
-  reverse: true
+{
+  const ys = yrs.slice().reverse();
+  const rows = [...d3.range(1, 17).map(r => ({key: r, label: "Round " + r})), {key: "beat", label: "Beat expected"}];
+  return heat({rows, cols: ys.map(y => ({key: y, label: "'" + String(y).slice(2)})), wide: 95, dense: true,
+    get: (r, y) => { const x = dd.picks.filter(d => d.s === y && (r === "beat" || d.rd === r)); if (!x.length) return null;
+      if (r === "beat") return {v: 0, l: pc(mean(x, d => d.beat)), t: `${y}: ${sum(x, d => d.beat)} of ${x.length} picks`};
+      const b = x.slice().sort((a, c) => c.v - a.v)[0]; return {v: mean(x, d => d.v), l: sgn(mean(x, d => d.v), 0), t: `${y} round ${r}: ${sgn(mean(x, d => d.v))} per pick over ${x.length} picks. Best: ${b.n} (${sgn(b.v, 0)})`}; },
+    color: diverge(60)});
+}
+```
+
+## Best Late-Round Steals
+
+*Round 5 or later, ranked by points above expected for that position and pick.*
+
+```{ojs}
+viewof stealYr = pick(["All seasons", ...yrs], {label: "Season"})
+```
+
+```{ojs}
+pickTable = rows => tbl(rows.map(d => ({
+  " ": d.img, Player: d.n, Season: d.s, Round: d.rd, Pick: d.pk, Manager: d.o, Drafted: d.p + d.dr, Finished: d.p + d.fr, Points: d.t, Expected: d.e, Value: d.v
+})), {rows: 15, maxHeight: 460, format: {" ": s => face(s, 24), Points: d => fx(d), Expected: d => fx(d, 0), Value: d => sgn(d, 0)}})
+pickTable(dd.picks.filter(d => d.rd >= 5 && (stealYr === "All seasons" || d.s === stealYr)).sort((a, b) => b.v - a.v).slice(0, 40))
+```
+
+## Worst Early-Round Busts
+
+*Rounds 1 to 3. "Spots lost" is how far he finished below his draft rank at the position.*
+
+```{ojs}
+viewof bustSort = pick(["Points below expected", "Position spots lost"], {label: "Rank by"})
+```
+
+```{ojs}
+tbl(dd.picks.filter(d => d.rd <= 3 && (stealYr === "All seasons" || d.s === stealYr)).sort((a, b) => bustSort === "Position spots lost" ? (b.fr - b.dr) - (a.fr - a.dr) : a.v - b.v).slice(0, 40).map(d => ({
+  " ": d.img, Player: d.n, Season: d.s, Round: d.rd, Manager: d.o, Drafted: d.p + d.dr, Finished: d.p + d.fr, "Spots Lost": d.fr - d.dr, Points: d.t, Expected: d.e, Value: d.v
+})), {rows: 15, maxHeight: 460, format: {" ": s => face(s, 24), Points: d => fx(d), Expected: d => fx(d, 0), Value: d => sgn(d, 0)}})
+```
+
+*Uses the season picked under steals.*
+
+## Who Drafts Best?
+
+*Average points above or below expected per pick. Zero is the league average for those picks, so it's the baseline for everyone.*
+
+```{ojs}
+viewof eff = Inputs.form({
+  mgr: pick(["All managers", ...dd.owners], {label: "Highlight"}),
+  yr: pick(["All seasons", ...yrs], {label: "Season"})
+}, {template: x => html`<div style="display:flex;flex-wrap:wrap;gap:4px 24px">${Object.values(x)}</div>`})
+```
+
+```{ojs}
+effRows = dd.picks.filter(d => eff.yr === "All seasons" || d.s === eff.yr)
+```
+
+```{ojs}
+tbl(dd.owners.map(o => {
+  const x = effRows.filter(d => d.o === o), ns = new Set(x.map(d => d.s)).size, e = x.filter(d => d.rd <= 4), l = x.filter(d => d.rd >= 9);
+  return {Manager: o, "Value per Draft": sum(x, d => d.v) / ns, "Beat Expected": mean(x, d => d.beat), "Hit Rate": mean(x, d => d.hit), "Rounds 1-4": mean(e, d => d.v), "Rounds 5-8": mean(x.filter(d => d.rd >= 5 && d.rd <= 8), d => d.v), "Rounds 9+": mean(l, d => d.v), Drafts: ns};
+}).filter(d => d.Drafts).sort((a, b) => b["Value per Draft"] - a["Value per Draft"]), {rows: 12, format: {"Value per Draft": d => sgn(d, 0), "Beat Expected": d => pc(d), "Hit Rate": d => pc(d), "Rounds 1-4": d => sgn(d), "Rounds 5-8": d => sgn(d), "Rounds 9+": d => sgn(d)}})
+```
+
+```{ojs}
+{
+  const g = Array.from(d3.group(effRows, d => d.o + "|" + d.rd), ([k, v]) => ({o: v[0].o, rd: v[0].rd, v: mean(v, d => d.v), n: v.length, best: v.slice().sort((a, b) => b.v - a.v)[0]}));
+  const hi = g.filter(d => d.o === eff.mgr).sort((a, b) => a.rd - b.rd), all = eff.mgr === "All managers";
+  return Plot.plot({
+    width: W, height: 400, marginLeft: 50, marginBottom: 45,
+    x: {type: "point", label: "Draft round", domain: d3.range(1, 17)}, y: {label: "↑ Avg points vs expected per pick", grid: true},
+    marks: [
+      Plot.ruleY([0], {stroke: "#333", strokeWidth: 1.5}),
+      Plot.dot(g, {x: "rd", y: "v", r: 4, fill: all ? "#7f8791" : GRAY, fillOpacity: 0.8}),
+      Plot.line(hi, {x: "rd", y: "v", stroke: ACC, strokeWidth: 1.5, strokeOpacity: 0.5}),
+      Plot.dot(hi, {x: "rd", y: "v", r: 7, fill: ACC, stroke: "white"}),
+      Plot.tip(g, Plot.pointer({x: "rd", y: "v", title: d => `${d.o}, round ${d.rd}\n${sgn(d.v)} per pick over ${d.n} picks\nBest: ${d.best.n} ${d.best.s} (${sgn(d.best.v, 0)})`}))
+    ]
+  });
+}
+```
+
+## Building a Roster
+
+### Position Count vs Flex Points
+
+*Does loading up on a position early fill your flex spots? Two-flex seasons only (2019 on). Each dot is one team.*
+
+```{ojs}
+viewof b = Inputs.form({
+  pos: pick(core, {label: "Position", value: "WR"}),
+  thru: Inputs.range([1, 12], {label: "Through round", step: 1, value: 5}),
+  out: pick(["FLEX", "PPG", "wins", ...core], {label: "Outcome", format: d => ({FLEX: "Flex points per week", PPG: "Team points per game", wins: "Regular season wins"})[d] || d + " slot points per week"}),
+  mgr: pick(["None", ...dd.owners], {label: "Highlight"})
+}, {template: x => html`<div style="display:flex;flex-wrap:wrap;gap:4px 24px">${Object.values(x)}</div>`})
+```
+
+```{ojs}
+bRows = dd.early.filter(d => d.s >= 2019 && d.p === b.pos && d.thru === b.thru)
+```
+
+```{ojs}
+{
+  const label = ({FLEX: "Flex points per week", PPG: "Team points per game", wins: "Regular season wins"})[b.out] || b.out + " slot points per week";
+  const avg = Array.from(d3.group(bRows, d => d.n), ([n, v]) => ({n, y: mean(v, d => d[b.out]), k: v.length})).sort((a, c) => a.n - c.n);
+  return Plot.plot({
+    width: W, height: 420, marginLeft: 50, marginBottom: 45,
+    x: {type: "point", label: `${b.pos}s drafted in rounds 1 to ${b.thru}`, domain: d3.range(0, d3.max(bRows, d => d.n) + 1)}, y: {label: "↑ " + label, grid: true},
+    marks: [
+      Plot.dot(bRows, {x: "n", y: b.out, r: 4, fill: "#a9afb7", fillOpacity: 0.75}),
+      Plot.dot(bRows.filter(d => d.o === b.mgr), {x: "n", y: b.out, r: 6, fill: ACC, stroke: "white"}),
+      Plot.dot(avg, {x: "n", y: "y", symbol: "diamond", r: 7, fill: "#222", stroke: "white"}),
+      Plot.text(avg, {x: "n", y: "y", text: d => fx(d.y) + (d.k < 5 ? "*" : ""), dx: 28, fontWeight: 700, stroke: "white", strokeWidth: 4, fill: "#222", fontSize: 12}),
+      Plot.tip(bRows, Plot.pointer({x: "n", y: b.out, title: d => `${d.o} ${d.s}\n${d.n} ${d.p}s through round ${b.thru}\n${label}: ${d[b.out]}`}))
+    ]
+  });
+}
+```
+
+*Black diamonds are group averages. A star means fewer than five teams, so don't read much into it.*
+
+### The Ripple Effect
+
+*Taking one more player at a position early: what happened to every part of the lineup? Numbers are points per week (or wins) gained or lost for each extra early pick, compared with other teams in the same season, 2019 on.*
+
+```{ojs}
+viewof ripThru = Inputs.range([2, 10], {label: "Through round", step: 1, value: 4})
+```
+
+```{ojs}
+heat({
+  rows: core.map(p => ({key: p, label: "One more " + p})), corner: "Drafted early", wide: 120,
+  cols: [["QB", "QB slot"], ["RB", "RB slots"], ["WR", "WR slots"], ["TE", "TE slot"], ["FLEX", "Flex"], ["team_ppg", "Team PPG"], ["wins", "Wins"]].map(([key, label]) => ({key, label})),
+  get: (p, o) => { const d = dd.ripple.find(r => r.thru === ripThru && r.p === p && r.out === o); return d && d.slope != null ? {v: d.clear ? (o === "wins" ? d.slope * 6 : d.slope) : 0, l: d.clear ? html`<strong>${sgn(d.slope, o === "wins" ? 2 : 1)}</strong>` : html`<span style="color:#888">${sgn(d.slope, o === "wins" ? 2 : 1)}</span>`, t: `${sgn(d.slope, 2)} give or take ${fx(2 * d.se, 2)}`} : null; },
+  color: diverge(5)
 })
 ```
 
-## Draft Capital Efficiency by Manager
+*Bold, shaded cells are strong enough to stand out from random noise. Gray ones could easily be luck. This shows what went together in `r n_flex` seasons, not proof of cause: managers who draft a position early may differ in other ways too.*
 
-*Average points produced per draft round.*
+## Position Runs
+
+### When Does Each Position Come Off the Board?
 
 ```{ojs}
-viewof effOwner = Inputs.select(ddata.owners, {label: "Manager:", value: ddata.owners[0]})
+posLegend(core)
 ```
 
 ```{ojs}
-de = ddata.draft_efficiency.filter(d => d.owner === effOwner)
+Plot.plot({
+  width: W, height: 360, marginLeft: 50, marginBottom: 45,
+  x: {label: "Season", type: "point", tickFormat: d => "'" + String(d).slice(2)}, y: {label: "↑ First overall pick used", grid: true, reverse: true},
+  marks: [
+    Plot.line(dd.firsts, {x: "s", y: "ov", z: "p", stroke: d => posColor[d.p], strokeWidth: 2}),
+    Plot.dot(dd.firsts, {x: "s", y: "ov", fill: d => posColor[d.p], r: 5, stroke: "white"}),
+    Plot.tip(dd.firsts, Plot.pointer({x: "s", y: "ov", title: d => `${d.s}: first ${d.p} at pick ${d.ov}\n${d.n}, by ${d.o}`}))
+  ]
+})
+```
+
+### Did Joining the Run Pay Off?
+
+*A run is two or more QBs, or two or more TEs, taken in the same round (first 12 rounds). The question is what those managers passed up. So this compares the QBs or TEs taken with the RBs and WRs taken in the same round, in points above replacement.*
+
+```{ojs}
+viewof runPos = Inputs.radio(["QB", "TE"], {label: "Position", value: "QB"})
 ```
 
 ```{ojs}
-{
-  return Plot.plot({
-    width: 700,
-    height: 350,
-    x: {label: "Draft Round", tickFormat: "d"},
-    y: {label: "Avg Points Produced", grid: true},
-    marks: [
-      Plot.barY(de, {
-        x: "round", y: "avg_pts",
-        fill: "#4682b4",
-        tip: true,
-        title: d => "Round " + d.round + ": " + d.picks + " picks, " + d.avg_pts + " avg pts, Avg Rank: " + d.avg_rank
-      })
-    ]
-  });
+runSum = {
+  const done = dd.runs.filter(d => d.season_final && d.pos === runPos && d.alt_por != null);
+  return [["1 taken (no run)", d => d.size === 1], ["2 taken", d => d.size === 2], ["3 or more taken", d => d.size >= 3]].map(([k, f]) => {
+    const x = done.filter(f); return {k, n: x.length, run: mean(x, d => d.run_por), alt: mean(x, d => d.alt_por), nxt: mean(x.filter(d => d.next_por != null), d => d.next_por), won: mean(x, d => d.run_por > d.alt_por)};
+  }).filter(d => d.n);
 }
 ```
 
-## Position Run Analysis
-
-*When was each position first drafted each year?*
-
 ```{ojs}
-pfp = ddata.pos_first_pick
+tbl(runSum.map(d => ({"In the round": d.k, "Times it happened": d.n, [`${runPos}s taken`]: d.run, "RBs/WRs same round": d.alt, "Edge for joining": d.run - d.alt, "Paid off": d.won, [`Next two ${runPos}s after`]: d.nxt})),
+  {rows: 4, format: {[`${runPos}s taken`]: d => sgn(d, 0), "RBs/WRs same round": d => sgn(d, 0), "Edge for joining": d => sgn(d, 0), "Paid off": d => pc(d), [`Next two ${runPos}s after`]: d => sgn(d, 0)}})
 ```
 
+*All numbers are average points above replacement. "Next two after" is what you'd have gotten by waiting for the next two at the position.*
+
 ```{ojs}
-{
-  const filtered = pfp.filter(d => ["QB","RB","WR","TE"].includes(d.pos));
-  return Plot.plot({
-    width: 800,
-    height: 400,
-    x: {label: "Season", tickFormat: "d"},
-    y: {label: "Overall Pick #", grid: true, reverse: true},
-    color: {legend: true},
-    marks: [
-      Plot.line(filtered, {x: "season", y: "first_overall_pick", stroke: "pos", strokeWidth: 2}),
-      Plot.dot(filtered, {
-        x: "season", y: "first_overall_pick", fill: "pos", r: 5,
-        tip: true,
-        title: d => d.season + " " + d.pos + ": " + d.player + " (Pick " + d.first_overall_pick + " by " + d.drafter + ")"
-      })
-    ]
-  });
-}
+Plot.plot({
+  width: W, height: 400, marginLeft: 50, marginBottom: 45,
+  r: {type: "identity"},
+  x: {label: "Draft round", type: "point", domain: d3.range(1, 13)}, y: {label: `↑ ${runPos}s minus RBs/WRs, points above replacement`, grid: true},
+  marks: [
+    Plot.ruleY([0], {stroke: "#333"}),
+    Plot.dot(dd.runs.filter(d => d.pos === runPos && d.size >= 2 && d.cost != null), {x: "round", y: d => -d.cost, r: d => 3 + d.size * 1.6, fill: d => d.cost < 0 ? ACC : "#f47230", fillOpacity: 0.7, stroke: "white"}),
+    Plot.tip(dd.runs.filter(d => d.pos === runPos && d.size >= 2 && d.cost != null), Plot.pointer({x: "round", y: d => -d.cost, title: d => `${d.season}, round ${d.round}: ${d.size} ${d.pos}s\n${d.players}\n${sgn(d.run_por, 0)} vs ${sgn(d.alt_por, 0)} for that round's RBs/WRs\nNext ${d.pos}: ${d.next_player || "none"}${d.next_round ? " (round " + d.next_round + ")" : ""}`}))
+  ]
+})
 ```
+
+*Each dot is one run; bigger = more players in it. Blue = the run beat that round's RBs and WRs, orange = it didn't.*

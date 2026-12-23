@@ -9,7 +9,8 @@
 #   - player_ids:     espn_id → gsis_id + headshot_url + college + birth_date
 #   - team_info:      team_abbr → logo URL + colors
 #   - opponent_ranks: season + week + opponent + pos → OPRK (opp position rank)
-#   - player_weekly:  gsis_id + season + week → full nflverse stats
+#   - fantasy_weekly: every player's score each week under OUR scoring, 2011+
+#                     (so draft picks get full-season totals, not just weeks started)
 ###############################################################################
 
 library(nflreadr)
@@ -121,9 +122,9 @@ cat("   ", nrow(team_info), "teams loaded\n")
 # ── 4. PLAYER WEEKLY STATS (for opponent analysis / OPRK) ───────────────────
 cat("4. Loading player stats for opponent rank calculations...\n")
 
-player_stats <- bind_rows(lapply(2018:last_season, function(yr) {
+player_stats <- bind_rows(lapply(2011:last_season, function(yr) {
   tryCatch({
-    load_player_stats(seasons = yr, stat_type = "offense")
+    load_player_stats(seasons = yr)
   }, error = function(e) NULL)
 }))
 
@@ -136,7 +137,7 @@ cat("5. Computing opponent position ranks (OPRK)...\n")
 # A defense's "allowed" = points scored by opposing players of position X
 def_allowed <- player_stats %>%
   filter(position %in% c("QB", "RB", "WR", "TE"),
-         season_type == "REG") %>%
+         season_type == "REG", season >= 2018) %>%
   # Points scored AGAINST the opponent_team (i.e. the defense)
   summarise(
     fantasy_pts_allowed = sum(fantasy_points_ppr, na.rm = TRUE),
@@ -177,8 +178,70 @@ oprk_weekly <- def_allowed %>%
 
 cat("   Weekly OPRK computed\n")
 
-# ── 6. SAVE EVERYTHING ──────────────────────────────────────────────────────
-cat("\n6. Saving nflverse data...\n")
+# ── 6. FANTASY POINTS UNDER OUR SCORING ─────────────────────────────────────
+# Rebuilds ESPN's score from box-score stats. Checked against ESPN's own numbers
+# for every rostered player since 2018: 99%+ of QB/RB/WR/TE/K weeks match exactly,
+# about 90% for D/ST.
+cat("6. Scoring every player-week with league rules...\n")
+z <- function(x) coalesce(as.numeric(x), 0)
+
+reg_stats <- player_stats %>% filter(season_type == "REG")
+
+skill_weekly <- reg_stats %>%
+  filter(position %in% c("QB", "RB", "WR", "TE", "K", "FB") |
+         z(passing_yards) + z(rushing_yards) + z(receiving_yards) > 0) %>%
+  transmute(
+    season, week, gsis_id = player_id, player = player_display_name,
+    npos = if_else(position == "FB", "RB", position), team,
+    pass_yds = z(passing_yards), pass_td = z(passing_tds),
+    pass_int = z(passing_interceptions),
+    rush_att = z(carries), rush_yds = z(rushing_yards), rush_td = z(rushing_tds),
+    rec = z(receptions), targets = z(targets),
+    rec_yds = z(receiving_yards), rec_td = z(receiving_tds),
+    fum_lost = z(sack_fumbles_lost) + z(rushing_fumbles_lost) + z(receiving_fumbles_lost),
+    other_td = z(special_teams_tds) + z(fumble_recovery_tds),
+    fg_made = z(fg_made), fg_miss = z(fg_missed) + z(fg_blocked),
+    pts = pass_yds * 0.05 + pass_td * 4 - pass_int * 2 + 2 * z(passing_2pt_conversions) +
+      rush_yds * 0.1 + rush_td * 6 + 2 * z(rushing_2pt_conversions) +
+      rec + rec_yds * 0.1 + rec_td * 6 + 2 * z(receiving_2pt_conversions) +
+      other_td * 6 - fum_lost * 2 +
+      case_when(pass_yds >= 400 ~ 4, pass_yds >= 300 ~ 2, TRUE ~ 0) +
+      case_when(rush_yds >= 200 ~ 4, rush_yds >= 100 ~ 2, TRUE ~ 0) +
+      case_when(rec_yds  >= 200 ~ 4, rec_yds  >= 100 ~ 2, TRUE ~ 0) +
+      fg_made * 3 - fg_miss + z(pat_made) - z(pat_missed) - z(pat_blocked)
+  )
+
+reg_games <- nfl_schedule %>% filter(game_type == "REG", !is.na(result))
+allowed <- bind_rows(
+  reg_games %>% transmute(season, week, team = home_team, opp = away_team, pa = away_score),
+  reg_games %>% transmute(season, week, team = away_team, opp = home_team, pa = home_score)
+)
+def_stats <- reg_stats %>%
+  summarise(
+    base = sum(z(def_sacks)) + 2 * sum(z(def_interceptions)) + 2 * sum(z(fumble_recovery_opp)) +
+      6 * sum(z(def_tds)) + 6 * sum(z(special_teams_tds)) + 2 * sum(z(def_safeties)) +
+      2 * sum(z(def_punt_blocks) + z(def_fg_blocks) + z(def_pat_blocks)),
+    not_on_def = 6 * sum(z(def_tds)) + 2 * sum(z(def_safeties)),
+    .by = c(season, week, team)
+  )
+dst_weekly <- allowed %>%
+  mutate(across(c(team, opp), ~recode(.x, OAK = "LV", SD = "LAC", STL = "LA"))) %>%
+  left_join(def_stats %>% select(-not_on_def), by = c("season", "week", "team")) %>%
+  left_join(def_stats %>% select(season, week, opp = team, not_on_def),
+            by = c("season", "week", "opp")) %>%
+  mutate(pa = pa - z(not_on_def)) %>%
+  transmute(
+    season, week, gsis_id = paste0("DST_", team), player = paste(team, "D/ST"),
+    npos = "DST", team,
+    pts = z(base) + case_when(pa <= 0 ~ 5, pa <= 6 ~ 4, pa <= 13 ~ 3, pa <= 17 ~ 1,
+                              pa <= 27 ~ 0, pa <= 34 ~ -1, pa <= 45 ~ -3, TRUE ~ -5)
+  )
+fantasy_weekly <- bind_rows(skill_weekly, dst_weekly) %>%
+  mutate(pts = round(pts, 2))
+cat("   ", nrow(fantasy_weekly), "player-weeks scored\n")
+
+# ── 7. SAVE EVERYTHING ──────────────────────────────────────────────────────
+cat("\n7. Saving nflverse data...\n")
 
 nflverse_data <- list(
   week_dates    = week_dates,
@@ -186,8 +249,7 @@ nflverse_data <- list(
   team_info     = team_info,
   oprk          = oprk,
   oprk_weekly   = oprk_weekly,
-  player_stats  = player_stats,
-  all_rosters   = all_rosters
+  fantasy_weekly = fantasy_weekly
 )
 
 saveRDS(nflverse_data, "data/nflverse_joined.rds")

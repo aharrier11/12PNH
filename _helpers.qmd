@@ -1,0 +1,33 @@
+```{ojs}
+//| output: false
+// Shared pieces for the interactive pages
+posColor = ({QB: "#257de0", RB: "#f47230", WR: "#00b894", TE: "#f2a600", K: "#ee7fac", DST: "#008a17"})
+posList = ["QB", "RB", "WR", "TE", "K", "DST"]
+ACC = "#257de0"
+GRAY = "#c9ccd1"
+W = Math.min(width, 900)
+sgn = (d, k = 1) => d == null || isNaN(d) ? "–" : (d > 0 ? "+" : "") + d.toFixed(k)
+pc = (d, k = 0) => d == null || isNaN(d) ? "–" : (100 * d).toFixed(k) + "%"
+fx = (d, k = 1) => d == null || isNaN(d) ? "–" : d.toFixed(k)
+first = s => s ? s.split(" ")[0] : ""
+sum = (a, f) => a.reduce((t, d) => t + (f(d) || 0), 0)
+mean = (a, f) => a.length ? sum(a, f) / a.length : NaN
+// Table with plain years, no checkboxes, and numbers that sort as numbers
+tbl = (rows, o = {}) => Inputs.table(rows, {select: false, layout: "auto", maxHeight: (Math.min(rows.length, o.rows || 12) + 1) * 30 + 28, ...o,
+  format: {Season: d => d, Year: d => d, ...(o.format || {})}})
+pick = (opts, o = {}) => Inputs.select(opts, {format: d => String(d), ...o})
+legendRow = items => html`<div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 8px;font-size:0.88em;color:#555">${items.map(([c, t]) => html`<span><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${c};margin-right:5px;vertical-align:-1px"></span>${t}</span>`)}</div>`
+posLegend = (ps = posList) => legendRow(ps.map(p => [posColor[p], p]))
+stat = (v, l, s) => html`<div class="stat-card"><div class="stat-value">${v}</div><div class="stat-label">${l}</div>${s ? html`<div class="stat-sub">${s}</div>` : ""}</div>`
+face = (src, size = 34) => {
+  const im = document.createElement(src ? "img" : "span");
+  if (src) Object.assign(im, {src, width: size, height: size, loading: "lazy", alt: "", onerror: () => { im.style.visibility = "hidden"; }});
+  im.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;object-position:top;background:#eef0f3;flex:none;vertical-align:middle;margin:0`;
+  return im;
+}
+// Grid of shaded cells: rows x columns with a value, label and hover note
+heat = ({rows, cols, get, color, corner = "", wide = 130, dense = false}) => html`<div style="overflow-x:auto"><table class="heat ${dense ? "dense" : ""}"><thead><tr><th style="min-width:${wide}px">${corner}</th>${cols.map(c => html`<th>${c.label ?? c}</th>`)}</tr></thead><tbody>${rows.map(r => html`<tr><th style="text-align:left">${r.label ?? r}</th>${cols.map(c => { const g = get(r.key ?? r, c.key ?? c); return g == null ? html`<td class="none">–</td>` : html`<td style="background:${color(g.v)}" title="${g.t || ""}">${g.l}</td>`; })}</tr>`)}</tbody></table></div>`
+// Blue = good, orange = bad, white = neutral. Light tints, so dark text stays readable.
+diverge = max => v => { const k = Math.max(-1, Math.min(1, v / max)), a = Math.abs(k) * 0.62; return v == null ? "#fff" : k >= 0 ? `rgba(37,125,224,${a})` : `rgba(244,114,48,${a})`; }
+oneHue = (lo, hi) => v => `rgba(37,125,224,${Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * 0.62})`
+```

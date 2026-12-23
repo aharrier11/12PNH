@@ -2,6 +2,8 @@
 title: "Head-to-Head"
 ---
 
+{{< include _helpers.qmd >}}
+
 ```{r}
 source("R/data_prep.R")
 
@@ -31,7 +33,6 @@ viewof manager2 = Inputs.select(owners_js, {label: "Manager 2", value: "Mitch D"
 :::
 
 ```{ojs}
-// Transpose column-major → row-major arrays
 h2h_data = transpose(h2h_js)
 game_data = transpose(game_log_js)
 
@@ -41,7 +42,46 @@ record2 = h2h_data.filter(d => d.owner === manager2 && d.opponent === manager1)[
 games = game_data.filter(d => d.owner === manager1 && d.opponent === manager2)
 ```
 
-## ${manager1} vs ${manager2}
+## Rivalry Report
+
+```{ojs}
+html`<p>Every opponent, from <strong>${manager1}</strong>'s side. Change Manager 1 above to see someone else.</p>`
+```
+
+*Regular season and postseason, at least 5 meetings. Total wins and losses favor opponents you've played most, so win % is shown too.*
+
+```{ojs}
+rivals = h2h_data.filter(d => d.owner === manager1 && d.games >= 5)
+closeness = {
+  const g = {};
+  game_data.filter(d => d.owner === manager1 && d.opponent).forEach(d => (g[d.opponent] ??= []).push(Math.abs(d.margin)));
+  return rivals.map(r => ({...r, abs: mean(g[r.opponent], d => d), tight: g[r.opponent].filter(m => m <= 12).length}));
+}
+rivalCard = (emoji, title, d, big, note) => html`<div class="pcard"><div class="k">${emoji} ${title}</div><div class="h" style="margin-top:2px">${d.opponent}</div><div style="font-size:1.35em;font-weight:700">${big}</div><div class="s">${note}</div></div>`
+```
+
+```{ojs}
+{
+  const best = (f) => closeness.slice().sort((a, b) => f(b) - f(a))[0];
+  const rs = d => d.wins + "-" + d.losses + (d.ties ? "-" + d.ties : "");
+  const punch = best(d => d.wins + d.win_pct / 10), nem = best(d => d.losses - d.win_pct / 10);
+  const own = best(d => d.win_pct), owned = best(d => -d.win_pct), close = best(d => -d.abs), most = best(d => d.tight + (100 - d.abs) / 1000);
+  return html`<div class="card-row">
+    ${rivalCard("🥊", "Punching bag", punch, punch.wins + " wins", `Most wins against anyone. Record: ${rs(punch)}`)}
+    ${rivalCard("👹", "Boogeyman", nem, nem.losses + " losses", `Most losses to anyone. Record: ${rs(nem)}`)}
+    ${rivalCard("👑", "Owns", own, pc(own.win_pct, 1), `Best win %. Record: ${rs(own)}, average margin ${sgn(own.avg_margin)}`)}
+    ${rivalCard("😬", "Owned by", owned, pc(owned.win_pct, 1), `Worst win %. Record: ${rs(owned)}, average margin ${sgn(owned.avg_margin)}`)}
+    ${rivalCard("⚔️", "Tightest rivalry", close, fx(close.abs) + " pts", `Smallest average gap between scores. Record: ${rs(close)}`)}
+    ${rivalCard("💓", "Most nail-biters", most, most.tight + " games", `Decided by 12 points or fewer, out of ${most.games} meetings`)}
+  </div>`;
+}
+```
+
+## The Matchup
+
+```{ojs}
+html`<div style="font-size:1.25em;font-weight:700">${manager1} vs ${manager2}</div>`
+```
 
 *All games (regular season + postseason).*
 
@@ -78,7 +118,7 @@ Plot.plot({
   width: 800,
   height: 300,
   x: {label: "Margin (positive = " + manager1 + " win)"},
-  y: {label: "Count"},
+  y: {label: "Games", interval: 1, tickFormat: "d"},
   marks: [
     Plot.rectY(games, Plot.binX({y: "count"}, {
       x: "margin",
@@ -93,15 +133,16 @@ Plot.plot({
 ### Game Log
 
 ```{ojs}
-Inputs.table(games.map(d => ({
+tbl(games.map(d => ({
   Season: d.season,
   Week: d.week,
   Type: d.is_reg ? "Reg" : "Post",
   [manager1]: d.franchise_score,
   [manager2]: d.opponent_score,
   "W/L": d.result,
-  Margin: d.margin > 0 ? "+" + d.margin.toFixed(1) : d.margin.toFixed(1)
+  Margin: d.margin
 })), {
+  format: {Margin: d => sgn(d)},
   rows: 20,
   sort: "Season",
   reverse: true
@@ -158,7 +199,7 @@ All-time wins for each matchup (row manager's wins vs column manager). *Includes
     });
     return row;
   });
-  return Inputs.table(matrix, {
+  return tbl(matrix, {
     columns: ["Manager", ...owners],
     rows: 12
   });

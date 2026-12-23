@@ -2,6 +2,8 @@
 title: "Points Scatter"
 ---
 
+{{< include _helpers.qmd >}}
+
 ```{r}
 #| include: false
 source("R/data_prep.R")
@@ -9,7 +11,8 @@ source("R/data_prep.R")
 # Write scatter data to JSON
 scatter_json <- list(
   owners  = owners_list,
-  scatter = season_scatter
+  scatter = season_scatter %>%
+    left_join(pts_above_by_season %>% select(owner, season, avg_vs_median, avg_vs_mean), by = c("owner", "season"))
 )
 write_json(scatter_json, "scatter_data.json", auto_unbox = TRUE)
 ```
@@ -20,7 +23,7 @@ sdata = FileAttachment("scatter_data.json").json()
 
 ## All Seasons: Points For vs Points Against
 
-*Every team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed or in progress.*
+*Every team-season plotted. Gold = Champion, Green = Playoffs, Red = Sacko, Gray = Missed. Seasons before 2021 had 13 games instead of 14.*
 
 ```{ojs}
 viewof scatterOwner = Inputs.select(
@@ -85,6 +88,42 @@ html`
 `
 ```
 
+## Points Over or Under the League
+
+*Each dot is one team's season: average weekly points above or below the league's weekly median or mean. Same colors as above.*
+
+```{ojs}
+viewof ou = Inputs.form({
+  m: Inputs.radio(["Median", "Mean"], {label: "Compare with", value: "Median"}),
+  o: pick(["All Managers", ...sdata.owners], {label: "Highlight"})
+}, {template: x => html`<div style="display:flex;flex-wrap:wrap;gap:4px 24px">${Object.values(x)}</div>`})
+```
+
+```{ojs}
+{
+  const col = {gold: "#FFD700", green: "#28a745", red: "#dc3545", gray: "#999"}, y = ou.m === "Median" ? "avg_vs_median" : "avg_vs_mean";
+  const on = d => ou.o === "All Managers" || d.owner === ou.o, z = d => (on(d) ? 10 : 0) + ({gold: 3, red: 2, green: 1})[d.point_color] || 0, rows = sdata.scatter.slice().sort((a, b) => z(a) - z(b));
+  return Plot.plot({
+    width: W, height: 520, marginLeft: 50, marginBottom: 45, r: {type: "identity"},
+    x: {type: "point", label: "Season", tickFormat: d => W < 600 ? "'" + String(d).slice(2) : String(d)},
+    y: {label: `↑ Avg points per week vs ${ou.m.toLowerCase()}`, grid: true, nice: true},
+    marks: [
+      Plot.ruleY([0], {stroke: "#333", strokeWidth: 1.5}),
+      Plot.dot(rows, {x: "season", y, fill: d => col[d.point_color], fillOpacity: d => on(d) ? 1 : 0.15, stroke: d => d.point_color === "gold" ? "#8a6500" : "#555", strokeOpacity: d => on(d) ? 1 : 0.15, strokeWidth: d => d.point_color === "gold" ? 2 : 0.5, r: d => d.point_color === "gold" ? 8 : d.point_color === "red" ? 7 : 5}),
+      Plot.text(rows.filter(d => on(d) && (d.is_champion || d.is_sacko)), {x: "season", y, text: d => first(d.owner), fontSize: 9, dy: -13, stroke: "white", strokeWidth: 3, fill: "#222"}),
+      Plot.tip(rows.filter(on), Plot.pointer({x: "season", y, title: d => `${d.owner} ${d.season}: ${d.point_label}\n${d.team_name || ""}\n${sgn(d.avg_vs_median, 2)} vs median, ${sgn(d.avg_vs_mean, 2)} vs mean${d.league_rank ? "\nFinished #" + d.league_rank : ""}`}))
+    ]
+  });
+}
+```
+
+```{ojs}
+{
+  const y = ou.m === "Median" ? "avg_vs_median" : "avg_vs_mean";
+  return tbl(["Champion", "Playoffs", "Missed", "Sacko"].map(k => { const r = sdata.scatter.filter(d => d.point_label === k); return {Finish: k === "Playoffs" ? "Other playoff teams" : k, "Team Seasons": r.length, "Average": mean(r, d => d[y]), Best: d3.max(r, d => d[y]), Worst: d3.min(r, d => d[y])}; }), {rows: 4, format: {Average: d => sgn(d), Best: d => sgn(d), Worst: d => sgn(d)}});
+}
+```
+
 ## By Manager
 
 ```{ojs}
@@ -124,7 +163,7 @@ mgrSS = sdata.scatter.filter(d => d.owner === mgrFilter)
 ```
 
 ```{ojs}
-Inputs.table(mgrSS.sort((a, b) => a.season - b.season).map(d => ({
+tbl(mgrSS.sort((a, b) => a.season - b.season).map(d => ({
   Season: d.season,
   Team: d.team_name || "",
   PF: d.points_for,

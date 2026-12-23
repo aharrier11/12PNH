@@ -2,8 +2,11 @@
 title: "Manager Profiles"
 ---
 
+{{< include _helpers.qmd >}}
+
 ```{r}
 source("R/data_prep.R")
+source("R/bcs.R")
 library(jsonlite)
 
 # Write all data to a single JSON file instead of using ojs_define().
@@ -19,6 +22,15 @@ mgr_data <- list(
   postseason_rec = postseason_records,
   playoff_rec   = playoff_records,
   sacko_rec     = sacko_records,
+  elim_rec      = elim_records,
+  full_rec      = full_records,
+  bcs_titles    = bcs_title_counts,
+  league_pos    = active_starters %>% filter(pos %in% c("QB", "RB", "WR", "TE", "K", "DST")) %>%
+                    summarise(avg_pts = round(mean(player_score), 1), .by = pos),
+  league_pos_yr = active_starters %>% filter(pos %in% c("QB", "RB", "WR", "TE", "K", "DST")) %>%
+                    summarise(avg_pts = round(mean(player_score), 1), .by = c(pos, season)),
+  league_flex_yr = active_starters %>% filter(lineup_slot == "RB/WR/TE") %>%
+                    count(season, pos) %>% mutate(pct = round(n / sum(n) * 100, 1), .by = season),
   close         = close_games,
   hard_luck     = hard_luck,
   lucky         = lucky_wins,
@@ -61,6 +73,10 @@ pb      = data.playoff_berth.filter(d => d.owner === selectedOwner)[0]
 psr     = data.postseason_rec.filter(d => d.owner === selectedOwner)[0]
 plr     = data.playoff_rec.filter(d => d.owner === selectedOwner)[0]
 skr     = data.sacko_rec.filter(d => d.owner === selectedOwner)[0]
+elm     = data.elim_rec.filter(d => d.owner === selectedOwner)[0]
+ful     = data.full_rec.filter(d => d.owner === selectedOwner)[0]
+bct     = data.bcs_titles.filter(d => d.owner === selectedOwner)[0]
+recstr  = (w, l, t) => w + "-" + l + (t > 0 ? "-" + t : "")
 cl      = data.close.filter(d => d.owner === selectedOwner)[0]
 hl      = data.hard_luck.filter(d => d.owner === selectedOwner)[0]
 lw      = data.lucky.filter(d => d.owner === selectedOwner)[0]
@@ -92,10 +108,10 @@ html`<div class="manager-header">
   <h2 style="margin-bottom:0.3em">${selectedOwner}</h2>
   <div class="record">${mgr ? mgr.wins + '-' + mgr.losses + (mgr.ties > 0 ? '-' + mgr.ties : '') : '--'}</div>
   <div style="opacity:0.85; margin-top:0.5em">
-    Win%: ${mgr ? mgr.win_pct : '--'} | Avg PF: ${mgr ? mgr.avg_pf : '--'} | Avg PA: ${mgr ? mgr.avg_pa : '--'} | Margin: ${mgr ? (mgr.avg_margin > 0 ? '+' : '') + mgr.avg_margin : '--'}
+    Win%: ${mgr ? pc(mgr.win_pct, 1) : '--'} | Avg PF: ${mgr ? mgr.avg_pf : '--'} | Avg PA: ${mgr ? mgr.avg_pa : '--'} | Margin: ${mgr ? (mgr.avg_margin > 0 ? '+' : '') + mgr.avg_margin : '--'}
   </div>
   <div style="opacity:0.85; margin-top:0.3em">
-    Championships: ${mgr ? mgr.titles : 0} | Sackos: ${mgr ? mgr.sackos : 0} | Playoff Berths: ${pb ? pb.berths : 0}/${pb ? pb.seasons : 0} (${pb ? pb.berth_pct : 0}%)
+    Championships: ${mgr ? mgr.titles : 0} | BCS Titles: ${bct ? bct.bcs_titles : 0} | Sackos: ${mgr ? mgr.sackos : 0} | Playoff Berths: ${pb ? pb.berths : 0}/${pb ? pb.seasons : 0} (${pb ? pc(pb.berth_pct) : 0})
   </div>
   <div style="opacity:0.6; font-size:0.85em; margin-top:0.3em">Regular season record</div>
 </div>`
@@ -108,8 +124,9 @@ html`<div class="grid-4">
     <div class="stat-label">Wins Over Expected</div>
   </div>
   <div class="stat-card">
-    <div class="stat-value">${psr && psr.p_games > 0 ? psr.p_wins + '-' + psr.p_losses : '0-0'}</div>
-    <div class="stat-label">Postseason Record</div>
+    <div class="stat-value">${recstr(elm.e_wins, elm.e_losses, elm.e_ties)}</div>
+    <div class="stat-label">Playoff Elimination Games</div>
+    <div class="stat-sub">${recstr(psr.p_wins, psr.p_losses, psr.p_ties)} in all postseason games</div>
   </div>
   <div class="stat-card">
     <div class="stat-value">${cl ? cl.close_wins + '-' + cl.close_losses : '0-0'}</div>
@@ -127,7 +144,7 @@ html`<div class="grid-4">
 *Regular season only. Green = made playoffs, Red = missed, Gray = season in progress. Team name shown for each season.*
 
 ```{ojs}
-Inputs.table(seasons.map(d => ({
+tbl(seasons.map(d => ({
   Season: d.season,
   Team: d.franchise_name || selectedOwner,
   Record: d.wins + "-" + d.losses + (d.ties > 0 ? "-" + d.ties : ""),
@@ -174,7 +191,7 @@ html`<p>WOE: <strong>${woe_mgr ? (woe_mgr.woe > 0 ? '+' : '') + woe_mgr.woe : '-
 ### By Season
 
 ```{ojs}
-Inputs.table(woe_s.map(d => ({
+tbl(woe_s.map(d => ({
   Season: d.season,
   Team: d.franchise_name || selectedOwner,
   "Actual W": d.actual_w,
@@ -242,7 +259,7 @@ Plot.plot({
 
 ## Record by Month
 
-*Regular season. Shows W-L(-T) record and win %.*
+*Regular season and postseason. Shows W-L(-T) record and win %.*
 
 ```{ojs}
 {
@@ -256,43 +273,22 @@ Plot.plot({
       Games: rec ? rec.games : 0
     };
   });
-  return Inputs.table(rows, { rows: 4 });
+  return tbl(rows, { rows: 4 });
 }
 ```
 
 ## Postseason Success
 
-*All post-regular-season games, including playoff bracket (ranked 1-6) and sacko bracket (ranked 7-12). Note: 1st and 2nd place receive a bye, so total postseason games may be lower for top seeds.*
-
-### Playoff Record (Seeds 1-6)
-
 ```{ojs}
-html`<div class="grid-2">
-  <div class="stat-card">
-    <div class="stat-value">${plr && plr.p_games > 0 ? plr.p_wins + '-' + plr.p_losses : '0-0'}</div>
-    <div class="stat-label">Playoff Record</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-value">${plr && plr.p_games > 0 ? (plr.p_win_pct * 100).toFixed(1) + '%' : '--'}</div>
-    <div class="stat-label">Playoff Win%</div>
-  </div>
+html`<div class="grid-4">
+  ${stat(recstr(elm.e_wins, elm.e_losses, elm.e_ties), "Winner's Bracket Elimination Games", elm.e_games ? pc(elm.e_win_pct, 1) + " wins" : "")}
+  ${stat(recstr(plr.p_wins, plr.p_losses, plr.p_ties), "All Games as a Playoff Team", plr.p_games ? pc(plr.p_win_pct, 1) + " wins" : "")}
+  ${stat(recstr(skr.s_wins, skr.s_losses, skr.s_ties), "Consolation Games", skr.s_games ? pc(skr.s_win_pct, 1) + " wins" : "")}
+  ${stat(recstr(psr.p_wins, psr.p_losses, psr.p_ties), "Every Postseason Game", psr.p_games ? pc(psr.p_win_pct, 1) + " wins" : "")}
 </div>`
 ```
 
-### Sacko Record (Seeds 7-12)
-
-```{ojs}
-html`<div class="grid-2">
-  <div class="stat-card">
-    <div class="stat-value">${skr && skr.s_games > 0 ? skr.s_wins + '-' + skr.s_losses : '0-0'}</div>
-    <div class="stat-label">Sacko Bracket Record</div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-value">${skr && skr.s_games > 0 ? (skr.s_win_pct * 100).toFixed(1) + '%' : '--'}</div>
-    <div class="stat-label">Sacko Win%</div>
-  </div>
-</div>`
-```
+*Elimination games are win-or-go-home: round 1, then later rounds only while still alive. "All games as a playoff team" adds third-place and fifth-place games. Playoff byes aren't counted anywhere.*
 
 ## Close Games & Hard Luck
 
@@ -324,50 +320,62 @@ html`<div class="grid-4">
 *All games (regular season + postseason).*
 
 ```{ojs}
-Inputs.table(matchups.sort((a,b) => b.win_pct - a.win_pct).map(d => ({
+tbl(matchups.sort((a,b) => b.win_pct - a.win_pct).map(d => ({
   Opponent: d.opponent,
   Record: d.wins + "-" + d.losses + (d.ties > 0 ? "-" + d.ties : ""),
   "Win%": (d.win_pct * 100).toFixed(1) + "%",
   "Avg PF": d.avg_pf,
   "Avg PA": d.avg_pa,
-  "Avg Margin": d.avg_margin > 0 ? "+" + d.avg_margin.toFixed(1) : d.avg_margin.toFixed(1)
+  "Avg Margin": d.avg_margin
 })), {
-  rows: 12
+  rows: 12, format: {"Avg Margin": d => sgn(d)}
 })
 ```
 
 ## Position Averages (2018+)
 
+*Points per start. League average covers all 12 managers.*
+
 ### Overall
 
 ```{ojs}
-Inputs.table(pa_mgr.map(d => ({
-  Position: d.pos,
-  "Avg Pts": d.avg_pts
-})), {
-  rows: 6,
-  sort: "Avg Pts",
-  reverse: true
-})
+tbl(posList.map(p => {
+  const m = pa_mgr.find(d => d.pos === p), l = data.league_pos.find(d => d.pos === p);
+  const rank = 1 + data.pos_avgs.filter(d => d.pos === p && m && d.avg_pts > m.avg_pts).length;
+  return {Position: p, "Avg Pts": m?.avg_pts, "League Avg": l?.avg_pts, Difference: m ? m.avg_pts - l.avg_pts : null, "League Rank": rank};
+}), {rows: 7, format: {Difference: d => sgn(d), "Avg Pts": d => fx(d), "League Avg": d => fx(d)}})
 ```
 
 ### By Season
 
-*See who had the highest QB (or any position) season ever.*
+```{ojs}
+html`<p>${legendRow([[ACC, selectedOwner], ["#8a9099", "League average"]])}</p>`
+```
 
 ```{ojs}
-Inputs.table(pa_y.map(d => ({
-  Season: d.season,
-  Team: d.franchise_name || selectedOwner,
-  Position: d.pos,
-  "Avg Pts": d.avg_pts,
-  "Total Pts": d.total_pts,
-  Starts: d.starts
-})), {
-  rows: 20,
-  sort: "Avg Pts",
-  reverse: true
+Plot.plot({
+  width: W, height: 420, marginLeft: 45, marginBottom: 35,
+  fy: {label: null, axis: null},
+  x: {label: null, ticks: [2018, 2020, 2022, 2024, 2026], tickFormat: d => "'" + String(d).slice(2)},
+  y: {label: "Points per start", grid: true, nice: true},
+  marks: [
+    Plot.frame({stroke: "#e7e7e7"}),
+    Plot.lineY(data.league_pos_yr.slice().sort((a, b) => a.season - b.season), {x: "season", y: "avg_pts", fx: d => posList.indexOf(d.pos) % 3, fy: d => Math.floor(posList.indexOf(d.pos) / 3), z: "pos", stroke: "#8a9099", strokeWidth: 1.5, strokeDasharray: "4,3"}),
+    Plot.lineY(pa_y.slice().sort((a, b) => a.season - b.season), {x: "season", y: "avg_pts", fx: d => posList.indexOf(d.pos) % 3, fy: d => Math.floor(posList.indexOf(d.pos) / 3), z: "pos", stroke: ACC, strokeWidth: 2}),
+    Plot.dot(pa_y, {x: "season", y: "avg_pts", fx: d => posList.indexOf(d.pos) % 3, fy: d => Math.floor(posList.indexOf(d.pos) / 3), fill: ACC, r: 3.5, tip: true,
+      title: d => `${d.season} ${d.pos}: ${d.avg_pts} per start\nLeague average: ${data.league_pos_yr.find(l => l.season === d.season && l.pos === d.pos)?.avg_pts}`}),
+    Plot.text(posList, {fx: d => posList.indexOf(d) % 3, fy: d => Math.floor(posList.indexOf(d) / 3), text: d => d, frameAnchor: "top-right", dx: -6, dy: 6, fontWeight: 700, fontSize: 13})
+  ],
+  fx: {axis: null}
 })
+```
+
+```{ojs}
+tbl([...new Set(pa_y.map(d => d.season))].sort((a, b) => b - a).map(s => {
+  const r = {Season: s, Team: pa_y.find(d => d.season === s).franchise_name || selectedOwner};
+  posList.forEach(p => r[p] = pa_y.find(d => d.season === s && d.pos === p)?.avg_pts);
+  return r;
+}), {rows: 12})
 ```
 
 ## Flex Tendencies (2018+)
@@ -375,61 +383,39 @@ Inputs.table(pa_y.map(d => ({
 ### Overall
 
 ```{ojs}
-Inputs.table(fl.map(d => ({
-  Position: d.pos,
-  Starts: d.n,
-  "%": d.pct + "%"
-})), {
-  rows: 4
-})
+tbl(["RB", "WR", "TE"].map(p => {
+  const a = fl.find(d => d.pos === p), b = fp.find(d => d.pos === p);
+  const lg = data.flex.filter(d => d.pos === p), n = sum(data.flex, d => d.n);
+  return {Position: p, Starts: a?.n ?? 0, "Share of Flex Starts": a?.pct ?? 0, "League Share": 100 * sum(lg, d => d.n) / n, "Avg Pts": b?.avg_pts, "Total Pts": b?.total_pts};
+}), {rows: 4, format: {"Share of Flex Starts": d => fx(d) + "%", "League Share": d => fx(d) + "%"}})
 ```
 
 ### By Season
 
 ```{ojs}
-Inputs.table(fl_y.map(d => ({
-  Season: d.season,
-  Team: d.franchise_name || selectedOwner,
-  Position: d.pos,
-  Starts: d.n,
-  "%": d.pct + "%"
-})), {
-  rows: 20,
-  sort: "Season"
+posLegend(["RB", "WR", "TE"])
+```
+
+```{ojs}
+Plot.plot({
+  width: W, height: 280, marginLeft: 50, marginBottom: 35,
+  x: {type: "band", label: "Season", tickFormat: d => String(d), padding: 0.25},
+  y: {label: "Share of flex starts (%)", grid: true, domain: [0, 100]},
+  marks: [
+    Plot.barY(fl_y.slice().sort((a, b) => posList.indexOf(a.pos) - posList.indexOf(b.pos)), {x: "season", y: "pct", fill: d => posColor[d.pos], insetTop: 1, insetBottom: 1, order: ["RB", "WR", "TE"], z: "pos", tip: true,
+      title: d => `${d.season} ${d.pos}: ${d.n} flex starts (${d.pct}%)\n${fp_y.find(f => f.season === d.season && f.pos === d.pos)?.avg_pts} points per start`}),
+    Plot.ruleY([0])
+  ]
 })
 ```
 
-## Flex Points by Position (2018+)
-
-### Overall
-
 ```{ojs}
-Inputs.table(fp.map(d => ({
-  Position: d.pos,
-  Starts: d.starts,
-  "Avg Pts": d.avg_pts,
-  "Total Pts": d.total_pts
-})), {
-  rows: 4,
-  sort: "Total Pts",
-  reverse: true
-})
-```
-
-### By Season
-
-```{ojs}
-Inputs.table(fp_y.map(d => ({
-  Season: d.season,
-  Team: d.franchise_name || selectedOwner,
-  Position: d.pos,
-  Starts: d.starts,
-  "Avg Pts": d.avg_pts,
-  "Total Pts": d.total_pts
-})), {
-  rows: 20,
-  sort: "Season"
-})
+tbl([...new Set(fl_y.map(d => d.season))].sort((a, b) => b - a).map(s => {
+  const r = {Season: s, Team: fl_y.find(d => d.season === s).franchise_name || selectedOwner};
+  ["RB", "WR", "TE"].forEach(p => { const x = fp_y.find(d => d.season === s && d.pos === p); r[p + " Starts"] = x?.starts ?? 0; r[p + " Avg"] = x?.avg_pts; });
+  r["Total Flex Pts"] = sum(fp_y.filter(d => d.season === s), d => d.total_pts);
+  return r;
+}), {rows: 12, format: {"Total Flex Pts": d => fx(d)}})
 ```
 
 ## Favorite Players (2018+)
@@ -437,7 +423,7 @@ Inputs.table(fp_y.map(d => ({
 Top player by starts for each position.
 
 ```{ojs}
-Inputs.table(tp.map(d => ({
+tbl(tp.map(d => ({
   Position: d.pos,
   Player: d.player_name,
   Team: d.team,
@@ -476,7 +462,7 @@ Plot.plot({
 ### By Position
 
 ```{ojs}
-Inputs.table(ppjp.map(d => ({
+tbl(ppjp.map(d => ({
   Position: d.pos,
   "Avg Over/Under Projected": d.avg_vs_proj
 })), {
@@ -491,7 +477,7 @@ html`<p>Total: <strong>${uq ? uq.unique_total : '--'}</strong> unique players.</
 ```
 
 ```{ojs}
-Inputs.table(uqy.map(d => ({
+tbl(uqy.map(d => ({
   Season: d.season,
   "Unique Players": d.unique
 })), {

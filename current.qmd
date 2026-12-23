@@ -1,0 +1,439 @@
+---
+title: "This Season"
+---
+
+{{< include _helpers.qmd >}}
+
+```{r}
+#| include: false
+source("R/data_prep.R")
+source("R/bcs.R")
+source("R/draft_value.R")
+source("R/current_season.R")
+
+mu_hist <- bind_rows(lapply(sim_weeks, function(w) tibble(week = w, id = 1:12, mu = mu_at(w))))
+write_json(list(
+  meta = list(year = cs_year, week = cs_week, reg_end = reg_end_cs, sd = SD_WK, has_proj = has_proj,
+              final = all(standings$season_final[standings$season == cs_year]), sims = length(sim_weeks) > 0),
+  owners = owner_map$owner, table = cs_table, odds = odds_hist, swings = swings, bracket = bracket,
+  reg = reg_games, post = post_games, seeds = real_seed, mu = mu_hist, mu_next = mu_next,
+  bcs = bcs_weekly %>% filter(season == cs_year) %>% transmute(week, owner, rank, bcs = round(bcs, 3), win_pct = round(win_pct, 3),
+          all_play = round(all_play, 3), power = round(power, 1), sos = round(sos, 3), rpi = round(rpi, 3)),
+  games = all_games %>% select(-a_id), flow = if (is.null(top_flow)) list() else top_flow %>% mutate(owner = nm(a_id)),
+  streaks = wl_streaks, hot = hot, cold = cold, starts = start_wk, sits = sit_wk, duds = dud_wk,
+  bench = bench, sos = sos_tbl, swap = swap, players = player_stats_cs, teams = team_stats_cs,
+  week_scores = cs %>% select(week, owner, score = franchise_score, opponent, opp = opponent_score, result, rank = week_rank),
+  wi_players = whatif_players, wi_weekly = whatif_weekly, wi_starts = whatif_starts
+), "current_data.json", auto_unbox = TRUE, na = "null", digits = 4)
+```
+
+```{ojs}
+cd = FileAttachment("current_data.json").json()
+M = cd.meta
+T = new Map(cd.table.map(d => [d.owner, d]))
+odds = w => cd.odds.filter(d => d.week === w)
+nowOdds = new Map(odds(M.week).map(d => [d.owner, d]))
+inPost = M.week >= M.reg_end
+wkName = w => w <= M.reg_end ? "Week " + w : ({1: "Round 1", 2: "Semifinals", 3: "Championship"})[w - M.reg_end] + ` (week ${w})`
+gameLine = g => html`<strong>${g.winner}</strong> ${Math.max(g.as, g.bs)} – ${Math.min(g.as, g.bs)} ${g.loser}`
+```
+
+```{ojs}
+html`<div class="manager-header"><h2 style="margin-bottom:0.2em">${M.year} Season</h2>
+<div>Through ${wkName(M.week)}. ${M.final ? "Season complete." : "Updates every Tuesday morning."}</div></div>`
+```
+
+## Standings and Title Odds
+
+```{ojs}
+tbl(cd.table.map(d => { const o = nowOdds.get(d.owner); return {
+  Seed: d.seed, Manager: d.owner, Team: d.team, Record: d.w + "-" + d.l + (d.t ? "-" + d.t : ""), PPG: d.ppg, Streak: d.streak, BCS: d.bcs_rank,
+  ...(inPost ? {} : {Playoffs: o?.playoffs, Bye: o?.bye}), "Win Title": o?.title }; }),
+  {rows: 12, format: {PPG: d => fx(d), BCS: d => "#" + d, Playoffs: d => pc(d), Bye: d => pc(d), "Win Title": d => d === 0 ? "–" : pc(d)}})
+```
+
+::: {.callout-note collapse="true"}
+## How the odds work
+The rest of the season is played out 10,000 times. Each score is a random draw around the team's expected score, with the league's real week-to-week swing of about 24 points either way.
+
+For the next week, expected scores come from ESPN's lineup projections, which already include NFL byes and injuries. Later weeks start from the league average with a small nudge for how the team has scored. The nudge is small on purpose: in our own history, season scoring average is a weak predictor of later weeks. That's why favorites here rarely look like locks.
+:::
+
+```{ojs}
+M.has_proj || M.final ? html`` : html`<p style="color:#666;font-size:0.9em">ESPN projections for next week haven't been pulled yet, so these odds use scoring history only. They'll be added at the next update.</p>`
+```
+
+### The Bracket
+
+```{ojs}
+{
+  if (!cd.bracket.length) return html`<p>The bracket appears once the regular season ends.</p>`;
+  return html`<div class="card-row">${cd.bracket.map(g => g.done
+    ? html`<div class="pcard"><div class="k">${wkName(g.week)}</div><div class="s" style="margin-top:4px">✅ <strong style="color:#191919">${g.winner}</strong> ${fx(Math.max(g.as, g.bs), 2)}</div><div class="s">${g.loser} ${fx(Math.min(g.as, g.bs), 2)}</div></div>`
+    : html`<div class="pcard" style="border-color:#257de0"><div class="k">${wkName(g.week)} · up next</div><div class="s" style="margin-top:4px"><strong style="color:#191919">${g.a}</strong> ${pc(g.p_a)}</div><div class="s"><strong style="color:#191919">${g.b}</strong> ${pc(1 - g.p_a)}</div></div>`)}</div>`;
+}
+```
+
+### How the Odds Moved
+
+```{ojs}
+viewof ohForm = Inputs.form({
+  what: pick(["playoffs", "title"], {label: "Chance to", format: d => d === "title" ? "win the title" : "make the playoffs"}),
+  who: pick(["None", ...cd.owners.slice().sort()], {label: "Highlight"})
+}, {template: x => html`<div style="display:flex;flex-wrap:wrap;gap:4px 24px">${Object.values(x)}</div>`})
+```
+
+```{ojs}
+{
+  const r = cd.odds.filter(d => ohForm.what === "title" || d.week <= M.reg_end), last = d3.max(r, d => d.week);
+  if (!r.length) return html`<p>Odds start after week 3.</p>`;
+  return Plot.plot({
+    width: W, height: 400, marginLeft: 50, marginBottom: 45, marginRight: 120,
+    x: {label: "After week", ticks: d3.range(3, last + 1), tickFormat: "d"}, y: {label: "↑ Chance (%)", grid: true},
+    marks: [
+      Plot.ruleY([0]),
+      Plot.line(r, {x: "week", y: d => 100 * d[ohForm.what], z: "owner", stroke: d => d.owner === ohForm.who ? ACC : "#b4bac2", strokeWidth: d => d.owner === ohForm.who ? 3.5 : 1.5}),
+      Plot.text(r.filter(d => d.week === last && d.owner === ohForm.who), {x: "week", y: d => 100 * d[ohForm.what], text: "owner", dx: 8, textAnchor: "start", fontWeight: 700, fill: "#222"}),
+      Plot.tip(r, Plot.pointer({x: "week", y: d => 100 * d[ohForm.what], title: d => `${d.owner}, after week ${d.week}\nPlayoffs: ${pc(d.playoffs)}\nTitle: ${pc(d.title, 1)}`}))
+    ]
+  });
+}
+```
+
+## Week in Review
+
+```{ojs}
+viewof wk = pick(d3.range(M.week, 0, -1), {label: "Week"})
+```
+
+```{ojs}
+{
+  const g = cd.games.filter(d => d.week === wk), s = cd.week_scores.filter(d => d.week === wk).sort((a, b) => b.score - a.score);
+  const by = (f) => g.slice().sort((a, b) => f(b) - f(a))[0];
+  const sw = cd.swings.filter(d => d.week === wk).sort((a, b) => b.stakes - a.stakes)[0];
+  const st = cd.starts.filter(d => d.week === wk)[0], si = cd.sits.filter(d => d.week === wk)[0], du = cd.duds.filter(d => d.week === wk)[0];
+  const card = (k, h, t) => html`<div class="pcard"><div class="k">${k}</div><div class="h" style="margin:3px 0">${h}</div><div class="s">${t}</div></div>`;
+  const pcard = (k, d, t) => html`<div class="pcard"><div class="k">${k}</div><div class="row1" style="margin-top:4px">${face(d.img, 48)}<div><div class="h">${d.player}</div><div class="s">${d.pos} · ${d.owner}</div><div class="s">${t}</div></div></div></div>`;
+  const bl = by(d => d.margin), cl = by(d => -d.margin), lc = by(d => d.lead_changes ?? -1);
+  return html`<div class="card-row">
+    ${pcard("🔥 Start of the week", st, `${st.score} points, ${sgn(st.over)} vs projection`)}
+    ${pcard("🪑 Sit of the week", si, `${si.score} points on the bench`)}
+    ${pcard("🧊 Dud of the week", du, `${du.score} points, ${sgn(du.over)} vs projection`)}
+    ${card("📈 High score", s[0].owner, `${fx(s[0].score, 2)} points`)}
+    ${card("📉 Low score", s[s.length - 1].owner, `${fx(s[s.length - 1].score, 2)} points`)}
+    ${card("💥 Biggest blowout", bl.winner, html`by ${fx(bl.margin, 2)} over ${bl.loser}`)}
+    ${card("😰 Closest game", cl.winner, html`by ${fx(cl.margin, 2)} over ${cl.loser}`)}
+    ${lc && lc.lead_changes != null ? card("🎢 Most back and forth", `${first(lc.a)} vs ${first(lc.b)}`, `${lc.lead_changes} lead change${lc.lead_changes === 1 ? "" : "s"}`) : ""}
+    ${sw ? card("🎯 Biggest stakes", `${first(sw.a)} vs ${first(sw.b)}`, sw.kind === "win the title" ? "Survive or go home" : `Playoff odds on the line: ${first(sw.a)} ${pc(sw.a_loss)} to ${pc(sw.a_win)}, ${first(sw.b)} ${pc(sw.b_loss)} to ${pc(sw.b_win)}`) : ""}
+  </div>`;
+}
+```
+
+```{ojs}
+html`<div class="grid-2"><div><strong>Best starts (points over projection)</strong>${tbl(cd.starts.filter(d => d.week === wk).map(d => ({Player: d.player, Manager: first(d.owner), Pts: d.score, "+/-": d.over})), {rows: 5, format: {"+/-": d => sgn(d)}})}</div>
+<div><strong>Most points left on a bench (no QBs)</strong>${tbl(cd.sits.filter(d => d.week === wk).map(d => ({Player: d.player, Manager: first(d.owner), Pts: d.score, Proj: d.proj})), {rows: 5})}</div></div>`
+```
+
+## Biggest Games of the Year
+
+*The games that moved the playoff race most, given what each team stood to gain or lose. "If win" and "if lose" are the odds going into the game.*
+
+```{ojs}
+tbl(cd.swings.slice().sort((a, b) => (a.as == null ? -1 : 0) - (b.as == null ? -1 : 0) || b.stakes - a.stakes).slice(0, 12).map(d => ({
+  Week: d.week, Game: `${first(d.a)} vs ${first(d.b)}`, For: d.kind === "win the title" ? "Title" : "Playoffs",
+  [`First team: win / lose`]: `${pc(d.a_win)} / ${pc(d.a_loss)}`, [`Second team: win / lose`]: `${pc(d.b_win)} / ${pc(d.b_loss)}`,
+  Result: d.as == null ? "Up next" : `${first(d.as > d.bs ? d.a : d.b)} won ${fx(Math.max(d.as, d.bs))}–${fx(Math.min(d.as, d.bs))}`
+})), {rows: 12})
+```
+
+## Scenario Generator
+
+*Go back to any week, choose who wins the next games, and see how the race changes. The latest week shows where things stand now.*
+
+```{ojs}
+simWeeks = [...new Set(cd.mu.map(d => d.week))].filter(w => w < M.reg_end + 3).sort((a, b) => b - a)
+viewof asOf = pick(simWeeks, {label: "Starting after", format: w => wkName(w), value: simWeeks[0]})
+```
+
+```{ojs}
+sim = {
+  const n12 = d3.range(12), key = (a, b) => Math.min(a, b) + "-" + Math.max(a, b);
+  const muAt = w => n12.map(i => cd.mu.find(d => d.week === w && d.id === i + 1).mu);
+  // Games in the week right after the starting point
+  const nextGames = w => {
+    if (w < M.reg_end) return cd.reg.filter(g => g.week === w + 1).map(g => [g.a - 1, g.b - 1]);
+    const bySeed = n12.map(k => cd.seeds.indexOf(k + 1)), won = (a, b, wk) => { const g = cd.post.find(g => g.week === wk && ((g.a - 1 === a && g.b - 1 === b) || (g.a - 1 === b && g.b - 1 === a))); return g ? (g.as >= g.bs ? g.a - 1 : g.b - 1) : null; };
+    const R = M.reg_end, r1 = [[bySeed[3], bySeed[4]], [bySeed[2], bySeed[5]]];
+    if (w === R) return r1;
+    const r2 = [[bySeed[0], won(...r1[0], R + 1)], [bySeed[1], won(...r1[1], R + 1)]];
+    return w === R + 1 ? r2 : [[won(...r2[0], R + 2), won(...r2[1], R + 2)]];
+  };
+  const run = (w, forced, N = 6000, seed = 7) => {
+    const rnd = d3.randomNormal.source(d3.randomLcg(seed))(0, M.sd), mu = muAt(w), mu1 = w === M.week ? cd.mu_next : mu;
+    const win0 = new Float64Array(12), pf0 = new Float64Array(12);
+    cd.reg.filter(g => g.week <= w).forEach(g => { const a = g.a - 1, b = g.b - 1; pf0[a] += g.as; pf0[b] += g.bs; if (g.as > g.bs) win0[a]++; else if (g.as < g.bs) win0[b]++; else { win0[a] += .5; win0[b] += .5; } });
+    const rest = cd.reg.filter(g => g.week > w), po = new Float64Array(12), bye = new Float64Array(12), ti = new Float64Array(12), fi = new Float64Array(12);
+    const duel = (a, b, wk) => {
+      if (wk <= w) { const g = cd.post.find(g => g.week === wk && key(g.a - 1, g.b - 1) === key(a, b)); return g.as >= g.bs ? g.a - 1 : g.b - 1; }
+      const f = wk === w + 1 ? forced[key(a, b)] : null; if (f != null) return f;
+      const m = wk === w + 1 ? mu1 : mu; return m[a] + rnd() >= m[b] + rnd() ? a : b;
+    };
+    for (let i = 0; i < N; i++) {
+      let order;
+      if (w >= M.reg_end) order = n12.map(k => cd.seeds.indexOf(k + 1));
+      else {
+        const W1 = win0.slice(), P = pf0.slice();
+        for (const g of rest) { const a = g.a - 1, b = g.b - 1, m = g.week === w + 1 ? mu1 : mu; let x = m[a] + rnd(), y = m[b] + rnd(); const f = g.week === w + 1 ? forced[key(a, b)] : null; if (f != null && (f === a) !== (x > y)) [x, y] = [y, x]; P[a] += x; P[b] += y; if (x > y) W1[a]++; else W1[b]++; }
+        order = n12.slice().sort((a, b) => W1[b] - W1[a] || P[b] - P[a]);
+      }
+      for (let k = 0; k < 6; k++) po[order[k]]++; bye[order[0]]++; bye[order[1]]++;
+      const R = M.reg_end, f1 = duel(order[0], duel(order[3], order[4], R + 1), R + 2), f2 = duel(order[1], duel(order[2], order[5], R + 1), R + 2);
+      fi[f1]++; fi[f2]++; ti[duel(f1, f2, R + 3)]++;
+    }
+    return n12.map(i => ({owner: cd.owners[i], playoffs: po[i] / N, bye: bye[i] / N, final: fi[i] / N, title: ti[i] / N}));
+  };
+  return {nextGames, run, key};
+}
+```
+
+```{ojs}
+viewof picksMade = {
+  if (asOf == null) return Object.assign(html`<p>Scenarios open after week 3, once there's enough of a season to work with.${M.final ? " This season is over." : ""}</p>`, {value: []});
+  const gs = sim.nextGames(asOf);
+  return Inputs.form(gs.map(([a, b]) => Inputs.radio(["Let it play", cd.owners[a], cd.owners[b]], {value: "Let it play", label: `${first(cd.owners[a])} vs ${first(cd.owners[b])}`})));
+}
+```
+
+```{ojs}
+scen = {
+  if (asOf == null) return null;
+  const forced = {}; sim.nextGames(asOf).forEach(([a, b], i) => { const v = picksMade[i]; if (v && v !== "Let it play") forced[sim.key(a, b)] = cd.owners.indexOf(v); });
+  const base = sim.run(asOf, {}), now = Object.keys(forced).length ? sim.run(asOf, forced) : base;
+  return {rows: now.map((d, i) => ({...d, b: base[i]})), changed: Object.keys(forced).length > 0};
+}
+```
+
+```{ojs}
+{
+  if (!scen) return html``;
+  const post = asOf >= M.reg_end, k = post ? "title" : "playoffs";
+  const ch = (d, f) => scen.changed ? 100 * (d[f] - d.b[f]) : null;
+  return tbl(scen.rows.filter(d => !post || d.b.title > 0 || d.title > 0).sort((a, b) => b[k] - a[k] || b.title - a.title).map(d => ({Manager: d.owner,
+    ...(post ? {} : {Playoffs: d.playoffs, "Playoffs +/-": ch(d, "playoffs"), "First-Round Bye": d.bye}), "Reach Final": d.final, "Win Title": d.title, "Title +/-": ch(d, "title")})),
+    {rows: 12, format: {Playoffs: d => pc(d), "First-Round Bye": d => pc(d), "Reach Final": d => pc(d), "Win Title": d => pc(d, 1), "Playoffs +/-": d => d == null ? "" : sgn(d, 0), "Title +/-": d => d == null ? "" : sgn(d, 0)}});
+}
+```
+
+## BCS Rankings
+
+*Same formula as the [Home page](index.qmd#bcs-rankings): record, all-play record and computer ratings, one third each. Regular season only.*
+
+```{ojs}
+viewof bcsWk = pick(d3.range(d3.max(cd.bcs, d => d.week), 0, -1), {label: "After week"})
+```
+
+```{ojs}
+tbl(cd.bcs.filter(d => d.week === bcsWk).sort((a, b) => a.rank - b.rank).map(d => { const p = cd.bcs.find(x => x.week === bcsWk - 1 && x.owner === d.owner); return {
+  Rank: d.rank, Move: p ? p.rank - d.rank : null, Manager: d.owner, BCS: d.bcs, "Win %": d.win_pct, "All-Play %": d.all_play, "Power Rating": d.power, "Strength of Schedule": d.sos}; }),
+  {rows: 12, format: {Move: d => d == null || d === 0 ? "–" : d > 0 ? "▲ " + d : "▼ " + -d, BCS: d => d.toFixed(3), "Win %": d => d.toFixed(3), "All-Play %": d => d.toFixed(3), "Power Rating": d => sgn(d), "Strength of Schedule": d => d.toFixed(3)}})
+```
+
+```{ojs}
+viewof bcsHi = pick(["None", ...cd.owners.slice().sort()], {label: "Highlight"})
+```
+
+```{ojs}
+Plot.plot({
+  width: W, height: 400, marginLeft: 35, marginRight: 125, marginBottom: 45,
+  x: {label: "Week", ticks: d3.range(1, M.reg_end + 1), tickFormat: "d"}, y: {label: "↑ BCS rank", reverse: true, domain: [1, 12], ticks: 12},
+  marks: [
+    Plot.line(cd.bcs, {x: "week", y: "rank", z: "owner", curve: "bump-x", stroke: d => d.owner === bcsHi ? ACC : "#b4bac2", strokeWidth: d => d.owner === bcsHi ? 4 : 1.8}),
+    Plot.dot(cd.bcs, {x: "week", y: "rank", r: 3, fill: d => d.owner === bcsHi ? ACC : "#8a9099"}),
+    Plot.text(cd.bcs, Plot.selectLast({x: "week", y: "rank", z: "owner", text: "owner", dx: 10, textAnchor: "start", fontWeight: 600})),
+    Plot.tip(cd.bcs, Plot.pointer({x: "week", y: "rank", title: d => `${d.owner}: #${d.rank} after week ${d.week}\nBCS ${d.bcs.toFixed(3)}`}))
+  ]
+})
+```
+
+## Games of the Year
+
+```{ojs}
+{
+  const by = f => cd.games.slice().sort((a, b) => f(b) - f(a))[0];
+  const card = (k, g, t) => html`<div class="pcard"><div class="k">${k}</div><div class="h" style="margin:3px 0">${g.winner} over ${g.loser}</div><div class="s">${fx(Math.max(g.as, g.bs), 2)} – ${fx(Math.min(g.as, g.bs), 2)}, week ${g.week}</div><div class="s">${t}</div></div>`;
+  const bl = by(d => d.margin), cl = by(d => -d.margin), hs = by(d => d.as + d.bs), fl = cd.games.some(d => d.lead_changes != null);
+  const lc = fl ? by(d => d.lead_changes ?? -1) : null, cb = fl ? by(d => d.comeback ?? -1) : null;
+  return html`<div class="card-row">
+    ${card("💥 Biggest blowout", bl, `Won by ${fx(bl.margin, 2)}`)}
+    ${card("😰 Closest game", cl, `Won by ${fx(cl.margin, 2)}`)}
+    ${lc ? card("🎢 Most back and forth", lc, `${lc.lead_changes} lead changes, last one ${lc.last_flip} CT`) : ""}
+    ${cb ? card("🧗 Biggest comeback", cb, `Trailed by ${fx(cb.comeback)} at one point`) : ""}
+    ${card("🎆 Highest scoring", hs, `${fx(hs.as + hs.bs, 2)} combined points`)}
+  </div>`;
+}
+```
+
+### Watch the Lead Change Hands
+
+*Rebuilt from the clock time of every NFL play. The line is the margin; each crossing of zero is a lead change. "Trailed by" can be lopsided simply because one team's players hadn't kicked off yet.*
+
+```{ojs}
+flowGames = Array.from(d3.group(cd.flow, d => d.week + "|" + d.owner), ([k, v]) => { const g = cd.games.find(x => x.week === v[0].week && x.a === v[0].owner); return {g, v}; }).filter(d => d.g).sort((a, b) => b.g.lead_changes - a.g.lead_changes)
+viewof fg = Inputs.select(flowGames, {label: "Game", format: d => `Wk ${d.g.week}: ${first(d.g.a)} vs ${first(d.g.b)} (${d.g.lead_changes})`})
+```
+
+```{ojs}
+{
+  if (!fg) return html`<p>Not available yet.</p>`;
+  // Squeeze out the hours when nothing was being played
+  let x = 0, last = fg.v[0].t; const pts = fg.v.map(d => { x += Math.min(d.t - last, 1800); last = d.t; return {...d, x, when: new Date(d.t * 1000)}; });
+  const fmt = new Intl.DateTimeFormat("en-US", {weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago"});
+  const days = pts.filter((d, i) => i === 0 || d.t - pts[i - 1].t > 1800 * 4);
+  return Plot.plot({
+    width: W, height: 340, marginLeft: 50, marginBottom: 30, x: {axis: null}, y: {label: `↑ ${first(fg.g.a)} ahead   |   ${first(fg.g.b)} ahead ↓`, grid: true, tickFormat: d => Math.abs(d)},
+    marks: [
+      Plot.areaY(pts, {x: "x", y1: 0, y2: d => Math.max(0, d.margin), fill: ACC, fillOpacity: 0.18, curve: "step-after"}),
+      Plot.areaY(pts, {x: "x", y1: 0, y2: d => Math.min(0, d.margin), fill: "#f47230", fillOpacity: 0.18, curve: "step-after"}),
+      Plot.line(pts, {x: "x", y: "margin", stroke: "#222", strokeWidth: 1.8, curve: "step-after"}),
+      Plot.ruleY([0], {stroke: "#333"}),
+      Plot.ruleX(days.slice(1), {x: "x", stroke: "#ccc", strokeDasharray: "3,3"}),
+      Plot.text(days, {x: "x", text: d => fmt.format(d.when).replace(/:\d\d/, ""), frameAnchor: "bottom", dy: 14, textAnchor: "start", fontSize: 10, fill: "#666"}),
+      Plot.tip(pts, Plot.pointerX({x: "x", y: "margin", title: d => `${fmt.format(d.when)} CT\n${d.margin === 0 ? "Tied" : first(d.margin > 0 ? fg.g.a : fg.g.b) + " by " + fx(Math.abs(d.margin))}`}))
+    ]
+  });
+}
+```
+
+```{ojs}
+tbl(cd.games.slice().sort((a, b) => (b.lead_changes ?? 0) - (a.lead_changes ?? 0)).map(g => ({Week: g.week, Type: g.type, Winner: first(g.winner), Loser: first(g.loser), Score: fx(Math.max(g.as, g.bs), 2) + " – " + fx(Math.min(g.as, g.bs), 2), Margin: g.margin, "Lead Changes": g.lead_changes, "Trailed By": g.comeback})), {rows: 12, format: {Margin: d => fx(d), "Trailed By": d => fx(d)}})
+```
+
+## Streaks
+
+```{ojs}
+{
+  const span = d => `weeks ${d.from} to ${d.to}${d.live ? " · still going" : ""}`;
+  const list = (title, rows, f) => html`<div class="pcard"><div class="k">${title}</div>${rows.length ? rows.slice(0, 6).map(d => html`<div style="margin-top:6px"><strong>${d.owner}</strong> <span class="s">${f(d)}, ${span(d)}</span></div>`) : html`<div class="s" style="margin-top:6px">None yet</div>`}</div>`;
+  return html`<div class="card-row" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    ${list("✅ Winning streaks (3+)", cd.streaks.filter(d => d.val === "W"), d => d.len + " straight wins")}
+    ${list("❌ Losing streaks (3+)", cd.streaks.filter(d => d.val === "L"), d => d.len + " straight losses")}
+    ${list("🔥 Hot: 3+ straight weeks of 130+", cd.hot, d => `${d.len} weeks averaging ${fx(d.avg)}`)}
+    ${list("🥶 Cold: 3+ straight weeks under 110", cd.cold, d => `${d.len} weeks averaging ${fx(d.avg)}`)}
+  </div>`;
+}
+```
+
+*A losing or winning streak that runs into a playoff bye picks up again after it.*
+
+## Season Leaders
+
+*Only what players did while in a starting lineup.*
+
+```{ojs}
+statNames = ({pts: "Fantasy points", td: "Total touchdowns", yds: "Total yards", pass_yds: "Passing yards", pass_td: "Passing TDs", pass_int: "Interceptions thrown", rush_yds: "Rushing yards", rush_td: "Rushing TDs", rec: "Receptions", rec_yds: "Receiving yards", rec_td: "Receiving TDs", fum_lost: "Fumbles lost", turnovers: "Total turnovers"})
+viewof ld = Inputs.form({
+  stat: pick(Object.keys(statNames), {label: "Stat", format: d => statNames[d], value: "td"}),
+  pos: pick(["All", "QB", "RB", "WR", "TE"], {label: "Position"})
+}, {template: x => html`<div style="display:flex;flex-wrap:wrap;gap:4px 24px">${Object.values(x)}</div>`})
+```
+
+```{ojs}
+{
+  const r = cd.players.filter(d => ld.pos === "All" || d.pos === ld.pos).sort((a, b) => b[ld.stat] - a[ld.stat]).filter(d => d[ld.stat] > 0).slice(0, 10);
+  const tm = cd.owners.map(o => ({o, v: sum(ld.stat === "pts" ? cd.players.filter(d => d.owner === o && (ld.pos === "All" || d.pos === ld.pos)) : cd.teams.filter(d => d.owner === o && (ld.pos === "All" || d.pos === ld.pos)), d => d[ld.stat])}));
+  const n = v => Math.round(v).toLocaleString();
+  return html`<div class="grid-2"><div><strong>Players</strong>${tbl(r.map(d => ({" ": d.img, Player: d.player, Pos: d.pos, Manager: first(d.owner), [statNames[ld.stat]]: d[ld.stat]})), {rows: 10, format: {" ": s => face(s, 24), [statNames[ld.stat]]: n}})}</div>
+  <div><strong>Whole team</strong>${Plot.plot({width: Math.min(W / 2, 430), height: 330, marginLeft: 115, marginRight: 40, x: {axis: null}, y: {label: null}, marks: [Plot.barX(tm, {y: "o", x: "v", fill: ACC, sort: {y: "-x"}, insetTop: 2, insetBottom: 2}), Plot.text(tm, {y: "o", x: "v", text: d => n(d.v), dx: 4, textAnchor: "start"}), Plot.ruleX([0])]})}</div></div>`;
+}
+```
+
+### Team Totals
+
+```{ojs}
+tbl(cd.owners.map(o => { const r = cd.teams.filter(d => d.owner === o), s = k => sum(r, d => d[k]); return {Manager: o, TDs: s("td"), Yards: s("yds"), "Pass Yds": s("pass_yds"), "Rush Yds": s("rush_yds"), "Rec Yds": s("rec_yds"), Catches: s("rec"), INTs: s("pass_int"), "Fumbles Lost": s("fum_lost")}; }).sort((a, b) => b.TDs - a.TDs), {rows: 12})
+```
+
+## Strength of Schedule
+
+*Regular season. Ranked by how many points your opponents average all year (1 = hardest). "Tough weeks" are games where your opponent beat the weekly median. WOE is wins over expected.*
+
+```{ojs}
+tbl(cd.sos.map(d => ({Rank: d.rank, Manager: d.owner, "Opponents' PPG": d.opp_ppg, "Opponents' Win %": d.opp_win, "Points Against": d.pa, "Tough Weeks": d.tough, WOE: T.get(d.owner)?.woe})), {rows: 12, format: {"Opponents' Win %": d => d.toFixed(3), "Opponents' PPG": d => fx(d), "Points Against": d => fx(d), WOE: d => sgn(d)}})
+```
+
+### What If You Had Their Schedule?
+
+*Your scores against someone else's opponents. Read across: the outlined cell is your real record. Blue = better than real, orange = worse.*
+
+```{ojs}
+{
+  const os = cd.table.map(d => d.owner), real = o => cd.swap.find(d => d.team === o && d.sched_of === o).w;
+  return heat({rows: os.map(o => ({key: o, label: o})), cols: os.map(o => ({key: o, label: first(o)})), corner: "Team ↓  Schedule →", dense: true,
+    get: (a, b) => { const d = cd.swap.find(x => x.team === a && x.sched_of === b); return {v: d.w - real(a), l: a === b ? html`<strong style="outline:2px solid #333;outline-offset:3px;border-radius:2px">${d.w}-${d.l}</strong>` : `${d.w}-${d.l}`, t: `${a} with ${b}'s schedule: ${d.w}-${d.l}`}; }, color: diverge(5)});
+}
+```
+
+## Points Left on the Bench
+
+*Your lineup against the best one you could have set each week, with perfect hindsight. "Best-lineup record" assumes only you got it right and your opponent didn't change.*
+
+```{ojs}
+tbl(cd.bench.slice().sort((a, b) => b.eff - a.eff).map(d => ({Manager: d.owner, Efficiency: d.eff, PPG: d.actual, "Best PPG": d.ideal, "Left on Bench": d.left, Record: d.record, "Best-Lineup Record": d.ideal_record, "Wins Missed": d.wins_lost})), {rows: 12, format: {Efficiency: d => fx(d) + "%", PPG: d => fx(d), "Best PPG": d => fx(d), "Left on Bench": d => fx(d)}})
+```
+
+## Redo the Draft
+
+*Swap up to two of your picks for someone who was still on the board, then replay the regular season.*
+
+```{ojs}
+viewof wiWho = pick(cd.table.map(d => d.owner).sort(), {label: "Manager", value: "Drew Harry"})
+```
+
+```{ojs}
+wiMine = cd.wi_players.filter(d => d.owner === wiWho).sort((a, b) => a.overall - b.overall)
+wiName = d => d == null ? "No change" : `${d.round ? "Rd " + d.round + ": " : "Undrafted: "}${d.player} (${d.pos})`
+wiAfter = p => p == null ? [null] : [null, ...cd.wi_players.filter(d => d.overall > p.overall && d.owner !== wiWho && (d.pos === p.pos || (["RB", "WR", "TE"].includes(d.pos) && ["RB", "WR", "TE"].includes(p.pos)))).sort((a, b) => a.overall - b.overall)]
+```
+
+```{ojs}
+viewof out1 = Inputs.select(wiMine, {label: "Instead of", format: wiName, width: 420})
+viewof in1 = Inputs.select(wiAfter(out1), {label: "Draft", format: wiName, value: wiAfter(out1)[1], width: 420})
+viewof out2 = Inputs.select([null, ...wiMine.filter(d => d !== out1)], {label: "And instead of", format: wiName, width: 420})
+viewof in2 = Inputs.select(wiAfter(out2), {label: "Draft", format: wiName, width: 420})
+```
+
+```{ojs}
+wi = {
+  const pts = (gid, w) => cd.wi_weekly.find(d => d.gid === gid && d.week === w)?.pts;
+  const reg = cd.reg.filter(g => g.as != null), wks = [...new Set(reg.map(g => g.week))], me = cd.owners.indexOf(wiWho) + 1, delta = {}, log = [];
+  for (const [o, i] of [[out1, in1], [out2, in2]]) if (o && i) for (const s of cd.wi_starts.filter(d => d.owner === wiWho && d.gid === o.gid)) {
+    const v = pts(i.gid, s.week); if (v == null) continue;      // new player was off that week, so keep the real starter
+    delta[s.week] = (delta[s.week] || 0) + v - s.pts; log.push({Week: s.week, Out: o.player, "Out Pts": s.pts, In: i.player, "In Pts": v, Change: v - s.pts});
+  }
+  const st = mod => { const t = cd.owners.map(o => ({owner: o, w: 0, l: 0, t: 0, pf: 0}));
+    reg.forEach(g => { let x = g.as, y = g.bs; if (mod) { if (g.a === me) x += delta[g.week] || 0; if (g.b === me) y += delta[g.week] || 0; } const A = t[g.a - 1], B = t[g.b - 1]; A.pf += x; B.pf += y; if (Math.abs(x - y) < 1e-6) { A.t++; B.t++; } else if (x > y) { A.w++; B.l++; } else { B.w++; A.l++; } });
+    return t.sort((a, b) => (b.w + b.t / 2) - (a.w + a.t / 2) || b.pf - a.pf).map((d, i) => ({...d, seed: i + 1})); };
+  return {before: st(false), after: st(true), log: log.sort((a, b) => a.Week - b.Week)};
+}
+```
+
+```{ojs}
+{
+  const a = wi.before.find(d => d.owner === wiWho), b = wi.after.find(d => d.owner === wiWho);
+  return html`<div class="grid-3">
+    ${stat(`${a.w}-${a.l} → ${b.w}-${b.l}`, "Record")}
+    ${stat(`#${a.seed} → #${b.seed}`, "Seed", b.seed <= 6 ? (a.seed <= 6 ? "Still in the playoffs" : "Now in the playoffs") : a.seed <= 6 ? "Now out of the playoffs" : "Still out")}
+    ${stat(sgn(b.pf - a.pf), "Regular season points")}
+  </div>`;
+}
+```
+
+```{ojs}
+tbl(wi.after.map(d => { const p = wi.before.find(x => x.owner === d.owner); return {Seed: d.seed, Was: p.seed, Manager: d.owner === wiWho ? "▶ " + d.owner : d.owner, Record: `${d.w}-${d.l}${d.t ? "-" + d.t : ""}`, "Real Record": `${p.w}-${p.l}${p.t ? "-" + p.t : ""}`, PF: d.pf}; }), {rows: 12, format: {PF: d => fx(d)}})
+```
+
+```{ojs}
+wi.log.length ? html`<details><summary>Week by week</summary>${tbl(wi.log, {rows: 14, format: {"Out Pts": d => fx(d), "In Pts": d => fx(d), Change: d => sgn(d)}})}</details>` : html`<p>${out1 ? `${first(wiWho)} never started ${out1.player}, so this swap changes nothing.` : ""}</p>`
+```
+
+*The new player goes in every week you really started the old one, unless he was off or hurt that week, in which case your real starter stays. Nobody else's roster changes, even if they had the player you're taking.*

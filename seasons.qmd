@@ -2,6 +2,8 @@
 title: "Season Explorer"
 ---
 
+{{< include _helpers.qmd >}}
+
 ```{r}
 source("R/data_prep.R")
 library(DT)
@@ -15,7 +17,7 @@ season_standings <- standings %>%
     by = c("franchise_id", "season")
   ) %>%
   mutate(team_name = coalesce(fran_name, franchise_name)) %>%
-  select(season, owner, team_name, league_rank, h2h_wins, h2h_losses,
+  select(season, owner, team_name, league_rank, seed, h2h_wins, h2h_losses,
          points_for, points_against, made_playoffs)
 
 # Weekly scores
@@ -41,7 +43,7 @@ ojs_define(sackos_js      = sackos)
 
 ```{ojs}
 //| panel: input
-viewof selectedSeason = Inputs.select(seasons_js, {label: "Select Season", value: seasons_js[0]})
+viewof selectedSeason = pick(seasons_js, {label: "Select Season", value: seasons_js[0]})
 ```
 
 ```{ojs}
@@ -54,7 +56,7 @@ all_sackos    = transpose(sackos_js)
 
 stand = all_standings.filter(d => d.season === selectedSeason)
   // Final rank once the season is over; until then, record and then points
-  .sort((a, b) => (a.league_rank ?? 0) - (b.league_rank ?? 0) || b.h2h_wins - a.h2h_wins || b.points_for - a.points_for)
+  .sort((a, b) => (a.league_rank ?? 0) - (b.league_rank ?? 0) || (a.seed - b.seed) || b.h2h_wins - a.h2h_wins || b.points_for - a.points_for)
   .map((d, i) => ({...d, in_progress: d.league_rank == null, show_rank: d.league_rank ?? i + 1}))
 weeks = all_weekly.filter(d => d.season === selectedSeason)
 woe   = all_woe.filter(d => d.season === selectedSeason)
@@ -76,19 +78,20 @@ html`<div class="manager-header">
 
 ## Standings
 
-*Regular season record. Team name shown. Ranks are final once the season ends; until then they go by record, then points.*
+*Regular season record. Ranks are final once the season ends; until then they follow playoff seeding (record, then points).*
 
 ```{ojs}
-Inputs.table(stand.map(d => ({
+tbl(stand.map(d => ({
   Rank: d.show_rank,
   Team: d.team_name || d.owner,
   Owner: d.owner,
   Record: d.h2h_wins + "-" + d.h2h_losses,
-  PF: d.points_for ? d.points_for.toFixed(1) : "—",
-  PA: d.points_against ? d.points_against.toFixed(1) : "—",
-  Status: d.in_progress ? "In progress" : d.league_rank <= 6 ? "✅ Playoffs" : d.league_rank === 12 ? "💩 Sacko" : "—"
+  PF: d.points_for,
+  PA: d.points_against,
+  Status: d.in_progress ? (d.made_playoffs == null ? "In progress" : d.made_playoffs ? "✅ Playoffs" : "—") : d.league_rank <= 6 ? "✅ Playoffs" : d.league_rank === 12 ? "💩 Sacko" : "—"
 })), {
   columns: ["Rank", "Team", "Owner", "Record", "PF", "PA", "Status"],
+  format: {PF: d => fx(d), PA: d => fx(d)},
   rows: 12,
   sort: "Rank"
 })
@@ -107,7 +110,7 @@ Plot.plot({
     Plot.barX(stand.sort((a,b) => a.points_for - b.points_for), {
       y: d => d.team_name || d.owner,
       x: "points_for",
-      fill: d => d.in_progress ? "#999" : d.made_playoffs ? "#28a745" : "#dc3545",
+      fill: d => d.made_playoffs == null ? "#999" : d.made_playoffs ? "#28a745" : "#dc3545",
       tip: true,
       title: d => `${d.team_name || d.owner} (${d.owner})\nPF: ${d.points_for ? d.points_for.toFixed(1) : '—'}`
     })
@@ -172,8 +175,10 @@ Plot.plot({
 
 ## Full Results Table
 
+*Click any column to sort.*
+
 ```{ojs}
-Inputs.table(weeks.map(d => ({
+tbl(weeks.map(d => ({
   Week: d.week,
   Type: d.is_reg ? "Reg" : "Post",
   Owner: d.owner,
@@ -181,10 +186,11 @@ Inputs.table(weeks.map(d => ({
   Opponent: d.opponent,
   "Opp Score": d.opponent_score,
   "W/L": d.result,
-  Margin: d.margin > 0 ? "+" + d.margin.toFixed(1) : d.margin.toFixed(1),
-  Rank: d.week_rank
+  Margin: d.opponent ? d.margin : null,
+  "Weekly Rank": d.week_rank
 })), {
-  rows: 15,
+  rows: 20,
+  format: {Margin: d => sgn(d), "Opp Score": d => d || "–", Opponent: d => d ?? "Bye"},
   sort: "Week"
 })
 ```

@@ -1,12 +1,30 @@
 ---
-title: "12 Pimps No Hoes"
+title: "12PNH"
 subtitle: "Every Season Since 2011 · 12 Managers · 1 Sacko"
 ---
 
+{{< include _helpers.qmd >}}
+
 ```{r}
+#| include: false
 source("R/data_prep.R")
-library(plotly)
-library(DT)
+source("R/bcs.R")
+source("R/charts.R")
+
+outcome <- standings %>%
+  transmute(owner, season, outcome = case_when(
+    league_rank == 1 ~ "Champion", league_rank == 12 ~ "Sacko",
+    made_playoffs ~ "Playoffs", is.na(made_playoffs) ~ "In progress", TRUE ~ "Missed"))
+
+write_json(list(
+  owners = owners_list,
+  vs_median = pts_above_by_season,
+  ppg = season_records %>% select(owner, season, ppg = avg_pf, team = franchise_name),
+  league_ppg = sched %>% filter(is_reg) %>% summarise(ppg = round(mean(franchise_score), 1), .by = season),
+  bcs = bcs_final %>% transmute(season, rank, owner, team, bcs = round(bcs, 3), win_pct = round(win_pct, 3),
+                                all_play = round(all_play, 3), power = round(power, 1), sos = round(sos, 3),
+                                finish = league_rank)
+), "index_data.json", auto_unbox = TRUE)
 ```
 
 ::: {.grid-4}
@@ -15,305 +33,252 @@ library(DT)
 [Seasons]{.stat-label}
 :::
 ::: {.stat-card}
-[`r nrow(sched)`]{.stat-value}
+[`r format(sum(!is.na(sched$opponent_id)) / 2, big.mark = ",")`]{.stat-value}
 [Total Matchups]{.stat-label}
 :::
 ::: {.stat-card}
-[`r format(sum(sched$franchise_score), big.mark=",")`]{.stat-value}
+[`r format(round(sum(sched$franchise_score)), big.mark = ",")`]{.stat-value}
 [Total Points Scored]{.stat-label}
 :::
 ::: {.stat-card}
-[`r if(nrow(active_starters) > 0) nrow(active_starters) else "N/A"`]{.stat-value}
+[`r format(nrow(active_starters), big.mark = ",")`]{.stat-value}
 [Player Starts (2018+)]{.stat-label}
 :::
 :::
 
 ## 🏆 Championship History
 
-```{r}
-champ_display <- champions %>%
-  mutate(
-    Record = paste0(h2h_wins, "-", h2h_losses),
-    PF = format(round(points_for, 1), big.mark = ",")
-  ) %>%
-  select(Season = season, Champion = owner, `Team Name` = team_name, Record, PF)
+*Record and points per game (PPG) are regular season.*
 
-datatable(champ_display,
-          options = list(dom = "t", pageLength = 20, ordering = FALSE),
-          rownames = FALSE,
-          class = "stripe hover")
+```{r}
+season_ppg <- season_records %>% select(season, owner, ppg = avg_pf)
+history_table <- function(x, who) x %>%
+  left_join(season_ppg, by = c("season", "owner")) %>%
+  transmute(Season = season, !!who := owner, `Team Name` = team_name,
+            Record = paste0(h2h_wins, "-", h2h_losses),
+            PF = round(points_for, 1), PPG = ppg)
+simple_table(history_table(champions, "Champion"), 40) %>%
+  formatRound("PF", 1) %>% formatRound("PPG", 1)
 ```
 
 ### Titles Leaderboard
 
 ```{r}
-p_titles <- title_counts %>%
-  mutate(owner = reorder(owner, titles)) %>%
-  plot_ly(x = ~titles, y = ~owner, type = "bar", orientation = "h",
-          marker = list(color = "#e2b714"),
-          text = ~titles, textposition = "outside") %>%
-  layout(
-    xaxis = list(title = "Championships", dtick = 1),
-    yaxis = list(title = ""),
-    margin = list(l = 140),
-    plot_bgcolor = "rgba(0,0,0,0)",
-    paper_bgcolor = "rgba(0,0,0,0)"
-  )
-p_titles
+count_bars <- function(df, col, title, color) hbar(
+  df %>% rename(n = all_of(col)) %>% mutate(lab = as.character(n), hov = paste0(owner, ": ", n)),
+  "n", "lab", "hov", title, color = color, pad = c(0, 0.12)) %>%
+  layout(xaxis = list(dtick = 1))
+count_bars(title_counts, "titles", "Championships", "#e2b714")
 ```
 
 ## 💩 Sacko History (12th Place)
 
 ```{r}
-sacko_display <- sackos %>%
-  mutate(
-    Record = paste0(h2h_wins, "-", h2h_losses),
-    PF = format(round(points_for, 1), big.mark = ",")
-  ) %>%
-  select(Season = season, Sacko = owner, `Team Name` = team_name, Record, PF)
-
-datatable(sacko_display,
-          options = list(dom = "t", pageLength = 20, ordering = FALSE),
-          rownames = FALSE,
-          class = "stripe hover")
+simple_table(history_table(sackos, "Sacko"), 40) %>%
+  formatRound("PF", 1) %>% formatRound("PPG", 1)
 ```
 
 ### Sacko Leaderboard
 
 ```{r}
-p_sackos <- sacko_counts %>%
-  mutate(owner = reorder(owner, sackos)) %>%
-  plot_ly(x = ~sackos, y = ~owner, type = "bar", orientation = "h",
-          marker = list(color = "#dc3545"),
-          text = ~sackos, textposition = "outside") %>%
-  layout(
-    xaxis = list(title = "Sackos", dtick = 1),
-    yaxis = list(title = ""),
-    margin = list(l = 140),
-    plot_bgcolor = "rgba(0,0,0,0)",
-    paper_bgcolor = "rgba(0,0,0,0)"
-  )
-p_sackos
+count_bars(sacko_counts, "sackos", "Sackos", BAD)
 ```
 
-## All-Time Win% {.note}
+## BCS Rankings
 
-*Regular season only. Ties counted separately.*
+What if this league were run like old-school college football? The BCS score averages three equal parts, each based on rank within the league:
+
+- **Coaches poll:** win-loss record, with points as the tiebreaker
+- **Harris poll:** all-play record, meaning how you'd do against all 11 other teams every week
+- **Computers:** a power rating (margin of victory, capped at 40 and adjusted for opponents) averaged with RPI (your record plus your opponents' and their opponents' records)
+
+A perfect score is 1.000. Home and away aren't included because they don't affect fantasy scoring.
+
+### BCS Titles
+
+*#1 plays #2 after the regular season. The winner is whoever actually scored more in championship week.*
 
 ```{r}
-p_winpct <- alltime_records %>%
-  mutate(owner = reorder(owner, win_pct)) %>%
-  plot_ly(x = ~win_pct, y = ~owner, type = "bar", orientation = "h",
-          marker = list(color = if_else(alltime_records$win_pct[order(alltime_records$win_pct)] >= 0.5,
-                                         "#28a745", "#dc3545")),
-          text = ~paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), ""),
-                         " (", sprintf("%.1f%%", win_pct * 100), ")"),
-          textposition = "outside",
-          hoverinfo = "text",
-          hovertext = ~paste0(owner, "<br>", wins, "-", losses, "-", ties,
-                              "<br>Avg PF: ", avg_pf, "<br>Avg PA: ", avg_pa,
-                              "<br>Avg Margin: ", avg_margin)) %>%
-  layout(
-    xaxis = list(title = "Win %", range = c(0.3, 0.7), tickformat = ".0%"),
-    yaxis = list(title = ""),
-    shapes = list(
-      list(type = "line", x0 = 0.5, x1 = 0.5, y0 = -0.5, y1 = 11.5,
-           line = list(dash = "dash", color = "#888", width = 1))
-    ),
-    margin = list(l = 140),
-    plot_bgcolor = "rgba(0,0,0,0)",
-    paper_bgcolor = "rgba(0,0,0,0)"
-  )
-p_winpct
+fmt_pts <- function(x) ifelse(is.na(x), "", paste0(" (", formatC(x, format = "f", digits = 1), ")"))
+simple_table(
+  bcs_titles %>% arrange(desc(season)) %>%
+    transmute(Season = season, `#1` = paste0(no1, fmt_pts(no1_score)), `#2` = paste0(no2, fmt_pts(no2_score)),
+              `BCS Champion` = coalesce(bcs_champ, "Decided in championship week"),
+              `Real Champion` = coalesce(real_champ, "TBD"),
+              `Same?` = if_else(is.na(bcs_champ) | is.na(real_champ), "", if_else(bcs_champ == real_champ, "Yes", "No"))), 40)
+```
+
+```{r}
+simple_table(
+  bcs_title_counts %>% left_join(title_counts, by = "owner") %>%
+    transmute(Manager = owner, `BCS Titles` = bcs_titles, `BCS Title Games` = title_games,
+              `Finished #1` = no1_finishes, `Real Titles` = replace_na(titles, 0L)) %>%
+    arrange(desc(`BCS Titles`), desc(`BCS Title Games`)), 12)
+```
+
+### Final Rankings by Season
+
+```{ojs}
+hdata = FileAttachment("index_data.json").json()
+viewof bcsSeason = pick([...new Set(hdata.bcs.map(d => d.season))].sort((a, b) => b - a), {label: "Season"})
+```
+
+```{ojs}
+tbl(hdata.bcs.filter(d => d.season === bcsSeason).map(d => ({
+  Rank: d.rank, Manager: d.owner, Team: d.team, BCS: d.bcs, "Win %": d.win_pct, "All-Play %": d.all_play,
+  "Power Rating": d.power, "Strength of Schedule": d.sos, "Actual Finish": d.finish ?? "TBD"
+})), {rows: 13, format: {BCS: d => d.toFixed(3), "Win %": d => d.toFixed(3), "All-Play %": d => d.toFixed(3), "Power Rating": d => sgn(d), "Strength of Schedule": d => d.toFixed(3)}})
+```
+
+## All-Time Win%
+
+*Regular season only. A tie counts as half a win. [Green]{style="color:#1c7c34;font-weight:600"} = winning record, [red]{style="color:#b52a37;font-weight:600"} = losing record.*
+
+```{r}
+above <- sum(alltime_records$win_pct > 0.5); even <- sum(alltime_records$win_pct == 0.5)
+top_games <- alltime_records %>% filter(win_pct > 0.5) %>% summarise(n = sum(wins - losses)) %>% pull(n)
+```
+
+`r if (above != 6) paste0("Why do only ", above, " managers have a winning record? Every game adds one win and one loss, so the league as a whole is always .500. The ", above, " at the top are a combined ", top_games, " games over .500, and the rest of the league has to be ", top_games, " under.") else ""`
+
+```{r}
+hbar(alltime_records %>% mutate(
+       lab = paste0(rec(wins, losses, ties), " (", pct(win_pct), ")"),
+       hov = paste0(owner, "<br>", rec(wins, losses, ties), "<br>PPG: ", avg_pf, "<br>Opponent PPG: ", avg_pa,
+                    "<br>Average margin: ", signed(avg_margin))),
+     "win_pct", "lab", "hov", "Win % (line = .500)", center = 0.5, fmt = ".0%", pad = c(0.75, 0.75))
 ```
 
 ## Luck vs Skill
 
-Wins Over Expected measures how often a manager wins games they "shouldn't" based on their weekly scoring rank. Positive = clutch or lucky scheduling; Negative = snake-bitten. *Regular season only.*
+**Wins over expected (WOE)** compares actual wins to what your scores deserved. If you had the 3rd-best score in a 12-team week, you'd have beaten 9 of the 11 other teams, so that game is worth 9/11 = 0.82 expected wins. *Regular season only.*
 
 ### Overall
 
+*[Green]{style="color:#1c7c34;font-weight:600"} = more wins than your scores deserved (lucky), [red]{style="color:#b52a37;font-weight:600"} = fewer (unlucky).*
+
 ```{r}
-woe_plot <- woe_alltime %>%
-  mutate(owner = reorder(owner, woe)) %>%
-  plot_ly(x = ~woe, y = ~owner, type = "bar", orientation = "h",
-          marker = list(color = if_else(woe_alltime$woe[order(woe_alltime$woe)] >= 0,
-                                         "#28a745", "#dc3545")),
-          text = ~paste0(ifelse(woe > 0, "+", ""), woe),
-          textposition = "outside") %>%
-  layout(
-    xaxis = list(title = "Wins Over Expected", zeroline = TRUE),
-    yaxis = list(title = ""),
-    margin = list(l = 140),
-    plot_bgcolor = "rgba(0,0,0,0)",
-    paper_bgcolor = "rgba(0,0,0,0)"
-  )
-woe_plot
+hbar(woe_alltime %>% mutate(lab = signed(woe),
+       hov = paste0(owner, "<br>Actual wins: ", actual_w, "<br>Expected wins: ", expected_w)),
+     "woe", "lab", "hov", "Wins over expected", pad = c(0.2, 0.2))
+```
+
+### Luckiest Wins
+
+*Regular season wins by teams that would have lost to almost everyone else that week.*
+
+```{r}
+game_luck <- sched %>%
+  filter(is_reg, result %in% c("W", "L")) %>%
+  transmute(Season = season, Week = week, Manager = owner, Score = franchise_score, Opponent = opponent,
+            `Opp Score` = opponent_score, `Weekly Rank` = week_rank, Teams = n_teams,
+            `Expected Win %` = round(expected_win * 100, 1), result, margin)
+luck_table <- function(x) simple_table(x %>% mutate(`Weekly Rank` = paste(`Weekly Rank`, "of", Teams)) %>%
+                                         select(-Teams, -result, -margin), 10, dom = "tp")
+luck_table(game_luck %>% filter(result == "W", `Expected Win %` <= 20) %>% arrange(`Expected Win %`, Score))
+```
+
+### Unluckiest Losses
+
+*Regular season losses by teams that would have beaten almost everyone else that week.*
+
+```{r}
+luck_table(game_luck %>% filter(result == "L", `Expected Win %` >= 80) %>% arrange(desc(`Expected Win %`), desc(Score)))
+```
+
+### Who Gets Them Most
+
+```{r}
+simple_table(
+  owner_map %>% select(owner) %>%
+    left_join(game_luck %>% summarise(lw = sum(result == "W" & `Expected Win %` <= 20),
+                                      ul = sum(result == "L" & `Expected Win %` >= 80), .by = Manager),
+              by = c("owner" = "Manager")) %>%
+    transmute(Manager = owner, `Lucky Wins` = lw, `Unlucky Losses` = ul, Net = lw - ul) %>% arrange(desc(Net)), 12)
 ```
 
 ### By Season
 
 ```{r}
-woe_season_display <- woe_by_season %>%
-  mutate(
-    team_label = if_else(!is.na(franchise_name), franchise_name, owner)
-  ) %>%
-  select(Season = season, Team = team_label, Owner = owner,
-         `Actual W` = actual_w, `Expected W` = expected_w, WOE = woe)
-
-datatable(woe_season_display,
-          options = list(dom = "ftp", pageLength = 15,
-                         order = list(list(5, "desc"))),
-          rownames = FALSE, class = "stripe hover",
-          filter = "top") %>%
-  DT::formatStyle("WOE",
-    color = DT::styleInterval(0, c("#dc3545", "#28a745")),
-    fontWeight = "bold")
+simple_table(
+  woe_by_season %>%
+    transmute(Season = season, Team = coalesce(franchise_name, owner), Owner = owner,
+              `Actual W` = actual_w, `Expected W` = expected_w, WOE = woe),
+  15, sort = "WOE", dom = "ftp", filter = "top") %>%
+  formatStyle("WOE", color = styleInterval(0, c("#b52a37", "#1c7c34")), fontWeight = "bold")
 ```
 
 ## Points Above Weekly Median
 
-*How often does each manager outscore the weekly median? Higher = consistently above average. Regular season only.*
+*How many points better than the typical team each week? Regular season only. [Green]{style="color:#1c7c34;font-weight:600"} = above, [red]{style="color:#b52a37;font-weight:600"} = below.*
 
-### Overall
+### vs Median
 
 ```{r}
-p_median <- pts_above_overall %>%
-  mutate(owner = reorder(owner, avg_vs_median)) %>%
-  plot_ly(x = ~avg_vs_median, y = ~owner, type = "bar", orientation = "h",
-          marker = list(color = if_else(
-            pts_above_overall$avg_vs_median[order(pts_above_overall$avg_vs_median)] >= 0,
-            "#28a745", "#dc3545")),
-          text = ~paste0(ifelse(avg_vs_median > 0, "+", ""), avg_vs_median,
-                         " (above ", pct_above_median, "% of weeks)"),
-          textposition = "outside",
-          hoverinfo = "text",
-          hovertext = ~paste0(owner, "<br>Avg vs Median: ",
-                              ifelse(avg_vs_median > 0, "+", ""), avg_vs_median,
-                              "<br>Weeks Above: ", total_above_median,
-                              "<br>Weeks Below: ", total_below_median,
-                              "<br>Games: ", games)) %>%
-  layout(
-    xaxis = list(title = "Avg Points Above/Below Weekly Median"),
-    yaxis = list(title = ""),
-    shapes = list(
-      list(type = "line", x0 = 0, x1 = 0, y0 = -0.5, y1 = 11.5,
-           line = list(color = "#333", width = 1))
-    ),
-    margin = list(l = 140),
-    plot_bgcolor = "rgba(0,0,0,0)",
-    paper_bgcolor = "rgba(0,0,0,0)"
-  )
-p_median
+hbar(pts_above_overall %>% mutate(
+       lab = paste0(signed(avg_vs_median, 2), " (above in ", pct_above_median, "% of weeks)"),
+       hov = paste0(owner, "<br>", signed(avg_vs_median, 2), " per week<br>Weeks above: ", total_above_median,
+                    "<br>Weeks below: ", total_below_median)),
+     "avg_vs_median", "lab", "hov", "Average points above or below the weekly median", pad = c(1.2, 1.0))
 ```
 
-### Overall (vs Mean)
+### vs Mean
 
 ```{r}
-p_mean <- pts_above_overall %>%
-  mutate(owner = reorder(owner, avg_vs_mean)) %>%
-  plot_ly(x = ~avg_vs_mean, y = ~owner, type = "bar", orientation = "h",
-          marker = list(color = if_else(
-            pts_above_overall$avg_vs_mean[order(pts_above_overall$avg_vs_mean)] >= 0,
-            "#28a745", "#dc3545")),
-          text = ~paste0(ifelse(avg_vs_mean > 0, "+", ""), avg_vs_mean,
-                         " (above ", pct_above_mean, "% of weeks)"),
-          textposition = "outside",
-          hoverinfo = "text",
-          hovertext = ~paste0(owner, "<br>Avg vs Mean: ",
-                              ifelse(avg_vs_mean > 0, "+", ""), avg_vs_mean,
-                              "<br>Weeks Above: ", total_above_mean,
-                              "<br>Weeks Below: ", total_below_mean)) %>%
-  layout(
-    xaxis = list(title = "Avg Points Above/Below Weekly Mean"),
-    yaxis = list(title = ""),
-    shapes = list(
-      list(type = "line", x0 = 0, x1 = 0, y0 = -0.5, y1 = 11.5,
-           line = list(color = "#333", width = 1))
-    ),
-    margin = list(l = 140),
-    plot_bgcolor = "rgba(0,0,0,0)",
-    paper_bgcolor = "rgba(0,0,0,0)"
-  )
-p_mean
+hbar(pts_above_overall %>% mutate(
+       lab = paste0(signed(avg_vs_mean, 2), " (above in ", pct_above_mean, "% of weeks)"),
+       hov = paste0(owner, "<br>", signed(avg_vs_mean, 2), " per week<br>Weeks above: ", total_above_mean,
+                    "<br>Weeks below: ", total_below_mean)),
+     "avg_vs_mean", "lab", "hov", "Average points above or below the weekly mean", pad = c(1.2, 1.0))
 ```
 
 ### By Season
 
-*Each manager's season-by-season performance vs the weekly median.*
+*Each dot is one team's season. The line at zero is that season's weekly median. Pick a manager to highlight.*
 
-```{r}
-p_median_season <- plot_ly() %>%
-  layout(
-    xaxis = list(title = "Season", dtick = 1),
-    yaxis = list(title = "Avg Points vs Weekly Median"),
-    legend = list(orientation = "h", y = -0.15),
-    hovermode = "closest",
-    shapes = list(
-      list(type = "line", x0 = 2011, x1 = latest_season, y0 = 0, y1 = 0,
-           line = list(dash = "dash", color = "#888", width = 1))
-    ),
-    plot_bgcolor = "rgba(0,0,0,0)",
-    paper_bgcolor = "rgba(0,0,0,0)"
-  )
+```{ojs}
+viewof hi = pick(["None", ...hdata.owners], {label: "Highlight"})
+```
 
-for (mgr in owners_list) {
-  mgr_data <- pts_above_by_season %>% filter(owner == mgr) %>% arrange(season)
-  p_median_season <- p_median_season %>%
-    add_trace(data = mgr_data, x = ~season, y = ~avg_vs_median,
-              type = "scatter", mode = "lines+markers",
-              name = mgr,
-              hoverinfo = "text",
-              hovertext = ~paste0(owner, " (", season, ")",
-                                  ifelse(!is.na(franchise_name),
-                                         paste0(" - ", franchise_name), ""),
-                                  "<br>Avg vs Median: ",
-                                  ifelse(avg_vs_median > 0, "+", ""),
-                                  avg_vs_median))
-}
-p_median_season
+```{ojs}
+seasonDots = ({rows, y, line, label, tip}) => Plot.plot({
+  width: W, height: 400, marginLeft: 50, marginBottom: 40,
+  x: {type: "point", label: "Season", tickFormat: d => W < 600 ? "'" + String(d).slice(2) : String(d)}, y: {label, grid: true},
+  marks: [
+    ...line,
+    Plot.dot(rows, {x: "season", y, r: 4.5, fill: d => d.owner === hi ? ACC : hi === "None" ? "#7f8791" : GRAY, fillOpacity: 0.8, stroke: "white", strokeWidth: 0.7}),
+    Plot.dot(rows.filter(d => d.owner === hi), {x: "season", y, r: 7, fill: ACC, stroke: "white"}),
+    Plot.tip(rows, Plot.pointer({x: "season", y, title: tip}))
+  ]
+})
+seasonDots({
+  rows: hdata.vs_median, y: "avg_vs_median", label: "Avg points vs weekly median",
+  line: [Plot.ruleY([0], {stroke: "#333", strokeWidth: 1.5})],
+  tip: d => `${d.owner} ${d.season}\n${d.franchise_name || ""}\n${sgn(d.avg_vs_median, 2)} per week vs median`
+})
 ```
 
 ```{r}
-median_season_table <- pts_above_by_season %>%
-  mutate(
-    team_label = if_else(!is.na(franchise_name), franchise_name, owner)
-  ) %>%
-  select(Season = season, Team = team_label, Owner = owner,
-         `Avg vs Median` = avg_vs_median, `Avg vs Mean` = avg_vs_mean,
-         `Wks Above Med` = weeks_above_median, `Wks Below Med` = weeks_below_median,
-         Games = games)
-
-datatable(median_season_table,
-          options = list(dom = "ftp", pageLength = 15,
-                         order = list(list(3, "desc"))),
-          rownames = FALSE, class = "stripe hover",
-          filter = "top") %>%
-  DT::formatStyle("Avg vs Median",
-    color = DT::styleInterval(0, c("#dc3545", "#28a745")),
-    fontWeight = "bold")
+simple_table(
+  pts_above_by_season %>%
+    transmute(Season = season, Team = coalesce(franchise_name, owner), Owner = owner,
+              `Avg vs Median` = avg_vs_median, `Avg vs Mean` = avg_vs_mean,
+              `Wks Above Med` = weeks_above_median, `Wks Below Med` = weeks_below_median, Games = games),
+  15, sort = "Avg vs Median", dom = "ftp", filter = "top") %>%
+  formatStyle("Avg vs Median", color = styleInterval(0, c("#b52a37", "#1c7c34")), fontWeight = "bold")
 ```
 
-## Scoring Trends by Season
+## Points Per Game by Season
 
-*Regular season averages.*
+*Regular season. Each dot is a team; the black line is the league average. Uses the same highlight as above.*
 
-```{r}
-yearly_avg <- sched %>%
-  filter(is_reg) %>%
-  summarise(avg_pf = round(mean(franchise_score), 1), .by = c(owner, season))
-
-p_trends <- plot_ly(yearly_avg, x = ~season, y = ~avg_pf, color = ~owner,
-                    type = "scatter", mode = "lines+markers",
-                    hoverinfo = "text",
-                    hovertext = ~paste0(owner, " (", season, ")<br>Avg: ", avg_pf)) %>%
-  layout(
-    xaxis = list(title = "Season", dtick = 1),
-    yaxis = list(title = "Avg Points Per Game (Reg Season)"),
-    legend = list(orientation = "h", y = -0.15),
-    hovermode = "closest",
-    plot_bgcolor = "rgba(0,0,0,0)",
-    paper_bgcolor = "rgba(0,0,0,0)"
-  )
-p_trends
+```{ojs}
+seasonDots({
+  rows: hdata.ppg, y: "ppg", label: "Points per game",
+  line: [
+    Plot.line(hdata.league_ppg, {x: "season", y: "ppg", stroke: "#222", strokeWidth: 2}),
+    Plot.text(hdata.league_ppg, Plot.selectLast({x: "season", y: "ppg", text: d => "avg " + d.ppg.toFixed(1), dy: -12, fontWeight: 600, fill: "#222"}))
+  ],
+  tip: d => `${d.owner} ${d.season}\n${d.team || ""}\n${d.ppg.toFixed(1)} PPG (league ${hdata.league_ppg.find(l => l.season === d.season).ppg.toFixed(1)})`
+})
 ```

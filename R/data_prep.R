@@ -9,6 +9,15 @@ library(jsonlite)
 
 d <- readRDS("data/all_seasons_combined.rds")
 
+# One old team name doesn't suit the site; show it shortened. The archive file
+# itself is left as ESPN had it.
+clean_names <- function(x) sub("^1pimp 11hoes$", "1p 11h", x)
+for (tbl in c("franchises", "standings", "starters", "rosters", "draft")) {
+  if ("franchise_name" %in% names(d[[tbl]])) {
+    d[[tbl]]$franchise_name <- clean_names(d[[tbl]]$franchise_name)
+  }
+}
+
 # ── Load nflverse data if available ──────────────────────────────────────────
 nfl <- if (file.exists("data/nflverse_joined.rds")) {
   readRDS("data/nflverse_joined.rds")
@@ -117,10 +126,16 @@ standings <- d$standings %>%
                    n_distinct(league_rank) == n(),
     .by = season
   ) %>%
-  mutate(
-    league_rank   = if_else(season_final, league_rank, NA_integer_),
-    made_playoffs = league_rank <= 6
-  )
+  mutate(league_rank = if_else(season_final, league_rank, NA_integer_)) %>%
+  # Top 6 by record, then points, make the playoffs. That rule matches ESPN's
+  # final bracket in every season since 2011. Blank until the regular season ends.
+  left_join(
+    sched %>% summarise(reg_done = max(week) >= first(reg_end), .by = season),
+    by = "season"
+  ) %>%
+  arrange(season, desc(h2h_wins + 0.5 * h2h_ties), desc(points_for)) %>%
+  mutate(seed = row_number(), .by = season) %>%
+  mutate(made_playoffs = if_else(reg_done, seed <= 6, NA))
 
 seasons_covered <- sort(unique(sched$season))
 latest_season   <- max(seasons_covered)
@@ -172,7 +187,7 @@ alltime_records <- sched %>%
     .by = owner
   ) %>%
   mutate(
-    win_pct = round(wins / games, 3),
+    win_pct = round((wins + 0.5 * ties) / games, 3),
     woe     = round(total_actual_wins - total_expected_wins, 1)
   ) %>%
   arrange(desc(win_pct))
@@ -186,7 +201,7 @@ alltime_records <- alltime_records %>%
 
 # ── Playoff berths ───────────────────────────────────────────────────────────
 playoff_berths <- standings %>%
-  filter(season_final) %>%
+  filter(reg_done) %>%
   summarise(
     berths  = sum(made_playoffs),
     seasons = n(),
@@ -225,11 +240,11 @@ postseason_records <- owner_map %>%
 # "Playoff" record: postseason games for teams that finished 1-6
 playoff_records <- sched %>%
   filter(is_playoff, result != "BYE") %>%
-  left_join(standings %>% select(season, franchise_id, league_rank), 
+  left_join(standings %>% select(season, franchise_id, made_playoffs),
             by = c("season", "franchise_id")) %>%
-  filter(league_rank <= 6) %>%
+  filter(made_playoffs) %>%
   summarise(
-    p_wins = sum(result == "W"), p_losses = sum(result == "L"),
+    p_wins = sum(result == "W"), p_losses = sum(result == "L"), p_ties = sum(result == "T"),
     p_games = n(), .by = owner
   ) %>%
   mutate(p_win_pct = round(p_wins / p_games, 3)) %>%
@@ -239,17 +254,17 @@ playoff_records <- sched %>%
 playoff_records <- owner_map %>%
   select(owner) %>%
   left_join(playoff_records, by = "owner") %>%
-  mutate(across(c(p_wins, p_losses, p_games), ~replace_na(.x, 0L)),
+  mutate(across(c(p_wins, p_losses, p_ties, p_games), ~replace_na(.x, 0L)),
          p_win_pct = if_else(p_games > 0, round(p_wins / p_games, 3), NA_real_))
 
 # "Sacko" record: postseason games for teams that finished 7-12
 sacko_records <- sched %>%
   filter(is_playoff, result != "BYE") %>%
-  left_join(standings %>% select(season, franchise_id, league_rank),
+  left_join(standings %>% select(season, franchise_id, made_playoffs),
             by = c("season", "franchise_id")) %>%
-  filter(league_rank >= 7) %>%
+  filter(!made_playoffs) %>%
   summarise(
-    s_wins = sum(result == "W"), s_losses = sum(result == "L"),
+    s_wins = sum(result == "W"), s_losses = sum(result == "L"), s_ties = sum(result == "T"),
     s_games = n(), .by = owner
   ) %>%
   mutate(s_win_pct = round(s_wins / s_games, 3)) %>%
@@ -258,8 +273,58 @@ sacko_records <- sched %>%
 sacko_records <- owner_map %>%
   select(owner) %>%
   left_join(sacko_records, by = "owner") %>%
-  mutate(across(c(s_wins, s_losses, s_games), ~replace_na(.x, 0L)),
+  mutate(across(c(s_wins, s_losses, s_ties, s_games), ~replace_na(.x, 0L)),
          s_win_pct = if_else(s_games > 0, round(s_wins / s_games, 3), NA_real_))
+
+# ── Winner's bracket elimination games ───────────────────────────────────────
+# Round 1 between playoff teams, then only games between teams that haven't lost
+# yet. Third-place and consolation games never count.
+sched$is_elim <- FALSE
+for (yr in seasons_covered) {
+  alive <- standings$franchise_id[standings$season == yr & standings$made_playoffs %in% TRUE]
+  for (wk in sort(unique(sched$week[sched$season == yr & sched$is_playoff]))) {
+    g <- which(sched$season == yr & sched$week == wk &
+                 sched$franchise_id %in% alive & sched$opponent_id %in% alive)
+    sched$is_elim[g] <- TRUE
+    alive <- setdiff(alive, sched$franchise_id[g][sched$result[g] == "L"])
+  }
+}
+
+elim_records <- owner_map %>%
+  select(owner) %>%
+  left_join(
+    sched %>%
+      filter(is_elim) %>%
+      summarise(e_wins = sum(result == "W"), e_losses = sum(result == "L"), e_ties = sum(result == "T"),
+                e_games = n(), .by = owner),
+    by = "owner"
+  ) %>%
+  mutate(across(c(e_wins, e_losses, e_ties, e_games), ~replace_na(.x, 0L)),
+         e_win_pct = if_else(e_games > 0, round((e_wins + 0.5 * e_ties) / e_games, 3), NA_real_))
+
+# ── Records with the postseason included ─────────────────────────────────────
+# Points per game counts playoff bye weeks too: the team still set a scoring lineup.
+full_records <- sched %>%
+  summarise(
+    wins = sum(result == "W"), losses = sum(result == "L"), ties = sum(result == "T"),
+    ppg      = round(mean(franchise_score), 1),
+    reg_ppg  = round(mean(franchise_score[is_reg]), 1),
+    post_ppg = round(mean(franchise_score[is_playoff]), 1),
+    opp_ppg  = round(mean(opponent_score[result != "BYE"]), 1),
+    weeks    = n(),
+    .by = owner
+  ) %>%
+  mutate(games = wins + losses + ties,
+         win_pct = round((wins + 0.5 * ties) / games, 3))
+
+# ── Weekly high and low scores ───────────────────────────────────────────────
+weekly_extremes <- sched %>%
+  filter(is_reg) %>%
+  mutate(is_high = franchise_score == max(franchise_score),
+         is_low  = franchise_score == min(franchise_score),
+         .by = c(season, week))
+weekly_high_low <- weekly_extremes %>%
+  summarise(highs = sum(is_high), lows = sum(is_low), .by = c(owner, season))
 
 # ══════════════════════════════════════════════════════════════════════════════
 # MONTHLY RECORDS — Including Postseason for Dec+
@@ -276,7 +341,7 @@ monthly_records <- sched %>%
     .by = c(owner, month)
   ) %>%
   mutate(
-    win_pct = if_else(games > 0, round(wins / games, 3), NA_real_),
+    win_pct = if_else(games > 0, round((wins + 0.5 * ties) / games, 3), NA_real_),
     record  = paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), ""))
   )
 
@@ -286,7 +351,7 @@ monthly_records <- all_owner_months %>%
   left_join(monthly_records, by = c("owner", "month")) %>%
   mutate(
     across(c(wins, losses, ties, games), ~replace_na(.x, 0L)),
-    win_pct = if_else(games > 0, round(wins / games, 3), NA_real_),
+    win_pct = if_else(games > 0, round((wins + 0.5 * ties) / games, 3), NA_real_),
     record  = if_else(games > 0, paste0(wins, "-", losses, if_else(ties > 0, paste0("-", ties), "")), "---")
   )
 
@@ -350,10 +415,10 @@ season_scatter <- standings %>%
       TRUE         ~ "gray"
     ),
     point_label = case_when(
-      !season_final ~ "In progress",
       is_champion ~ "Champion",
       is_sacko    ~ "Sacko",
       made_playoffs ~ "Playoffs",
+      is.na(made_playoffs) ~ "In progress",
       TRUE         ~ "Missed"
     )
   ) %>%
@@ -399,7 +464,7 @@ season_records <- sched %>%
   ) %>%
   left_join(woe_by_season %>% select(owner, season, woe),
             by = c("owner", "season")) %>%
-  left_join(standings %>% select(season, owner, league_rank, made_playoffs),
+  left_join(standings %>% select(season, owner, league_rank, made_playoffs, seed),
             by = c("owner", "season")) %>%
   left_join(franchise_names %>% select(owner, season, franchise_name),
             by = c("owner", "season"))
@@ -482,7 +547,7 @@ h2h <- sched %>%
     avg_margin = round(mean(margin), 1),
     .by = c(owner, opponent)
   ) %>%
-  mutate(win_pct = round(wins / games, 3))
+  mutate(win_pct = round((wins + 0.5 * ties) / games, 3))
 
 # ══════════════════════════════════════════════════════════════════════════════
 # STARTERS DATA (2018+) WITH NFLVERSE JOINS
@@ -532,6 +597,14 @@ if (!is.null(d$starters)) {
     
     fav_players <- fav_players %>%
       left_join(player_headshots, by = "player_name")
+  }
+
+  # D/ST have no headshot, so use the team logo
+  if (!is.null(nfl) && !is.null(nfl$team_info)) {
+    fav_players <- fav_players %>%
+      left_join(nfl$team_info %>% select(team = team_abbr, logo = team_logo_espn), by = "team") %>%
+      mutate(headshot_url = if_else(pos == "DST", logo, headshot_url)) %>%
+      select(-logo)
   }
 
   # Top player per owner per position
@@ -647,47 +720,7 @@ if (!is.null(d$starters)) {
     select(owner, player_name, pos, team, season, week, player_score, 
            projected_score, lineup_slot)
 
-  # Player boom/bust rates
-  player_boom_bust <- active_starters %>%
-    filter(!is.na(projected_score), projected_score > 0) %>%
-    mutate(
-      is_boom = player_score >= projected_score * 2,
-      is_bust = player_score <= projected_score * 0.5
-    ) %>%
-    summarise(
-      starts    = n(),
-      booms     = sum(is_boom),
-      busts     = sum(is_bust),
-      boom_rate = round(sum(is_boom) / n() * 100, 1),
-      bust_rate = round(sum(is_bust) / n() * 100, 1),
-      avg_pts   = round(mean(player_score, na.rm = TRUE), 1),
-      avg_proj  = round(mean(projected_score, na.rm = TRUE), 1),
-      .by = c(player_name, pos, team, owner)
-    ) %>%
-    filter(starts >= 3)
-
-  # Player consistency (std dev of scores)
-  player_consistency <- active_starters %>%
-    filter(pos %in% c("QB", "RB", "WR", "TE")) %>%
-    summarise(
-      starts  = n(),
-      avg_pts = round(mean(player_score, na.rm = TRUE), 1),
-      std_dev = round(sd(player_score, na.rm = TRUE), 1),
-      cv      = round(sd(player_score, na.rm = TRUE) / mean(player_score, na.rm = TRUE) * 100, 1),
-      .by = c(player_name, pos, owner)
-    ) %>%
-    filter(starts >= 5)
-
-  # Streaming success: one-week starts at K/DST/QB
-  streaming <- active_starters %>%
-    filter(pos %in% c("K", "DST", "QB")) %>%
-    add_count(owner, season, player_name, pos, name = "season_starts") %>%
-    filter(season_starts == 1) %>%
-    summarise(
-      stream_starts   = n(),
-      avg_stream_pts  = round(mean(player_score, na.rm = TRUE), 1),
-      .by = c(owner, pos)
-    )
+  # Boom/bust, consistency and streaming live in R/player_data.R
 
   # Player loyalty: players started by same manager across multiple seasons
   player_loyalty <- active_starters %>%
@@ -709,42 +742,10 @@ if (!is.null(d$draft)) {
   draft <- d$draft %>%
     left_join(owner_map, by = "franchise_id")
 
-  # Join player performance from starters
-  if (!is.null(d$starters)) {
-    # Season totals for drafted players
-    draft_performance <- active_starters %>%
-      summarise(
-        total_pts = round(sum(player_score, na.rm = TRUE), 1),
-        starts    = n(),
-        avg_pts   = round(mean(player_score, na.rm = TRUE), 1),
-        .by = c(season, player_name, pos, owner)
-      )
-
-    draft <- draft %>%
-      left_join(draft_performance,
-                by = c("season", "player_name", "pos", "owner"))
-
-    # Position rank within league for that season
-    pos_ranks <- draft_performance %>%
-      mutate(
-        pos_rank = rank(-total_pts, ties.method = "min"),
-        .by = c(season, pos)
-      )
-
-    draft <- draft %>%
-      left_join(
-        pos_ranks %>% select(season, player_name, pos, owner, pos_rank, total_pts),
-        by = c("season", "player_name", "pos", "owner"),
-        suffix = c("", ".rank")
-      )
-  }
-
   # Draft pick number (overall, combining round + pick)
   draft <- draft %>%
     mutate(
-      overall_pick = (round - 1) * 12 + pick,
-      # Draft position rank: what position rank was expected?
-      expected_pos_rank = pick  # simplified: pick 1 in each round ~ best value
+      overall_pick = overall
     )
 }
 

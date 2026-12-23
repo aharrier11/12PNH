@@ -1,0 +1,4 @@
+_freeze/
+/.quarto/
+.Rproj.user
+data/game_flow.rds

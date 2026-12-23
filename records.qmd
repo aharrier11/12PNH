@@ -4,8 +4,8 @@ title: "Leaderboards & Records"
 
 ```{r}
 source("R/data_prep.R")
-library(plotly)
-library(DT)
+source("R/player_data.R")
+source("R/charts.R")
 ```
 
 ## All-Time Standings
@@ -25,6 +25,97 @@ datatable(alltime_display,
           rownames = FALSE, class = "stripe hover") %>%
   DT::formatStyle("Win%",
     backgroundColor = DT::styleInterval(0.5, c("#fce4e4", "#e4fce4")))
+```
+
+### Including the Postseason
+
+*Every game: regular season, playoffs, third-place and consolation games. Bye weeks count toward PPG (you still set a lineup) but not toward the record.*
+
+```{r}
+simple_table(
+  full_records %>% left_join(alltime_records %>% select(owner, reg_wp = win_pct), by = "owner") %>%
+    transmute(Owner = owner, W = wins, L = losses, T = ties, `Win%` = win_pct,
+              `Reg Season Win%` = reg_wp, Difference = round(win_pct - reg_wp, 3)),
+  12, sort = "Win%")
+```
+
+### Points Per Game, Including the Postseason
+
+```{r}
+simple_table(
+  full_records %>% transmute(Owner = owner, `PPG (All)` = ppg, `Opp PPG (All)` = opp_ppg, `Reg Season PPG` = reg_ppg,
+                             `Postseason PPG` = post_ppg, `Postseason Bump` = round(post_ppg - reg_ppg, 1)),
+  12, sort = "PPG (All)") %>%
+  formatStyle("Postseason Bump", color = styleInterval(0, c("#b52a37", "#1c7c34")), fontWeight = "bold")
+```
+
+## Weekly High and Low Scores
+
+*How often each manager had the best or worst score in the league. Regular season; ties count for both.*
+
+### Overall
+
+```{r}
+simple_table(
+  weekly_high_low %>% summarise(h = sum(highs), l = sum(lows), .by = owner) %>%
+    left_join(alltime_records %>% select(owner, games), by = "owner") %>%
+    transmute(Owner = owner, `Weekly Highs` = h, `Weekly Lows` = l, Net = h - l,
+              `High %` = round(100 * h / games, 1), `Low %` = round(100 * l / games, 1)),
+  12, sort = "Weekly Highs")
+```
+
+### By Season
+
+```{r}
+simple_table(
+  weekly_high_low %>% left_join(franchise_names %>% select(owner, season, franchise_name), by = c("owner", "season")) %>%
+    transmute(Season = season, Owner = owner, Team = franchise_name, `Weekly Highs` = highs, `Weekly Lows` = lows),
+  12, sort = "Weekly Highs", dom = "ftp", filter = "top")
+```
+
+### Every Week's High and Low
+
+```{r}
+wk_row <- function(flag, pre) weekly_extremes %>% filter(.data[[flag]]) %>%
+  summarise(who = paste(owner, collapse = " & "), pts = first(franchise_score), .by = c(season, week)) %>%
+  rename(!!paste(pre, "Score By") := who, !!pre := pts)
+simple_table(
+  wk_row("is_high", "High") %>% left_join(wk_row("is_low", "Low"), by = c("season", "week")) %>%
+    arrange(desc(season), desc(week)) %>% rename(Season = season, Week = week),
+  14, dom = "ftp", filter = "top")
+```
+
+## Player High Scores (2018+)
+
+*Points scored while in a starting lineup.*
+
+### Best Single Weeks
+
+```{r}
+player_weeks <- start_rows %>%
+  left_join(sched %>% select(season, week, franchise_id, result), by = c("season", "week", "franchise_id")) %>%
+  transmute(Player = player_name, Pos = pos, Manager = owner, Season = season, Week = week,
+            Points = player_score, Projected = round(projected_score, 1), Result = result)
+simple_table(player_weeks %>% slice_max(Points, n = 500, with_ties = FALSE), 15, dom = "ftp", filter = "top")
+```
+
+### Best Player Each Season, Single Week
+
+```{r}
+simple_table(player_weeks %>% slice_max(Points, n = 1, by = Season, with_ties = FALSE) %>% arrange(desc(Season)), 20)
+```
+
+### Best Seasons
+
+*Total points for one manager in one season, postseason included.*
+
+```{r}
+simple_table(
+  player_seasons %>% left_join(player_info %>% select(pid, name), by = "pid") %>%
+    slice_max(pts, n = 500, with_ties = FALSE) %>%
+    transmute(Player = name, Pos = pos, Manager = owner, Season = season, Points = round(pts, 1), Starts = n,
+              PPG = round(pts / n, 1), `How Acquired` = if_else(own, "Drafted", "Picked up")),
+  15, dom = "ftp", filter = "top")
 ```
 
 ## Sacko Leaderboard (12th Place)
@@ -164,9 +255,21 @@ datatable(post_display,
           rownames = FALSE, class = "stripe hover")
 ```
 
-### Playoff Success (Seeds 1–6)
+### Winner's Bracket: Elimination Games Only
 
-Record for teams that finished in the top 6 during regular season.
+*Win or go home. Counts round 1, then later rounds only for teams that haven't lost yet. Third-place and consolation games are left out.*
+
+```{r}
+simple_table(
+  elim_records %>% left_join(title_counts, by = "owner") %>%
+    transmute(Owner = owner, W = e_wins, L = e_losses, T = e_ties, Games = e_games, `Win%` = e_win_pct,
+              `🏆` = replace_na(titles, 0L)),
+  12, sort = "Win%")
+```
+
+### All Playoff-Team Games (Seeds 1–6)
+
+Every postseason game for teams that made the playoffs, including third-place and fifth-place games.
 
 ```{r}
 play_display <- playoff_records %>%
@@ -182,9 +285,9 @@ datatable(play_display,
           rownames = FALSE, class = "stripe hover")
 ```
 
-### Sacko Success (Seeds 7–12)
+### Consolation Games (Seeds 7–12)
 
-Record for teams that finished 7th–12th during regular season.
+Postseason record for teams that missed the playoffs.
 
 ```{r}
 sacko_disp <- sacko_records %>%
@@ -202,7 +305,7 @@ datatable(sacko_disp,
 
 ## Close Game Kings
 
-*Regular season only.*
+*A close game is one decided by 12 points or fewer. Regular season only. "140+ Losses" are losses while scoring at least 140; "<120 Wins" are wins while scoring under 120.*
 
 ```{r}
 close_display <- close_games %>%
@@ -220,7 +323,7 @@ datatable(close_display,
 
 ## Record by Month
 
-*Regular season only. Shows W-L(-T) record and win %.*
+*Regular season and postseason. Shows W-L(-T) record and win %.*
 
 ```{r}
 month_wide <- monthly_records %>%
@@ -240,13 +343,16 @@ datatable(month_wide,
 ### Overall
 
 ```{r}
+posn <- c("QB", "RB", "WR", "TE", "K", "DST")
 pos_wide <- pos_avgs %>%
   pivot_wider(names_from = pos, values_from = avg_pts) %>%
   select(Owner = owner, QB, RB, WR, TE, K, DST) %>%
-  arrange(desc(QB))
+  arrange(desc(QB)) %>%
+  bind_rows(active_starters %>% filter(pos %in% posn) %>% summarise(v = round(mean(player_score), 1), .by = pos) %>%
+              pivot_wider(names_from = pos, values_from = v) %>% mutate(Owner = "League average"))
 
 datatable(pos_wide,
-          options = list(dom = "t", pageLength = 12),
+          options = list(dom = "t", pageLength = 13),
           rownames = FALSE, class = "stripe hover")
 ```
 

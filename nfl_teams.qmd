@@ -2,214 +2,125 @@
 title: "NFL Teams"
 ---
 
+{{< include _helpers.qmd >}}
+
 ```{r}
 #| include: false
 source("R/data_prep.R")
-library(plotly)
-library(DT)
-
-# Write NFL team data to JSON
-nfl_teams_json <- list(
-  owners       = owners_list,
-  team_usage   = nfl_team_usage,
-  conf_leanings = if (exists("conf_leanings")) conf_leanings else NULL,
-  div_leanings  = if (exists("div_leanings")) div_leanings else NULL,
-  team_diversity = team_diversity
-)
-write_json(nfl_teams_json, "nfl_teams_data.json", auto_unbox = TRUE)
+usage_all <- active_starters %>%
+  summarise(starts = n(), avg_pts = round(mean(player_score), 1), total_pts = round(sum(player_score), 1),
+            unique_players = n_distinct(player_name), .by = team) %>%
+  mutate(owner = "All managers") %>%
+  left_join(nfl$team_info %>% select(team = team_abbr, team_name, team_logo_espn, team_color, team_color2, team_conf, team_division), by = "team")
+top_fav <- active_starters %>% filter(!is.na(team), team != "FA") %>%
+  summarise(starts = n(), .by = c(owner, team, player_name)) %>% slice_max(starts, n = 1, by = c(owner, team), with_ties = FALSE)
+write_json(list(owners = owners_list, usage = bind_rows(nfl_team_usage, usage_all) %>% filter(!is.na(team_conf)),
+                diversity = team_diversity, fav = top_fav), "nfl_teams_data.json", auto_unbox = TRUE)
 ```
 
 ```{ojs}
-tdata = FileAttachment("nfl_teams_data.json").json()
+td = FileAttachment("nfl_teams_data.json").json()
+viewof who = pick(["All managers", ...td.owners], {label: "Manager"})
 ```
 
 ```{ojs}
-viewof selectedOwner = Inputs.select(tdata.owners, {label: "Select Manager:", value: tdata.owners[0]})
+all = who === "All managers"
+tu = td.usage.filter(d => d.owner === who).sort((a, b) => b.starts - a.starts)
+lg = td.usage.filter(d => d.owner === "All managers")
+share = (rows, f) => sum(rows.filter(f), d => d.starts) / sum(rows, d => d.starts)
+divs = ["AFC East", "AFC North", "AFC South", "AFC West", "NFC East", "NFC North", "NFC South", "NFC West"]
 ```
+
+*Player starts since 2018. ${all ? "Showing the whole league combined." : "Compared with the league as a whole where noted."}*
 
 ## Most-Started NFL Teams
 
-*Which NFL franchises has this manager relied on most? Logos from nflverse.*
+```{ojs}
+html`<div class="card-row" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tu.slice(0, all ? 32 : 16).map(d => {
+  const im = document.createElement("img"); im.src = d.team_logo_espn; im.width = 54; im.height = 54; im.loading = "lazy"; im.alt = d.team_name; im.style.objectFit = "contain";
+  const fav = td.fav.find(x => x.owner === who && x.team === d.team);
+  return html`<div class="pcard" style="border-top:3px solid ${d.team_color || "#333"};text-align:center">${im}<div class="h">${d.team_name}</div><div class="s">${d.starts} starts · ${d.avg_pts} PPG</div><div class="s">${d.unique_players} players</div>${fav ? html`<div class="s">Most: ${fav.player_name}</div>` : ""}</div>`; })}</div>`
+```
+
+## Who Leans Where?
+
+*Share of each manager's starts by conference and division. Blue = more than the league average, orange = less. The number is the share; hover for the difference.*
 
 ```{ojs}
-tu = tdata.team_usage.filter(d => d.owner === selectedOwner)
-  .sort((a, b) => b.starts - a.starts)
+heat({
+  rows: [{key: "All managers", label: "League average"}, ...td.owners.slice().sort((a, b) => (b === who) - (a === who) || a.localeCompare(b)).map(o => ({key: o, label: o === who ? "▶ " + o : o}))],
+  cols: ["AFC", "NFC", ...divs].map(c => ({key: c, label: c.length === 3 ? c : html`<div>${c.slice(0, 3)}</div><div>${c.slice(4)}</div>`})), corner: "Manager", dense: true,
+  get: (o, c) => { const r = td.usage.filter(d => d.owner === o), f = d => c.length === 3 ? d.team_conf === c : d.team_division === c, s = share(r, f), l = share(lg, f);
+    return {v: o === "All managers" ? 0 : s - l, l: pc(s), t: `${o}: ${pc(s, 1)} from the ${c} (league ${pc(l, 1)}, ${sgn(100 * (s - l))} points)`}; },
+  color: diverge(0.07)
+})
+```
+
+### Division Lean
+
+```{ojs}
+Plot.plot({
+  width: W, height: 330, marginLeft: 85, marginBottom: 40,
+  x: {label: "Share of starts (%) →", grid: true}, y: {label: null, domain: divs},
+  marks: [
+    Plot.barX(divs, {y: d => d, x: d => 100 * share(tu, t => t.team_division === d), fill: d => d.startsWith("AFC") ? "#257de0" : "#ec4647", insetTop: 3, insetBottom: 3, tip: true, title: d => `${d}: ${pc(share(tu, t => t.team_division === d), 1)} of starts\nLeague: ${pc(share(lg, t => t.team_division === d), 1)}`}),
+    all ? null : Plot.tickX(divs, {y: d => d, x: d => 100 * share(lg, t => t.team_division === d), stroke: "#111", strokeWidth: 3}),
+    Plot.ruleX([0])
+  ]
+})
 ```
 
 ```{ojs}
-{
-  const top15 = tu.slice(0, 15);
-  const cards = top15.map(d => {
-    const logoUrl = d.team_logo_espn || "https://via.placeholder.com/60?text=" + d.team;
-    const bgColor = d.team_color || "#333";
-    return `
-      <div style="display:inline-block; width:130px; text-align:center; margin:6px; padding:8px; border-radius:8px; border:2px solid ${bgColor};">
-        <img src="${logoUrl}" width="60" height="60" style="object-fit:contain;" onerror="this.src='https://via.placeholder.com/60?text=${d.team}'">
-        <div style="font-weight:bold; margin-top:4px;">${d.team}</div>
-        <div style="font-size:0.8em; color:#666;">${d.team_name || ''}</div>
-        <div style="font-size:0.85em;">${d.starts} starts</div>
-        <div style="font-size:0.85em;">${d.avg_pts} ppg</div>
-        <div style="font-size:0.8em; color:#888;">${d.unique_players} players</div>
-      </div>
-    `;
-  });
-  return html`<div style="display:flex; flex-wrap:wrap; justify-content:center;">${cards.join("")}</div>`;
-}
+legendRow([["#257de0", "AFC"], ["#ec4647", "NFC"], ...(all ? [] : [["#111", "Black line = league average"]])])
 ```
 
-## Points Production by NFL Team
+## Favorite and Least Favorite Teams vs the League
+
+*Which NFL teams does each manager use much more, or less, than everyone else?*
 
 ```{ojs}
-{
-  const top20 = tu.slice(0, 20);
-  return Plot.plot({
-    width: 800,
-    height: 500,
-    marginLeft: 50,
-    x: {label: "Total Points Produced"},
-    y: {label: ""},
-    marks: [
-      Plot.barX(top20, {
-        y: "team",
-        x: "total_pts",
-        fill: d => d.team_color || "#4682b4",
-        sort: {y: "-x"},
-        tip: true,
-        title: d => d.team + " (" + (d.team_name || "") + ") - " + d.starts + " starts - " + d.total_pts + " total pts - " + d.avg_pts + " ppg - " + d.unique_players + " players"
-      })
-    ]
-  });
-}
+tbl((all ? td.owners : [who]).flatMap(o => {
+  const r = td.usage.filter(d => d.owner === o);
+  const x = lg.map(t => ({t, s: share(r, d => d.team === t.team), l: share(lg, d => d.team === t.team), n: r.find(d => d.team === t.team)?.starts || 0})).map(d => ({...d, diff: 100 * (d.s - d.l)})).sort((a, b) => b.diff - a.diff);
+  return (all ? [x[0], x[x.length - 1]] : [...x.slice(0, 5), ...x.slice(-5)]).map(d => ({Manager: o, "NFL Team": d.t.team_name, Lean: d.diff > 0 ? "Favorite" : "Avoids", Starts: d.n, "Their Share": 100 * d.s, "League Share": 100 * d.l, Difference: d.diff}));
+}), {rows: 24, format: {"Their Share": d => fx(d) + "%", "League Share": d => fx(d) + "%", Difference: d => sgn(d) + " pts"}})
+```
+
+## Points by NFL Team
+
+```{ojs}
+Plot.plot({
+  width: W, height: 30 + 19 * Math.min(tu.length, 32), marginLeft: 50, marginBottom: 40,
+  x: {label: "Total points produced →", grid: true}, y: {label: null},
+  marks: [
+    Plot.barX(tu, {y: "team", x: "total_pts", fill: d => d.team_color || "#4682b4", sort: {y: "-x"}, insetTop: 1, insetBottom: 1, tip: true,
+      title: d => `${d.team_name}\n${d.total_pts.toLocaleString()} points in ${d.starts} starts\n${d.avg_pts} per start, ${d.unique_players} players`}),
+    Plot.ruleX([0])
+  ]
+})
 ```
 
 ## Efficiency by NFL Team
 
-*Average points per start — which teams produced best per-start value?*
+*Which NFL teams give the best return per start? At least 10 starts.*
 
 ```{ojs}
 {
-  const minStarts = tu.filter(d => d.starts >= 10);
+  const r = tu.filter(d => d.starts >= 10);
   return Plot.plot({
-    width: 800,
-    height: 400,
-    x: {label: "Starts"},
-    y: {label: "Avg Points Per Start", grid: true},
+    width: W, height: 420, marginLeft: 45, marginBottom: 45,
+    x: {label: "Starts →", grid: true, nice: true}, y: {label: "↑ Average points per start", grid: true, nice: true},
     marks: [
-      Plot.dot(minStarts, {
-        x: "starts", y: "avg_pts",
-        fill: d => d.team_color || "#4682b4",
-        r: d => Math.sqrt(d.total_pts) / 3,
-        stroke: "#333",
-        strokeWidth: 0.5,
-        tip: true,
-        title: d => d.team + " - " + d.starts + " starts - " + d.avg_pts + " ppg - " + d.unique_players + " unique players"
-      }),
-      Plot.text(minStarts, {
-        x: "starts", y: "avg_pts", text: "team",
-        fontSize: 10, dy: -12
-      })
+      Plot.ruleY([sum(r, d => d.total_pts) / sum(r, d => d.starts)], {stroke: "#888", strokeDasharray: "4,3"}),
+      Plot.image(r, {x: "starts", y: "avg_pts", src: "team_logo_espn", width: 26, height: 26}),
+      Plot.tip(r, Plot.pointer({x: "starts", y: "avg_pts", title: d => `${d.team_name}\n${d.starts} starts, ${d.avg_pts} PPG`}))
     ]
   });
 }
 ```
 
-## Conference Leanings
+## Full Table
 
 ```{ojs}
-cl = tdata.conf_leanings ? tdata.conf_leanings.filter(d => d.owner === selectedOwner) : []
-```
-
-```{ojs}
-{
-  if (cl.length === 0) return html`<p>No conference data available.</p>`;
-  return Plot.plot({
-    width: 400,
-    height: 200,
-    x: {label: ""},
-    y: {label: "% of Starts", grid: true},
-    marks: [
-      Plot.barY(cl, {
-        x: "team_conf", y: "pct",
-        fill: d => d.team_conf === "AFC" ? "#013369" : "#D50A0A",
-        tip: true,
-        title: d => d.team_conf + ": " + d.starts + " starts (" + d.pct + "%)"
-      })
-    ]
-  });
-}
-```
-
-## Division Breakdown
-
-```{ojs}
-dl = tdata.div_leanings ? tdata.div_leanings.filter(d => d.owner === selectedOwner)
-  .sort((a, b) => b.starts - a.starts) : []
-```
-
-```{ojs}
-{
-  if (dl.length === 0) return html`<p>No division data available.</p>`;
-  return Plot.plot({
-    width: 700,
-    height: 350,
-    marginLeft: 120,
-    x: {label: "% of Starts"},
-    marks: [
-      Plot.barX(dl, {
-        y: "team_division", x: "pct",
-        fill: d => d.team_division.includes("AFC") ? "#013369" : "#D50A0A",
-        sort: {y: "-x"},
-        tip: true,
-        title: d => d.team_division + ": " + d.starts + " starts (" + d.pct + "%)"
-      })
-    ]
-  });
-}
-```
-
-## Team Diversity Index
-
-*How many unique NFL teams has each manager started players from?*
-
-```{ojs}
-td = tdata.team_diversity.sort((a, b) => b.unique_teams - a.unique_teams)
-```
-
-```{ojs}
-{
-  return Plot.plot({
-    width: 700,
-    height: 350,
-    marginLeft: 130,
-    x: {label: "Unique NFL Teams"},
-    marks: [
-      Plot.barX(td, {
-        y: "owner", x: "unique_teams",
-        fill: "#4682b4",
-        sort: {y: "-x"},
-        tip: true,
-        title: d => d.owner + ": " + d.unique_teams + " teams from " + d.total_starts + " total starts"
-      })
-    ]
-  });
-}
-```
-
-## Full Team Usage Table
-
-```{ojs}
-Inputs.table(tu.map(d => ({
-  Team: d.team,
-  Name: d.team_name || "",
-  Conf: d.team_conf || "",
-  Div: d.team_division || "",
-  Starts: d.starts,
-  "Avg Pts": d.avg_pts,
-  "Total Pts": d.total_pts,
-  Players: d.unique_players
-})), {
-  rows: 20,
-  sort: "Starts",
-  reverse: true
-})
+tbl(tu.map(d => ({Team: d.team_name, Division: d.team_division, Starts: d.starts, "Avg Pts": d.avg_pts, "Total Pts": d.total_pts, Players: d.unique_players})), {rows: 32, maxHeight: 560, format: {"Avg Pts": d => fx(d), "Total Pts": d => fx(d)}})
 ```

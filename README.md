@@ -1,4 +1,4 @@
-# 12 Pimps No Hoes — Fantasy Football League Archive
+# 12PNH — Fantasy Football League Archive
 
 Interactive league history site built with [Quarto](https://quarto.org/) and R.
 
@@ -35,6 +35,17 @@ source("R/update_data.R")
 
 # Rebuild site
 # (run `quarto render` in terminal)
+```
+
+### Preview locally
+
+Pages need fresh NFL data, so run these from the project folder first (no ESPN login needed):
+
+```bash
+git pull
+Rscript R/nflverse_data.R
+Rscript R/game_flow.R
+quarto render
 ```
 
 ## Deploy to GitHub Pages

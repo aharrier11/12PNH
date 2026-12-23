@@ -90,6 +90,19 @@ fresh <- list(
   draft             = pull("draft",   ff_draft(conn)),
   starter_positions = pull("starter_positions", ff_starter_positions(conn))
 )
+# Matchups still to play, plus this week's lineups with ESPN projections. These
+# feed the playoff odds on the Current Season page; the page works without them.
+upcoming <- list(
+  season = season,
+  schedule = filter(fresh$schedule, !week %in% finished_weeks) %>%
+    select(season, week, franchise_id, opponent_id),
+  lineups = pull("upcoming lineups", {
+    x <- ff_starters(conn, weeks = max(finished_weeks) + 1)
+    if (is.null(x)) NULL else select(x, week, franchise_id, lineup_slot, projected_score,
+                                     player_id, player_name, pos, team)
+  })
+)
+
 fresh$schedule <- filter(fresh$schedule, week %in% finished_weeks)
 fresh$starters <- filter(fresh$starters, week %in% finished_weeks)
 
@@ -107,6 +120,7 @@ for (field in names(fresh)) {
       bind_rows(fresh[[field]])
   }
 }
+archive$upcoming <- upcoming
 if (!is.null(league_info)) {
   archive$league_info[[as.character(season)]] <- league_info
 }
