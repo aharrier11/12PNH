@@ -87,14 +87,14 @@ viewof ohForm = Inputs.form({
 {
   const r = cd.odds.filter(d => ohForm.what === "title" || d.week <= M.reg_end), last = d3.max(r, d => d.week);
   if (!r.length) return html`<p>Odds start after week 3.</p>`;
-  return Plot.plot({
+  return fast({
     width: W, height: 400, marginLeft: 50, marginBottom: 45, marginRight: 120,
     x: {label: "After week", ticks: d3.range(3, last + 1), tickFormat: "d"}, y: {label: "↑ Chance (%)", grid: true},
     marks: [
       Plot.ruleY([0]),
       Plot.line(r, {x: "week", y: d => 100 * d[ohForm.what], z: "owner", stroke: d => d.owner === ohForm.who ? ACC : "#b4bac2", strokeWidth: d => d.owner === ohForm.who ? 3.5 : 1.5}),
       Plot.text(r.filter(d => d.week === last && d.owner === ohForm.who), {x: "week", y: d => 100 * d[ohForm.what], text: "owner", dx: 8, textAnchor: "start", fontWeight: 700, fill: "#222"}),
-      Plot.tip(r, Plot.pointer({x: "week", y: d => 100 * d[ohForm.what], title: d => `${d.owner}, after week ${d.week}\nPlayoffs: ${pc(d.playoffs)}\nTitle: ${pc(d.title, 1)}`}))
+      hov(r, {x: "week", y: d => 100 * d[ohForm.what], title: d => `${d.owner}, after week ${d.week}\nPlayoffs: ${pc(d.playoffs)}\nTitle: ${pc(d.title, 1)}`})
     ]
   });
 }
@@ -243,14 +243,14 @@ viewof bcsHi = pick(["None", ...cd.owners.slice().sort()], {label: "Highlight"})
 ```
 
 ```{ojs}
-Plot.plot({
+fast({
   width: W, height: 400, marginLeft: 35, marginRight: 125, marginBottom: 45,
   x: {label: "Week", ticks: d3.range(1, M.reg_end + 1), tickFormat: "d"}, y: {label: "↑ BCS rank", reverse: true, domain: [1, 12], ticks: 12},
   marks: [
     Plot.line(cd.bcs, {x: "week", y: "rank", z: "owner", curve: "bump-x", stroke: d => d.owner === bcsHi ? ACC : "#b4bac2", strokeWidth: d => d.owner === bcsHi ? 4 : 1.8}),
     Plot.dot(cd.bcs, {x: "week", y: "rank", r: 3, fill: d => d.owner === bcsHi ? ACC : "#8a9099"}),
     Plot.text(cd.bcs, Plot.selectLast({x: "week", y: "rank", z: "owner", text: "owner", dx: 10, textAnchor: "start", fontWeight: 600})),
-    Plot.tip(cd.bcs, Plot.pointer({x: "week", y: "rank", title: d => `${d.owner}: #${d.rank} after week ${d.week}\nBCS ${d.bcs.toFixed(3)}`}))
+    hov(cd.bcs, {x: "week", y: "rank", title: d => `${d.owner}: #${d.rank} after week ${d.week}\nBCS ${d.bcs.toFixed(3)}`})
   ]
 })
 ```
@@ -289,7 +289,7 @@ viewof fg = Inputs.select(flowGames, {label: "Game", format: d => `Wk ${d.g.week
   let x = 0, last = fg.v[0].t; const pts = fg.v.map(d => { x += Math.min(d.t - last, 1800); last = d.t; return {...d, x, when: new Date(d.t * 1000)}; });
   const fmt = new Intl.DateTimeFormat("en-US", {weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago"});
   const days = pts.filter((d, i) => i === 0 || d.t - pts[i - 1].t > 1800 * 4);
-  return Plot.plot({
+  return fast({
     width: W, height: 340, marginLeft: 50, marginBottom: 30, x: {axis: null}, y: {label: `↑ ${first(fg.g.a)} ahead   |   ${first(fg.g.b)} ahead ↓`, grid: true, tickFormat: d => Math.abs(d)},
     marks: [
       Plot.areaY(pts, {x: "x", y1: 0, y2: d => Math.max(0, d.margin), fill: ACC, fillOpacity: 0.18, curve: "step-after"}),
@@ -298,7 +298,7 @@ viewof fg = Inputs.select(flowGames, {label: "Game", format: d => `Wk ${d.g.week
       Plot.ruleY([0], {stroke: "#333"}),
       Plot.ruleX(days.slice(1), {x: "x", stroke: "#ccc", strokeDasharray: "3,3"}),
       Plot.text(days, {x: "x", text: d => fmt.format(d.when).replace(/:\d\d/, ""), frameAnchor: "bottom", dy: 14, textAnchor: "start", fontSize: 10, fill: "#666"}),
-      Plot.tip(pts, Plot.pointerX({x: "x", y: "margin", title: d => `${fmt.format(d.when)} CT\n${d.margin === 0 ? "Tied" : first(d.margin > 0 ? fg.g.a : fg.g.b) + " by " + fx(Math.abs(d.margin))}`}))
+      hov(pts, {xOnly: true, x: "x", y: "margin", title: d => `${fmt.format(d.when)} CT\n${d.margin === 0 ? "Tied" : first(d.margin > 0 ? fg.g.a : fg.g.b) + " by " + fx(Math.abs(d.margin))}`})
     ]
   });
 }
@@ -386,7 +386,7 @@ tbl(cd.bench.slice().sort((a, b) => b.eff - a.eff).map(d => ({Manager: d.owner, 
 *Swap up to two of your picks for someone who was still on the board, then replay the regular season.*
 
 ```{ojs}
-viewof wiWho = pick(cd.table.map(d => d.owner).sort(), {label: "Manager", value: "Drew Harry"})
+viewof wiWho = pick(cd.table.map(d => d.owner).sort(), {label: "Manager", value: "Drew"})
 ```
 
 ```{ojs}

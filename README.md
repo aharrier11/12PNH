@@ -48,6 +48,13 @@ Rscript R/game_flow.R
 quarto render
 ```
 
+### Handy links and files
+
+- Manager display names: `R/names.R`
+- Skip the popup on your device: open the site once with `?drew=1` (undo with `?drew=0`)
+- Preview the popup: `scatter.html?toll=test`
+- League backup: `archive/` (see `archive/README.txt`)
+
 ## Deploy to GitHub Pages
 
 1. Create a new GitHub repo

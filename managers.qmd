@@ -60,7 +60,7 @@ write_json(mgr_data, "managers_data.json", auto_unbox = TRUE)
 ```{ojs}
 //| panel: input
 data = FileAttachment("managers_data.json").json()
-viewof selectedOwner = Inputs.select(data.owners, {label: "Select Manager", value: "Alex Hanson"})
+viewof selectedOwner = Inputs.select(data.owners, {label: "Select Manager", value: "AL"})
 ```
 
 ```{ojs}

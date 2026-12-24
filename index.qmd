@@ -241,14 +241,14 @@ viewof hi = pick(["None", ...hdata.owners], {label: "Highlight"})
 ```
 
 ```{ojs}
-seasonDots = ({rows, y, line, label, tip}) => Plot.plot({
+seasonDots = ({rows, y, line, label, tip}) => fast({
   width: W, height: 400, marginLeft: 50, marginBottom: 40,
   x: {type: "point", label: "Season", tickFormat: d => W < 600 ? "'" + String(d).slice(2) : String(d)}, y: {label, grid: true},
   marks: [
     ...line,
     Plot.dot(rows, {x: "season", y, r: 4.5, fill: d => d.owner === hi ? ACC : hi === "None" ? "#7f8791" : GRAY, fillOpacity: 0.8, stroke: "white", strokeWidth: 0.7}),
     Plot.dot(rows.filter(d => d.owner === hi), {x: "season", y, r: 7, fill: ACC, stroke: "white"}),
-    Plot.tip(rows, Plot.pointer({x: "season", y, title: tip}))
+    hov(rows, {x: "season", y, title: tip})
   ]
 })
 seasonDots({

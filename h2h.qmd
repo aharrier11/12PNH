@@ -23,12 +23,12 @@ ojs_define(game_log_js = game_log)
 ::: {.grid-2}
 ```{ojs}
 //| panel: input
-viewof manager1 = Inputs.select(owners_js, {label: "Manager 1", value: "Alex Hanson"})
+viewof manager1 = Inputs.select(owners_js, {label: "Manager 1", value: "AL"})
 ```
 
 ```{ojs}
 //| panel: input
-viewof manager2 = Inputs.select(owners_js, {label: "Manager 2", value: "Mitch D"})
+viewof manager2 = Inputs.select(owners_js, {label: "Manager 2", value: "MitchD"})
 ```
 :::
 

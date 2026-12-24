@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  render: ["*.qmd"]
+  resources: ["headshots/*"]
 
 website:
   title: "12PNH"
@@ -34,6 +36,7 @@ format:
     theme:
       light: cosmo
     css: styles.css
+    include-after-body: _extras.html
     toc: true
     toc-depth: 3
     page-layout: full

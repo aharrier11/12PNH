@@ -25,6 +25,84 @@ face = (src, size = 34) => {
   im.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;object-position:top;background:#eef0f3;flex:none;vertical-align:middle;margin:0`;
   return im;
 }
+// Hover notes in their own layer. The chart is drawn once and never touched again while
+// the cursor moves, which is what keeps the picture-heavy ones quick.
+// Usage: fast({..., marks: [..., hov(rows, {x, y, title})]})
+hov = (rows, o) => Object.assign(() => null, {hov: {rows, ...o}})
+// Faces, painted on one canvas. Each photo is shrunk once and reused.
+pics = (rows, o) => Object.assign(() => null, {pics: {rows, ...o}})
+photoCache = new Map()
+photo = src => {
+  if (!photoCache.has(src)) photoCache.set(src, new Promise((ok, no) => {
+    const im = new Image(); im.onerror = no;
+    im.onload = () => { const s = Math.min(im.naturalWidth, im.naturalHeight); createImageBitmap(im, (im.naturalWidth - s) / 2, 0, s, s, {resizeWidth: 64, resizeHeight: 64, resizeQuality: "medium"}).then(ok, () => ok(im)); };
+    im.src = src;
+  }));
+  return photoCache.get(src);
+}
+// One hover note for the whole page, last in the document so nothing sits above it
+note = {
+  document.querySelectorAll(".fast-ring, .fast-tip").forEach(n => n.remove());
+  const ring = document.createElement("div"), tip = document.createElement("div");
+  ring.className = "fast-ring"; tip.className = "fast-tip"; document.body.append(ring, tip);
+  const hide = () => { ring.style.display = tip.style.display = "none"; };
+  hide(); window.addEventListener("scroll", hide, {passive: true});
+  return {ring, tip, hide};
+}
+fast = opts => {
+  const chart = Plot.plot(opts), svg = chart.tagName === "svg" ? chart : chart.querySelector("svg");
+  const box = document.createElement("div"), {ring, tip} = note;
+  box.className = "fast-chart"; box.append(chart);
+  svg.style.pointerEvents = "none";   // the box catches the cursor, so the browser skips testing every shape
+  const at = (s, v) => s.apply(v) + (s.bandwidth && s.type === "band" ? s.bandwidth / 2 : 0), get = (f, d) => typeof f === "function" ? f(d) : d[f];
+  const sx = chart.scale("x"), sy = chart.scale("y"), pts = [];
+  opts.marks.flat().filter(m => m && m.hov).forEach(({hov: h}) => h.rows.forEach(d => {
+    const px = at(sx, get(h.x, d)), py = at(sy, get(h.y, d));
+    if (isFinite(px) && isFinite(py)) pts.push({px, py, d, h});
+  }));
+  const faces = opts.marks.flat().filter(m => m && m.pics);
+  if (faces.length) {
+    const vb = svg.viewBox.baseVal, cv = document.createElement("canvas"), g = cv.getContext("2d");
+    cv.width = vb.width * 2; cv.height = vb.height * 2; cv.className = "fast-pics"; g.scale(2, 2); chart.after(cv);
+    const all = faces.flatMap(({pics: h}) => h.rows.map(d => ({d, h, x: at(sx, get(h.x, d)), y: at(sy, get(h.y, d))}))), ready = new Map();
+    const paint = () => { g.clearRect(0, 0, vb.width, vb.height); all.forEach(({d, h, x, y}) => {
+      const r = h.r ?? 14, im = ready.get(get(h.src, d));
+      g.beginPath(); g.arc(x, y, r + 1.5, 0, 7); g.fillStyle = "#f2f4f6"; g.fill();
+      if (im) { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.clip(); g.drawImage(im, x - r, y - r, 2 * r, 2 * r); g.restore(); }
+      g.lineWidth = 2; g.strokeStyle = get(h.stroke, d); g.beginPath(); g.arc(x, y, r + 1, 0, 7); g.stroke();
+    }); };
+    let due = 0; const later = () => { if (!due) due = setTimeout(() => { due = 0; paint(); }, 60); };
+    paint(); new Set(all.map(p => get(p.h.src, p.d)).filter(s => s)).forEach(s => photo(s).then(b => { ready.set(s, b); later(); }, () => {}));
+  }
+  let frame = 0, ev = null, shown = null;
+  const hide = () => { shown = null; note.hide(); };
+  const draw = () => {
+    frame = 0; if (!ev) return hide();
+    const r = svg.getBoundingClientRect(), k = r.width / svg.viewBox.baseVal.width, mx = (ev.clientX - r.left) / k, my = (ev.clientY - r.top) / k;
+    let best = null, bd = Infinity;
+    for (const p of pts) { const dx = p.px - mx, dy = p.h.xOnly ? 0 : p.py - my, q = dx * dx + dy * dy; if (q < bd) { bd = q; best = p; } }
+    if (!best || (!best.h.xOnly && bd > (best.h.maxRadius ?? 40) ** 2)) return hide();
+    if (best !== shown || tip.style.display === "none") {
+      shown = best; const [head, ...more] = String(best.h.title(best.d)).split("\n");
+      tip.replaceChildren(Object.assign(document.createElement("strong"), {textContent: head}), ...more.filter(t => t).map(t => Object.assign(document.createElement("div"), {textContent: t})));
+      ring.style.display = tip.style.display = "block";
+      const x = r.left + best.px * k, y = r.top + best.py * k, w = tip.offsetWidth, t = tip.offsetHeight;
+      ring.style.transform = `translate(${x}px,${y}px)`;
+      tip.style.transform = `translate(${Math.max(4, Math.min(x - w / 2, document.documentElement.clientWidth - w - 4))}px,${y - t - 20 > 0 ? y - t - 20 : y + 22}px)`;
+    }
+  };
+  const move = e => { ev = e; if (!frame) frame = requestAnimationFrame(draw); };
+  box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
+  box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { ev = null; hide(); } });
+  return box;
+}
+// A slider that waits until you pause before redrawing
+slider = (range, o) => {
+  const form = Inputs.range(range, o), w = document.createElement("div"); let t;
+  w.append(form); w.value = form.value;
+  form.addEventListener("input", e => { e.stopPropagation(); clearTimeout(t); t = setTimeout(() => { w.value = form.value; w.dispatchEvent(new Event("input", {bubbles: true})); }, 160); });
+  return w;
+}
 // Grid of shaded cells: rows x columns with a value, label and hover note
 heat = ({rows, cols, get, color, corner = "", wide = 130, dense = false}) => html`<div style="overflow-x:auto"><table class="heat ${dense ? "dense" : ""}"><thead><tr><th style="min-width:${wide}px">${corner}</th>${cols.map(c => html`<th>${c.label ?? c}</th>`)}</tr></thead><tbody>${rows.map(r => html`<tr><th style="text-align:left">${r.label ?? r}</th>${cols.map(c => { const g = get(r.key ?? r, c.key ?? c); return g == null ? html`<td class="none">–</td>` : html`<td style="background:${color(g.v)}" title="${g.t || ""}">${g.l}</td>`; })}</tr>`)}</tbody></table></div>`
 // Blue = good, orange = bad, white = neutral. Light tints, so dark text stays readable.

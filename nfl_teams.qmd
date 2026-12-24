@@ -107,13 +107,13 @@ Plot.plot({
 ```{ojs}
 {
   const r = tu.filter(d => d.starts >= 10);
-  return Plot.plot({
+  return fast({
     width: W, height: 420, marginLeft: 45, marginBottom: 45,
     x: {label: "Starts →", grid: true, nice: true}, y: {label: "↑ Average points per start", grid: true, nice: true},
     marks: [
       Plot.ruleY([sum(r, d => d.total_pts) / sum(r, d => d.starts)], {stroke: "#888", strokeDasharray: "4,3"}),
       Plot.image(r, {x: "starts", y: "avg_pts", src: "team_logo_espn", width: 26, height: 26}),
-      Plot.tip(r, Plot.pointer({x: "starts", y: "avg_pts", title: d => `${d.team_name}\n${d.starts} starts, ${d.avg_pts} PPG`}))
+      hov(r, {x: "starts", y: "avg_pts", title: d => `${d.team_name}\n${d.starts} starts, ${d.avg_pts} PPG`})
     ]
   });
 }

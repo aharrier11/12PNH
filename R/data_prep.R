@@ -26,12 +26,21 @@ nfl <- if (file.exists("data/nflverse_joined.rds")) {
   NULL
 }
 
+# Use the small photo copies made by R/headshots.R where we have them
+small_photo <- function(url) {
+  local <- file.path("headshots", paste0(tools::file_path_sans_ext(basename(as.character(url))), ".webp"))
+  if_else(!is.na(url) & file.exists(local), local, url)
+}
+if (!is.null(nfl)) {
+  nfl$player_ids$headshot_url  <- small_photo(nfl$player_ids$headshot_url)
+  nfl$team_info$team_logo_espn <- small_photo(nfl$team_info$team_logo_espn)
+}
+
 # ── Owner mapping ────────────────────────────────────────────────────────────
+source("R/names.R")
 owner_map <- tibble(
   franchise_id = 1:12,
-  owner = c("Alex Hanson", "Brian J", "Devon Moloney", "Andrew Sentkowski",
-            "Drew Harry", "Jordan Chart", "Tyler Merlo", "Mitch D",
-            "Jacob Sindberg", "James Merlo", "David Serkowski", "Brandon Buchman")
+  owner = manager_names   # set in R/names.R
 )
 
 owners_list <- sort(owner_map$owner)

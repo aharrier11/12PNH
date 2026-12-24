@@ -1,0 +1,125 @@
+<!-- Visitor counter and the five-minute toll booth. On every page. -->
+<div id="hits" hidden>
+  <div class="hits-line">★ You are visitor number ★</div>
+  <div class="hits-odo" role="img"></div>
+  <div class="hits-line">Best viewed in Netscape Navigator at 800×600</div>
+</div>
+
+<dialog id="toll" aria-labelledby="toll-title">
+  <div id="toll-ask">
+    <h2 id="toll-title">⏰ Your free trial has ended</h2>
+    <p>You've been on 12PNH for <strong>5 whole minutes</strong>. Servers aren't free. (They are, but still.)</p>
+    <p class="toll-price">$2.50</p>
+    <a class="toll-pay" target="_blank" rel="noopener" href="https://venmo.com/skiptomydrew?txn=pay&amount=2.50&note=12PNH%20stats%20habit">Venmo @skiptomydrew</a>
+    <button type="button" class="toll-no">No thanks, I'll earn my way out</button>
+  </div>
+  <div id="toll-quiz" hidden>
+    <h2>🏈 Prove you know ball</h2>
+    <p class="q"></p>
+    <div class="toll-bar"><span class="score"></span><span class="clock"></span></div>
+    <input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type an answer" aria-label="Type an answer">
+    <ul class="got"></ul>
+    <p class="msg" aria-live="polite"></p>
+    <button type="button" class="toll-next">Give up, new quiz</button>
+    <a class="toll-small" target="_blank" rel="noopener" href="https://venmo.com/skiptomydrew?txn=pay&amount=2.50&note=12PNH%20stats%20habit">or just Venmo @skiptomydrew $2.50</a>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const MINUTES = 5, SECONDS = 75;
+  const COUNTER = "https://abacus.jasoncameron.dev/%/aharrier11-12pnh/visits";
+  const store = (kind, k, v) => { try { const s = window[kind]; if (v === undefined) return s.getItem(k); s.setItem(k, v); } catch (e) { return null; } };
+  const url = new URLSearchParams(location.search);
+
+  // Drew's pass: open the site once with ?drew=1 on each device. ?drew=0 undoes it.
+  if (url.has("drew")) store("localStorage", "12pnh-drew", url.get("drew") === "0" ? "0" : "1");
+  const isDrew = store("localStorage", "12pnh-drew") === "1", preview = url.get("toll") === "test";
+
+  // ── Visitor counter: one hit per visit, and Drew only looks ──
+  const show = n => {
+    const box = document.getElementById("hits"), odo = box.querySelector(".hits-odo"), t = String(n).padStart(6, "0");
+    odo.replaceChildren(...[...t].map(c => Object.assign(document.createElement("span"), {textContent: c})));
+    odo.setAttribute("aria-label", "Visitor number " + n); box.hidden = false;
+  };
+  const counted = store("sessionStorage", "12pnh-hit");
+  if (counted) show(counted);
+  else fetch(COUNTER.replace("%", isDrew ? "get" : "hit")).then(r => r.ok ? r.json() : r.status === 404 ? {value: 0} : Promise.reject()).then(d => { store("sessionStorage", "12pnh-hit", d.value); show(d.value); }).catch(() => {});
+
+  // ── Quizzes: [question, how many needed, [accepted spellings, ...] per answer] ──
+  const team = (city, nick, ...more) => [nick, city, city + " " + nick, ...more];
+  const T = {
+    bills: team("Buffalo", "Bills"), fins: team("Miami", "Dolphins"), pats: team("New England", "Patriots", "Pats"), jets: ["Jets", "New York Jets", "NY Jets"],
+    ravens: team("Baltimore", "Ravens"), bengals: team("Cincinnati", "Bengals"), browns: team("Cleveland", "Browns"), steelers: team("Pittsburgh", "Steelers"),
+    texans: team("Houston", "Texans"), colts: team("Indianapolis", "Colts", "Indy"), jags: team("Jacksonville", "Jaguars", "Jags"), titans: team("Tennessee", "Titans"),
+    broncos: team("Denver", "Broncos"), chiefs: team("Kansas City", "Chiefs", "KC"), raiders: team("Las Vegas", "Raiders", "Vegas"), chargers: ["Chargers", "Los Angeles Chargers", "LA Chargers"],
+    cowboys: team("Dallas", "Cowboys"), giants: ["Giants", "New York Giants", "NY Giants"], eagles: team("Philadelphia", "Eagles", "Philly"), wash: team("Washington", "Commanders"),
+    bears: team("Chicago", "Bears"), lions: team("Detroit", "Lions"), packers: team("Green Bay", "Packers"), vikings: team("Minnesota", "Vikings", "Vikes"),
+    falcons: team("Atlanta", "Falcons"), panthers: team("Carolina", "Panthers"), saints: team("New Orleans", "Saints"), bucs: team("Tampa Bay", "Buccaneers", "Bucs"),
+    cards: team("Arizona", "Cardinals", "Cards"), rams: ["Rams", "Los Angeles Rams", "LA Rams"], niners: team("San Francisco", "49ers", "Niners", "San Fran"), hawks: team("Seattle", "Seahawks", "Hawks")
+  };
+  const who = (...names) => names.map(n => { const w = n.split(" "); return [n, w[w.length - 1]]; });
+  const Q = [
+    ["Name all 4 teams in the AFC East.", 4, [T.bills, T.fins, T.pats, T.jets]],
+    ["Name all 4 teams in the AFC North.", 4, [T.ravens, T.bengals, T.browns, T.steelers]],
+    ["Name all 4 teams in the AFC South.", 4, [T.texans, T.colts, T.jags, T.titans]],
+    ["Name all 4 teams in the AFC West.", 4, [T.broncos, T.chiefs, T.raiders, T.chargers]],
+    ["Name all 4 teams in the NFC East.", 4, [T.cowboys, T.giants, T.eagles, T.wash]],
+    ["Name all 4 teams in the NFC North.", 4, [T.bears, T.lions, T.packers, T.vikings]],
+    ["Name all 4 teams in the NFC South.", 4, [T.falcons, T.panthers, T.saints, T.bucs]],
+    ["Name all 4 teams in the NFC West.", 4, [T.cards, T.rams, T.niners, T.hawks]],
+    ["Name all 5 teams named after birds.", 5, [T.eagles, T.falcons, T.ravens, T.cards, T.hawks]],
+    ["Name all 4 teams named after big cats.", 4, [T.lions, T.panthers, T.bengals, T.jags]],
+    ["Name the 3 teams based in Florida.", 3, [T.fins, T.jags, T.bucs]],
+    ["Name the 3 teams based in California.", 3, [T.rams, T.chargers, T.niners]],
+    ["Name the 2 teams Tom Brady won Super Bowls with.", 2, [T.pats, T.bucs]],
+    ["Name the 2 teams Peyton Manning won Super Bowls with.", 2, [T.colts, T.broncos]],
+    ["Name the 2 expansion teams that started play in 1995.", 2, [T.panthers, T.jags]],
+    ["Name the 4 NFL teams Brett Favre played for.", 4, [T.falcons, T.packers, T.jets, T.vikings]],
+    ["Name the 2 teams that went undefeated in the regular season in the Super Bowl era.", 2, [T.fins, T.pats]],
+    ["Name 4 of the 8 players who had a 2,000-yard rushing season through 2023.", 4, [["OJ Simpson", "O.J. Simpson", "Simpson", "OJ"], ...who("Eric Dickerson", "Barry Sanders", "Terrell Davis", "Jamal Lewis", "Chris Johnson", "Adrian Peterson", "Derrick Henry")]],
+    ["Name 3 of the 6 quarterbacks taken in the first round of the 1983 draft.", 3, who("John Elway", "Todd Blackledge", "Jim Kelly", "Tony Eason", "Ken O'Brien", "Dan Marino")],
+    ["Name the 3 quarterbacks who started a Super Bowl win for Washington.", 3, who("Joe Theismann", "Doug Williams", "Mark Rypien")],
+    ["Name 4 of the 8 original AFL teams of 1960, by the name they use today.", 4, [T.bills, T.pats, T.titans, T.chiefs, T.broncos, T.chargers, T.raiders, T.jets]]
+  ];
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  const box = document.getElementById("toll"), $ = s => box.querySelector(s), input = $("input");
+  let quiz = null, found, left, timer, tries = 0, lastQ = -1;
+  const deal = () => {
+    clearInterval(timer);
+    // After three misses, only the short ones
+    const pool = Q.map((q, i) => i).filter(i => i !== lastQ && (tries < 3 || Q[i][1] <= 3));
+    lastQ = pool[Math.floor(Math.random() * pool.length)]; quiz = Q[lastQ]; found = new Set(); left = SECONDS;
+    $(".q").textContent = quiz[0]; $(".got").replaceChildren(); input.value = ""; input.disabled = false; tick();
+    timer = setInterval(() => { left--; tick(); if (left <= 0) miss("Time! Here comes another one."); }, 1000); input.focus();
+  };
+  const tick = () => { $(".score").textContent = `${found.size} of ${quiz[1]}`; $(".clock").textContent = `${Math.floor(Math.max(left, 0) / 60)}:${String(Math.max(left, 0) % 60).padStart(2, "0")}`; };
+  const miss = msg => { tries++; deal(); $(".msg").textContent = msg; };
+  const win = () => { clearInterval(timer); input.disabled = true; $(".msg").textContent = "Correct! You're free to go. For now."; $(".toll-next").hidden = true; store("sessionStorage", "12pnh-toll", "done"); setTimeout(() => box.close(), 1800); };
+  input.addEventListener("input", () => {
+    const v = norm(input.value); if (!v || !quiz) return;
+    const i = quiz[2].findIndex((a, k) => !found.has(k) && a.some(s => norm(s) === v));
+    // Typing "Buffalo Bills" scores at "Buffalo", so quietly clear the "Bills" that follows
+    if (i < 0) { if (quiz[2].some((a, k) => found.has(k) && a.some(s => norm(s) === v))) input.value = ""; return; }
+    found.add(i); input.value = ""; $(".msg").textContent = ""; $(".got").append(Object.assign(document.createElement("li"), {textContent: quiz[2][i][0]})); tick();
+    if (found.size >= quiz[1]) win();
+  });
+  $(".toll-no").addEventListener("click", () => { $("#toll-ask").hidden = true; $("#toll-quiz").hidden = false; deal(); });
+  $(".toll-next").addEventListener("click", () => miss("Try this one."));
+  box.addEventListener("cancel", e => e.preventDefault());                       // Esc doesn't get you out
+  box.addEventListener("keydown", e => { if (e.key === "Escape") e.preventDefault(); });
+  const open = () => { if (!box.open) { $(".toll-next").hidden = false; box.showModal(); } };
+
+  // ── The clock: counts time actually looking at the site, across all pages ──
+  if (preview) return open();
+  if (isDrew || store("sessionStorage", "12pnh-toll") === "done") return;
+  let spent = Number(store("sessionStorage", "12pnh-time")) || 0;
+  if (spent >= MINUTES * 60) return open();
+  const clock = setInterval(() => {
+    if (document.visibilityState !== "visible") return;
+    store("sessionStorage", "12pnh-time", ++spent);
+    if (spent >= MINUTES * 60) { clearInterval(clock); open(); }
+  }, 1000);
+})();
+</script>

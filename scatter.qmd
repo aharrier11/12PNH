@@ -103,7 +103,7 @@ viewof ou = Inputs.form({
 {
   const col = {gold: "#FFD700", green: "#28a745", red: "#dc3545", gray: "#999"}, y = ou.m === "Median" ? "avg_vs_median" : "avg_vs_mean";
   const on = d => ou.o === "All Managers" || d.owner === ou.o, z = d => (on(d) ? 10 : 0) + ({gold: 3, red: 2, green: 1})[d.point_color] || 0, rows = sdata.scatter.slice().sort((a, b) => z(a) - z(b));
-  return Plot.plot({
+  return fast({
     width: W, height: 520, marginLeft: 50, marginBottom: 45, r: {type: "identity"},
     x: {type: "point", label: "Season", tickFormat: d => W < 600 ? "'" + String(d).slice(2) : String(d)},
     y: {label: `↑ Avg points per week vs ${ou.m.toLowerCase()}`, grid: true, nice: true},
@@ -111,7 +111,7 @@ viewof ou = Inputs.form({
       Plot.ruleY([0], {stroke: "#333", strokeWidth: 1.5}),
       Plot.dot(rows, {x: "season", y, fill: d => col[d.point_color], fillOpacity: d => on(d) ? 1 : 0.15, stroke: d => d.point_color === "gold" ? "#8a6500" : "#555", strokeOpacity: d => on(d) ? 1 : 0.15, strokeWidth: d => d.point_color === "gold" ? 2 : 0.5, r: d => d.point_color === "gold" ? 8 : d.point_color === "red" ? 7 : 5}),
       Plot.text(rows.filter(d => on(d) && (d.is_champion || d.is_sacko)), {x: "season", y, text: d => first(d.owner), fontSize: 9, dy: -13, stroke: "white", strokeWidth: 3, fill: "#222"}),
-      Plot.tip(rows.filter(on), Plot.pointer({x: "season", y, title: d => `${d.owner} ${d.season}: ${d.point_label}\n${d.team_name || ""}\n${sgn(d.avg_vs_median, 2)} vs median, ${sgn(d.avg_vs_mean, 2)} vs mean${d.league_rank ? "\nFinished #" + d.league_rank : ""}`}))
+      hov(rows.filter(on), {x: "season", y, title: d => `${d.owner} ${d.season}: ${d.point_label}\n${d.team_name || ""}\n${sgn(d.avg_vs_median, 2)} vs median, ${sgn(d.avg_vs_mean, 2)} vs mean${d.league_rank ? "\nFinished #" + d.league_rank : ""}`})
     ]
   });
 }

@@ -72,14 +72,14 @@ posLegend(q.pos === "All" ? posList : [q.pos])
 {
   const mx = Math.max(24, d3.max(sel, d => d.dr) + 2), cap = Math.max(mx, 90), many = sel.length > 250;
   const rows = sel.map(d => ({...d, y: Math.min(d.fr, cap)}));
-  return Plot.plot({
+  return fast({
     width: W, height: 520, marginLeft: 50, marginBottom: 45,
     x: {label: "Draft rank at position →", domain: [0, mx], grid: true}, y: {label: "↑ Final rank at position (1 is best)", domain: [cap, 0], grid: true},
     marks: [
       Plot.line([[0, 0], [mx, mx]], {stroke: "#888", strokeDasharray: "5,3"}),
       Plot.dot(rows, {x: "dr", y: "y", r: many ? 3 : 5, fill: d => posColor[d.p], fillOpacity: many ? 0.45 : 0.8, stroke: many ? null : "white"}),
       many ? null : Plot.text(rows.filter(d => Math.abs(d.v) > 90).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 14), {x: "dr", y: "y", text: "n", dy: -10, fontSize: 10, fill: "#333", stroke: "white", strokeWidth: 3}),
-      Plot.tip(rows, Plot.pointer({x: "dr", y: "y", title: tipPick}))
+      hov(rows, {x: "dr", y: "y", title: tipPick})
     ]
   });
 }
@@ -94,7 +94,7 @@ posLegend(q.pos === "All" ? posList : [q.pos])
 ```{ojs}
 {
   const many = sel.length > 250, cs = dd.curves.filter(d => q.pos === "All" ? true : d.p === q.pos);
-  return Plot.plot({
+  return fast({
     width: W, height: 520, marginLeft: 50, marginBottom: 45, marginRight: 40,
     x: {label: "Overall pick →", domain: [0, 194], grid: true}, y: {label: "↑ Season points", grid: true},
     marks: [
@@ -102,7 +102,7 @@ posLegend(q.pos === "All" ? posList : [q.pos])
       Plot.line(cs, {x: "ov", y: "e", z: "p", stroke: "white", strokeWidth: 5}),
       Plot.line(cs, {x: "ov", y: "e", z: "p", stroke: d => posColor[d.p], strokeWidth: 2.5}),
       Plot.text(cs, Plot.selectLast({x: "ov", y: "e", z: "p", text: "p", dx: 14, fontWeight: 700})),
-      Plot.tip(sel, Plot.pointer({x: "ov", y: "t", title: tipPick}))
+      hov(sel, {x: "ov", y: "t", title: tipPick})
     ]
   });
 }
@@ -117,14 +117,14 @@ posLegend(core)
 ```
 
 ```{ojs}
-Plot.plot({
+fast({
   width: W, height: 400, marginLeft: 50, marginBottom: 45, marginRight: 40,
   x: {label: "Overall pick →", grid: true, domain: [1, 194]}, y: {label: "↑ Expected points above replacement", grid: true},
   marks: [
     Plot.ruleY([0], {stroke: "#333"}),
     Plot.line(dd.curves.filter(d => core.includes(d.p)), {x: "ov", y: "por", z: "p", stroke: d => posColor[d.p], strokeWidth: 2.5}),
     Plot.text(dd.curves.filter(d => core.includes(d.p)), Plot.selectLast({x: "ov", y: "por", z: "p", text: "p", dx: 14, fontWeight: 700})),
-    Plot.tip(dd.curves.filter(d => core.includes(d.p)), Plot.pointer({x: "ov", y: "por", title: d => `${d.p} at pick ${d.ov} (round ${Math.ceil(d.ov / 12)})\n${sgn(d.por, 0)} vs replacement\n${fx(d.e, 0)} expected points`}))
+    hov(dd.curves.filter(d => core.includes(d.p)), {x: "ov", y: "por", title: d => `${d.p} at pick ${d.ov} (round ${Math.ceil(d.ov / 12)})\n${sgn(d.por, 0)} vs replacement\n${fx(d.e, 0)} expected points`})
   ]
 })
 ```
@@ -214,7 +214,7 @@ tbl(dd.owners.map(o => {
 {
   const g = Array.from(d3.group(effRows, d => d.o + "|" + d.rd), ([k, v]) => ({o: v[0].o, rd: v[0].rd, v: mean(v, d => d.v), n: v.length, best: v.slice().sort((a, b) => b.v - a.v)[0]}));
   const hi = g.filter(d => d.o === eff.mgr).sort((a, b) => a.rd - b.rd), all = eff.mgr === "All managers";
-  return Plot.plot({
+  return fast({
     width: W, height: 400, marginLeft: 50, marginBottom: 45,
     x: {type: "point", label: "Draft round", domain: d3.range(1, 17)}, y: {label: "↑ Avg points vs expected per pick", grid: true},
     marks: [
@@ -222,7 +222,7 @@ tbl(dd.owners.map(o => {
       Plot.dot(g, {x: "rd", y: "v", r: 4, fill: all ? "#7f8791" : GRAY, fillOpacity: 0.8}),
       Plot.line(hi, {x: "rd", y: "v", stroke: ACC, strokeWidth: 1.5, strokeOpacity: 0.5}),
       Plot.dot(hi, {x: "rd", y: "v", r: 7, fill: ACC, stroke: "white"}),
-      Plot.tip(g, Plot.pointer({x: "rd", y: "v", title: d => `${d.o}, round ${d.rd}\n${sgn(d.v)} per pick over ${d.n} picks\nBest: ${d.best.n} ${d.best.s} (${sgn(d.best.v, 0)})`}))
+      hov(g, {x: "rd", y: "v", title: d => `${d.o}, round ${d.rd}\n${sgn(d.v)} per pick over ${d.n} picks\nBest: ${d.best.n} ${d.best.s} (${sgn(d.best.v, 0)})`})
     ]
   });
 }
@@ -237,7 +237,7 @@ tbl(dd.owners.map(o => {
 ```{ojs}
 viewof b = Inputs.form({
   pos: pick(core, {label: "Position", value: "WR"}),
-  thru: Inputs.range([1, 12], {label: "Through round", step: 1, value: 5}),
+  thru: slider([1, 12], {label: "Through round", step: 1, value: 5}),
   out: pick(["FLEX", "PPG", "wins", ...core], {label: "Outcome", format: d => ({FLEX: "Flex points per week", PPG: "Team points per game", wins: "Regular season wins"})[d] || d + " slot points per week"}),
   mgr: pick(["None", ...dd.owners], {label: "Highlight"})
 }, {template: x => html`<div style="display:flex;flex-wrap:wrap;gap:4px 24px">${Object.values(x)}</div>`})
@@ -251,7 +251,7 @@ bRows = dd.early.filter(d => d.s >= 2019 && d.p === b.pos && d.thru === b.thru)
 {
   const label = ({FLEX: "Flex points per week", PPG: "Team points per game", wins: "Regular season wins"})[b.out] || b.out + " slot points per week";
   const avg = Array.from(d3.group(bRows, d => d.n), ([n, v]) => ({n, y: mean(v, d => d[b.out]), k: v.length})).sort((a, c) => a.n - c.n);
-  return Plot.plot({
+  return fast({
     width: W, height: 420, marginLeft: 50, marginBottom: 45,
     x: {type: "point", label: `${b.pos}s drafted in rounds 1 to ${b.thru}`, domain: d3.range(0, d3.max(bRows, d => d.n) + 1)}, y: {label: "↑ " + label, grid: true},
     marks: [
@@ -259,7 +259,7 @@ bRows = dd.early.filter(d => d.s >= 2019 && d.p === b.pos && d.thru === b.thru)
       Plot.dot(bRows.filter(d => d.o === b.mgr), {x: "n", y: b.out, r: 6, fill: ACC, stroke: "white"}),
       Plot.dot(avg, {x: "n", y: "y", symbol: "diamond", r: 7, fill: "#222", stroke: "white"}),
       Plot.text(avg, {x: "n", y: "y", text: d => fx(d.y) + (d.k < 5 ? "*" : ""), dx: 28, fontWeight: 700, stroke: "white", strokeWidth: 4, fill: "#222", fontSize: 12}),
-      Plot.tip(bRows, Plot.pointer({x: "n", y: b.out, title: d => `${d.o} ${d.s}\n${d.n} ${d.p}s through round ${b.thru}\n${label}: ${d[b.out]}`}))
+      hov(bRows, {x: "n", y: b.out, title: d => `${d.o} ${d.s}\n${d.n} ${d.p}s through round ${b.thru}\n${label}: ${d[b.out]}`})
     ]
   });
 }
@@ -272,7 +272,7 @@ bRows = dd.early.filter(d => d.s >= 2019 && d.p === b.pos && d.thru === b.thru)
 *Taking one more player at a position early: what happened to every part of the lineup? Numbers are points per week (or wins) gained or lost for each extra early pick, compared with other teams in the same season, 2019 on.*
 
 ```{ojs}
-viewof ripThru = Inputs.range([2, 10], {label: "Through round", step: 1, value: 4})
+viewof ripThru = slider([2, 10], {label: "Through round", step: 1, value: 4})
 ```
 
 ```{ojs}
@@ -295,13 +295,13 @@ posLegend(core)
 ```
 
 ```{ojs}
-Plot.plot({
+fast({
   width: W, height: 360, marginLeft: 50, marginBottom: 45,
   x: {label: "Season", type: "point", tickFormat: d => "'" + String(d).slice(2)}, y: {label: "↑ First overall pick used", grid: true, reverse: true},
   marks: [
     Plot.line(dd.firsts, {x: "s", y: "ov", z: "p", stroke: d => posColor[d.p], strokeWidth: 2}),
     Plot.dot(dd.firsts, {x: "s", y: "ov", fill: d => posColor[d.p], r: 5, stroke: "white"}),
-    Plot.tip(dd.firsts, Plot.pointer({x: "s", y: "ov", title: d => `${d.s}: first ${d.p} at pick ${d.ov}\n${d.n}, by ${d.o}`}))
+    hov(dd.firsts, {x: "s", y: "ov", title: d => `${d.s}: first ${d.p} at pick ${d.ov}\n${d.n}, by ${d.o}`})
   ]
 })
 ```
@@ -331,14 +331,14 @@ tbl(runSum.map(d => ({"In the round": d.k, "Times it happened": d.n, [`${runPos}
 *All numbers are average points above replacement. "Next two after" is what you'd have gotten by waiting for the next two at the position.*
 
 ```{ojs}
-Plot.plot({
+fast({
   width: W, height: 400, marginLeft: 50, marginBottom: 45,
   r: {type: "identity"},
   x: {label: "Draft round", type: "point", domain: d3.range(1, 13)}, y: {label: `↑ ${runPos}s minus RBs/WRs, points above replacement`, grid: true},
   marks: [
     Plot.ruleY([0], {stroke: "#333"}),
     Plot.dot(dd.runs.filter(d => d.pos === runPos && d.size >= 2 && d.cost != null), {x: "round", y: d => -d.cost, r: d => 3 + d.size * 1.6, fill: d => d.cost < 0 ? ACC : "#f47230", fillOpacity: 0.7, stroke: "white"}),
-    Plot.tip(dd.runs.filter(d => d.pos === runPos && d.size >= 2 && d.cost != null), Plot.pointer({x: "round", y: d => -d.cost, title: d => `${d.season}, round ${d.round}: ${d.size} ${d.pos}s\n${d.players}\n${sgn(d.run_por, 0)} vs ${sgn(d.alt_por, 0)} for that round's RBs/WRs\nNext ${d.pos}: ${d.next_player || "none"}${d.next_round ? " (round " + d.next_round + ")" : ""}`}))
+    hov(dd.runs.filter(d => d.pos === runPos && d.size >= 2 && d.cost != null), {x: "round", y: d => -d.cost, title: d => `${d.season}, round ${d.round}: ${d.size} ${d.pos}s\n${d.players}\n${sgn(d.run_por, 0)} vs ${sgn(d.alt_por, 0)} for that round's RBs/WRs\nNext ${d.pos}: ${d.next_player || "none"}${d.next_round ? " (round " + d.next_round + ")" : ""}`})
   ]
 })
 ```

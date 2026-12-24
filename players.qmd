@@ -52,18 +52,29 @@ agg = (rows, key = d => d.pid + "|" + d.owner) => Array.from(d3.group(rows, key)
 // Scatter with pictures. The most-started players get faces; the rest are dots so it stays readable.
 faces = ({rows, back = [], x, y, xl, yl, tip, faceMax = 45, xr, yr, marks = [], height = 520}) => {
   const s = rows.slice().sort((a, b) => b.n - a.n), top = s.slice(0, faceMax), rest = s.slice(faceMax);
-  return Plot.plot({
+  return fast({
     width: W, height, marginLeft: 50, marginBottom: 45, marginTop: 25, marginRight: 25,
     x: {label: xl, grid: true, nice: true, ...xr}, y: {label: yl, grid: true, nice: true, ...yr},
     marks: [
       ...marks,
-      Plot.dot(back, {x, y, r: 2.5, fill: GRAY}),
+      (i, {x: sx, y: sy}, c, {width: w, height: h}) => dots(back.map(d => [sx(d[x]), sy(d[y])]), w, h),
       Plot.dot(rest, {x, y, r: 4.5, fill: d => posColor[d.pos], fillOpacity: 0.7}),
-      Plot.dot(top, {x, y, r: 15.5, fill: "#f2f4f6", stroke: d => posColor[d.pos], strokeWidth: 2}),
-      Plot.image(top, {x, y, src: "img", width: 28, height: 28, r: 14, preserveAspectRatio: "xMidYMin slice"}),
-      Plot.tip([...back, ...rows], Plot.pointer({x, y, title: tip, maxRadius: 30}))
+      pics(top, {x, y, src: "img", stroke: d => posColor[d.pos]}),
+      hov([...back, ...rows], {x, y, title: tip, maxRadius: 30})
     ]
   });
+}
+```
+
+```{ojs}
+//| output: false
+// Everyone else's players, painted as a single picture so the browser has far less to manage
+dots = (p, w, h) => {
+  const c = document.createElement("canvas"), g = c.getContext("2d"), im = document.createElementNS("http://www.w3.org/2000/svg", "image");
+  c.width = 2 * w; c.height = 2 * h; g.scale(2, 2); g.fillStyle = GRAY;
+  for (const [x, y] of p) { g.beginPath(); g.arc(x, y, 2.5, 0, 7); g.fill(); }
+  Object.entries({width: w, height: h, href: c.toDataURL()}).forEach(([k, v]) => im.setAttribute(k, v));
+  return im;
 }
 ```
 
@@ -110,7 +121,7 @@ tbl(data.games.filter(d => (isAll || d.owner === f.mgr) && (f.pos === "All posit
 **How it works:** for each position, take every rostered player ESPN projected for about the same score since 2018 and look at what they really did. The top quarter of those outcomes is a **boom** and the bottom quarter is a **bust**. So the bar moves with the projection: a WR projected for 10 booms at `r filter(bb_thresh, pos == "WR", use == 10)$boom_line`, but one projected for 20 needs `r filter(bb_thresh, pos == "WR", use == 20)$boom_line`. An average player lands around 25% on both.
 
 ```{ojs}
-viewof bbMin = Inputs.range([1, 60], {label: "Minimum starts", step: 1, value: isAll ? 25 : f.yr === "All seasons" ? 8 : 4})
+viewof bbMin = slider([1, 60], {label: "Minimum starts", step: 1, value: isAll ? 25 : f.yr === "All seasons" ? 8 : 4})
 ```
 
 ```{ojs}
@@ -153,7 +164,7 @@ tbl(data.lines.filter(d => d.pos === linePos).map((d, i, a) => ({
 *Top right is the dream: high scoring and steady. "Swing" is the standard deviation, the typical distance from a player's own average. The scale is flipped so steadier players sit higher.*
 
 ```{ojs}
-viewof conMin = Inputs.range([3, 60], {label: "Minimum starts", step: 1, value: isAll ? 25 : f.yr === "All seasons" ? 8 : 5})
+viewof conMin = slider([3, 60], {label: "Minimum starts", step: 1, value: isAll ? 25 : f.yr === "All seasons" ? 8 : 5})
 ```
 
 ```{ojs}
@@ -175,7 +186,7 @@ tbl(agg(view).filter(d => d.n >= conMin && d.sd != null).sort((a, b) => a.cv - b
 *Any start by a player this manager **didn't draft** that season: waivers, free agents and trades. Each mark is one player in one season.*
 
 ```{ojs}
-viewof puMin = Inputs.range([1, 12], {label: "Minimum starts", step: 1, value: isAll ? 4 : 2})
+viewof puMin = slider([1, 12], {label: "Minimum starts", step: 1, value: isAll ? 4 : 2})
 ```
 
 ```{ojs}
