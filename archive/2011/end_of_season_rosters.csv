@@ -1,0 +1,161 @@
+"manager","franchise_id","franchise_name","player_id","player_name","team","pos","status","acquisition_type","acquisition_date","season"
+"AL",1,"The  Rainmaker",11289,"Ray Rice","BAL","RB","NORMAL",,,2011
+"AL",1,"The  Rainmaker",5529,"Philip Rivers","LAC","QB","NORMAL",,,2011
+"AL",1,"The  Rainmaker",5941,"Wes Welker","NEP","WR","NORMAL",,,2011
+"AL",1,"The  Rainmaker",11329,"Mario Manningham","NYG","WR","NORMAL",,,2011
+"AL",1,"The  Rainmaker",13230,"Aaron Hernandez","NEP","TE","NORMAL",,,2011
+"AL",1,"The  Rainmaker",13982,"Julio Jones","ATL","WR","NORMAL",,,2011
+"AL",1,"The  Rainmaker",4481,"Willis McGahee","DEN","RB","NORMAL",,,2011
+"AL",1,"The  Rainmaker",1716,"David Akers","SFO","K","NORMAL",,,2011
+"AL",1,"The  Rainmaker",11237,"Matt Ryan","ATL","QB","NORMAL",,,2011
+"AL",1,"The  Rainmaker",2139,"Plaxico Burress","NYJ","WR","NORMAL",,,2011
+"AL",1,"The  Rainmaker",8544,"Darren Sproles","NOS","RB","NORMAL",,,2011
+"AL",1,"The  Rainmaker",6016,"Malcom Floyd","LAC","WR","NORMAL",,,2011
+"AL",1,"The  Rainmaker",-16017,"Patriots D/ST","NEP","DST","NORMAL",,,2011
+"AL",1,"The  Rainmaker",1756,"Ricky Williams","BAL","RB","NORMAL",,,2011
+"AL",1,"The  Rainmaker",-16007,"Broncos D/ST","DEN","DST","NORMAL",,,2011
+"AL",1,"The  Rainmaker",-16026,"Seahawks D/ST","SEA","DST","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",10452,"Adrian Peterson","MIN","RB","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",5679,"Michael Turner","ATL","RB","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",2578,"Reggie Wayne","IND","WR","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",9838,"Marques Colston","NOS","WR","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",13215,"Dez Bryant","DAL","WR","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",13204,"Ryan Mathews","LAC","RB","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",8524,"Brandon Jacobs","NYG","RB","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",1231,"Tony Gonzalez","ATL","TE","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",13214,"James Starks","GBP","RB","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",12482,"Mark Sanchez","NYJ","QB","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",10636,"Mason Crosby","GBP","K","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",13553,"Victor Cruz","NYG","WR","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",3542,"Jeremy Shockey","CAR","TE","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",4459,"Carson Palmer","OAK","QB","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",9588,"Reggie Bush","MIA","RB","NORMAL",,,2011
+"Brian",2,"The Rip Torn Rip Torns",-16006,"Cowboys D/ST","DAL","DST","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",11258,"Chris Johnson","TEN","RB","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",12586,"Hakeem Nicks","NYG","WR","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",12500,"Shonn Greene","NYJ","RB","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",-16020,"Jets D/ST","NYJ","DST","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",10471,"Robert Meachem","NOS","WR","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",13229,"Rob Gronkowski","NEP","TE","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",2300,"Neil Rackers","HOU","K","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",13994,"Cam Newton","CAR","QB","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",13934,"Antonio Brown","PIT","WR","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",9400,"Lance Moore","NOS","WR","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",-16004,"Bengals D/ST","CIN","DST","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",2553,"LaDainian Tomlinson","NYJ","RB","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",13587,"Chris Ivory","NOS","RB","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",12488,"Kahlil Bell","CHI","RB","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",14024,"Greg Little","CLE","WR","NORMAL",,,2011
+"Tex",3,"Dagobah Greene",2564,"Santana Moss","WAS","WR","NORMAL",,,2011
+"Ron",4,"Poon Squad",8439,"Aaron Rodgers","GBP","QB","NORMAL",,,2011
+"Ron",4,"Poon Squad",5549,"Steven Jackson","LAR","RB","NORMAL",,,2011
+"Ron",4,"Poon Squad",10147,"Miles Austin","DAL","WR","NORMAL",,,2011
+"Ron",4,"Poon Squad",4582,"Brandon Lloyd","LAR","WR","NORMAL",,,2011
+"Ron",4,"Poon Squad",12569,"Percy Harvin","MIN","WR","NORMAL",,,2011
+"Ron",4,"Poon Squad",11247,"Jonathan Stewart","CAR","RB","NORMAL",,,2011
+"Ron",4,"Poon Squad",10544,"Michael Bush","OAK","RB","NORMAL",,,2011
+"Ron",4,"Poon Squad",14322,"Dan Bailey","DAL","K","NORMAL",,,2011
+"Ron",4,"Poon Squad",-16003,"Bears D/ST","CHI","DST","NORMAL",,,2011
+"Ron",4,"Poon Squad",10456,"Marshawn Lynch","SEA","RB","NORMAL",,,2011
+"Ron",4,"Poon Squad",5362,"Antonio Gates","LAC","TE","NORMAL",,,2011
+"Ron",4,"Poon Squad",4529,"Nate Burleson","DET","WR","NORMAL",,,2011
+"Ron",4,"Poon Squad",12563,"Michael Crabtree","SFO","WR","NORMAL",,,2011
+"Ron",4,"Poon Squad",-16023,"Steelers D/ST","PIT","DST","NORMAL",,,2011
+"Ron",4,"Poon Squad",-16019,"Giants D/ST","NYG","DST","NORMAL",,,2011
+"Ron",4,"Poon Squad",9638,"Greg Jennings","GBP","WR","NORMAL",,,2011
+"Drew",5,"Spiller high life",2549,"Michael Vick","PHI","QB","NORMAL",,,2011
+"Drew",5,"Spiller high life",5528,"Larry Fitzgerald","ARI","WR","NORMAL",,,2011
+"Drew",5,"Spiller high life",11325,"Jermichael Finley","GBP","TE","NORMAL",,,2011
+"Drew",5,"Spiller high life",11458,"Steve Johnson","BUF","WR","NORMAL",,,2011
+"Drew",5,"Spiller high life",13203,"C.J. Spiller","BUF","RB","NORMAL",,,2011
+"Drew",5,"Spiller high life",2622,"Steve Smith","CAR","WR","NORMAL",,,2011
+"Drew",5,"Spiller high life",-16008,"Lions D/ST","DET","DST","NORMAL",,,2011
+"Drew",5,"Spiller high life",11461,"Peyton Hillis","CLE","RB","NORMAL",,,2011
+"Drew",5,"Spiller high life",5209,"Tony Romo","DAL","QB","NORMAL",,,2011
+"Drew",5,"Spiller high life",13216,"Demaryius Thomas","DEN","WR","NORMAL",,,2011
+"Drew",5,"Spiller high life",10522,"James Jones","GBP","WR","NORMAL",,,2011
+"Drew",5,"Spiller high life",9684,"Owen Daniels","HOU","TE","NORMAL",,,2011
+"Drew",5,"Spiller high life",14053,"Randall Cobb","GBP","WR","NORMAL",,,2011
+"Drew",5,"Spiller high life",9530,"John Kuhn","GBP","RB","NORMAL",,,2011
+"Drew",5,"Spiller high life",4568,"Seneca Wallace","CLE","QB","NORMAL",,,2011
+"Drew",5,"Spiller high life",1966,"Donald Driver","GBP","WR","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",12514,"LeSean McCoy","PHI","RB","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",8479,"Frank Gore","SFO","RB","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",11278,"Matt Forte","CHI","RB","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",10467,"Dwayne Bowe","KCC","WR","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",5536,"Ben Roethlisberger","PIT","QB","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",12579,"Jeremy Maclin","PHI","WR","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",11270,"Jordy Nelson","GBP","WR","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",13232,"Jimmy Graham","NOS","TE","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",286,"Jason Hanson","DET","K","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",10605,"Brent Celek","PHI","TE","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",13211,"Toby Gerhart","MIN","RB","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",-16028,"Redskins D/ST","WAS","DST","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",9329,"Nick Novak","LAC","K","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",4480,"Rex Grossman","WAS","QB","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",8520,"Kyle Orton","KCC","QB","NORMAL",,,2011
+"JC",6,"Orton  Hears A Who",11128,"Matt Moore","MIA","QB","NORMAL",,,2011
+"T",7,"The Tolbert Report",4461,"Andre Johnson","HOU","WR","NORMAL",,,2011
+"T",7,"The Tolbert Report",8442,"Roddy White","ATL","WR","NORMAL",,,2011
+"T",7,"The Tolbert Report",10693,"Ahmad Bradshaw","NYG","RB","NORMAL",,,2011
+"T",7,"The Tolbert Report",9611,"Santonio Holmes","NYJ","WR","NORMAL",,,2011
+"T",7,"The Tolbert Report",11658,"Mike Tolbert","LAC","RB","NORMAL",,,2011
+"T",7,"The Tolbert Report",5526,"Eli Manning","NYG","QB","NORMAL",,,2011
+"T",7,"The Tolbert Report",-16025,"49ers D/ST","SFO","DST","NORMAL",,,2011
+"T",7,"The Tolbert Report",10713,"Pierre Thomas","NOS","RB","NORMAL",,,2011
+"T",7,"The Tolbert Report",10585,"Steve Breaston","KCC","WR","NORMAL",,,2011
+"T",7,"The Tolbert Report",14032,"Torrey Smith","BAL","WR","NORMAL",,,2011
+"T",7,"The Tolbert Report",13219,"Damian Williams","TEN","WR","NORMAL",,,2011
+"T",7,"The Tolbert Report",13272,"Ed Dickson","BAL","TE","NORMAL",,,2011
+"T",7,"The Tolbert Report",3582,"Maurice Morris","DET","RB","NORMAL",,,2011
+"T",7,"The Tolbert Report",11257,"Rashard Mendenhall","PIT","RB","NORMAL",,,2011
+"T",7,"The Tolbert Report",11264,"Dustin Keller","NYJ","TE","NORMAL",,,2011
+"T",7,"The Tolbert Report",2148,"Sebastian Janikowski","OAK","K","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",12497,"Arian Foster","HOU","RB","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",2330,"Tom Brady","NEP","QB","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",8475,"Vincent Jackson","LAC","WR","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",13213,"LeGarrette Blount","TBB","RB","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",4512,"Anquan Boldin","BAL","WR","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",-16033,"Ravens D/ST","BAL","DST","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",12549,"Brandon Pettigrew","DET","TE","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",139,"John Kasay","NOS","K","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",9307,"Nate Washington","TEN","WR","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",13489,"Mike Williams","TBB","WR","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",9613,"DeAngelo Williams","CAR","RB","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",3561,"Jabar Gaffney","WAS","WR","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",8444,"Heath Miller","PIT","TE","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",9475,"Ryan Grant","GBP","RB","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",14221,"Doug Baldwin","SEA","WR","NORMAL",,,2011
+"MitchD",8,"Mitchy Buchy",12489,"Donald Brown","IND","RB","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",10447,"Calvin Johnson","DET","WR","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",2580,"Drew Brees","NOS","QB","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",4527,"Jason Witten","DAL","TE","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",8419,"Cedric Benson","CIN","RB","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",-16009,"Packers D/ST","GBP","DST","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",12525,"Beanie Wells","ARI","RB","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",9704,"Stephen Gostkowski","NEP","K","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",11280,"Jerome Simpson","CIN","WR","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",13271,"Eric Decker","DEN","WR","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",5531,"Kellen Winslow","TBB","TE","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",11754,"BenJarvus Green-Ellis","NEP","RB","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",13210,"Ben Tate","HOU","RB","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",10519,"Laurent Robinson","DAL","WR","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",11256,"Felix Jones","DAL","RB","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",11315,"Early Doucet","ARI","WR","NORMAL",,,2011
+"Sindy",9,"Sindy's  Studs",14034,"Titus Young","DET","WR","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",11238,"Darren McFadden","OAK","RB","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",9646,"Maurice Jones-Drew","JAC","RB","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",12601,"Mike Wallace","PIT","WR","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",11283,"DeSean Jackson","PHI","WR","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",9705,"Brandon Marshall","MIA","WR","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",9592,"Vernon Davis","SFO","TE","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",14056,"Daniel Thomas","MIA","RB","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",13983,"A.J. Green","CIN","WR","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",12483,"Matthew Stafford","DET","QB","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",14192,"Roy Helu","WAS","RB","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",-16034,"Texans D/ST","HOU","DST","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",11282,"Fred Davis","WAS","TE","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",11439,"Pierre Garcon","IND","WR","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",13200,"Tim Tebow","DEN","QB","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",8461,"Mike Nugent","CIN","K","NORMAL",,,2011
+"Jimmer",10,"MJD On Tap",11298,"Kevin Smith","DET","RB","NORMAL",,,2011

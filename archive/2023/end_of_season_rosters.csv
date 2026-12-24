@@ -1,0 +1,197 @@
+"manager","franchise_id","franchise_name","player_id","player_name","team","pos","status","acquisition_type","acquisition_date","season"
+"AL",1,"Chuba Missile Crisis",4262921,"Justin Jefferson","MIN","WR","NORMAL","DRAFT",2023-08-28 01:30:07.914,2023
+"AL",1,"Chuba Missile Crisis",4040715,"Jalen Hurts","PHI","QB","NORMAL","DRAFT",2023-08-28 01:30:07.914,2023
+"AL",1,"Chuba Missile Crisis",4248528,"Christian Watson","GBP","WR","NORMAL","DRAFT",2023-08-28 01:30:07.914,2023
+"AL",1,"Chuba Missile Crisis",4426502,"Drake London","ATL","WR","NORMAL","DRAFT",2023-08-28 01:30:07.914,2023
+"AL",1,"Chuba Missile Crisis",4259545,"D'Andre Swift","CHI","RB","NORMAL","DRAFT",2023-08-28 01:30:07.914,2023
+"AL",1,"Chuba Missile Crisis",4258173,"Nico Collins","HOU","WR","NORMAL","DRAFT",2023-08-28 01:30:07.914,2023
+"AL",1,"Chuba Missile Crisis",4241416,"Chuba Hubbard","CAR","RB","NORMAL","DRAFT",2023-08-28 01:30:07.915,2023
+"AL",1,"Chuba Missile Crisis",4430737,"Kyren Williams","LAR","RB","NORMAL","ADD",2023-09-13 07:25:37.727,2023
+"AL",1,"Chuba Missile Crisis",4427095,"DeMario Douglas","NEP","WR","NORMAL","ADD",2023-11-01 07:54:51.798,2023
+"AL",1,"Chuba Missile Crisis",4242431,"Ty Chandler","MIN","RB","NORMAL","ADD",2023-11-15 08:40:23.707,2023
+"AL",1,"Chuba Missile Crisis",4361050,"Isaiah Likely","BAL","TE","NORMAL","ADD",2023-11-22 10:40:19.388,2023
+"AL",1,"Chuba Missile Crisis",4245661,"Lucas Havrisik","CLE","K","NORMAL","ADD",2023-12-13 09:30:36.597,2023
+"AL",1,"Chuba Missile Crisis",4038441,"Justice Hill","BAL","RB","NORMAL","ADD",2023-12-20 08:43:05.289,2023
+"AL",1,"Chuba Missile Crisis",4426386,"Roschon Johnson","CHI","RB","NORMAL","ADD",2023-12-24 14:37:59.656,2023
+"AL",1,"Chuba Missile Crisis",4371733,"Kenneth Gainwell","PHI","RB","NORMAL","ADD",2023-12-24 16:52:52.374,2023
+"AL",1,"Chuba Missile Crisis",-16014,"Rams D/ST","LAR","DST","NORMAL","ADD",2023-12-27 13:38:43.982,2023
+"Brian",2,"Howie Dewitt",3117251,"Christian McCaffrey","SFO","RB","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",4047365,"Josh Jacobs","GBP","RB","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",3925357,"Calvin Ridley","TEN","WR","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",15795,"DeAndre Hopkins","TEN","WR","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",3121422,"Terry McLaurin","WAS","WR","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",4426354,"George Pickens","PIT","WR","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",4360310,"Trevor Lawrence","JAC","QB","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",3128429,"Courtland Sutton","DEN","WR","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",2576414,"Raheem Mostert","MIA","RB","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",4362249,"Jayden Reed","GBP","WR","NORMAL","DRAFT",2023-08-28 01:31:09.034,2023
+"Brian",2,"Howie Dewitt",4258595,"Cole Kmet","CHI","TE","NORMAL","ADD",2023-10-04 08:28:35.881,2023
+"Brian",2,"Howie Dewitt",4032473,"Rashid Shaheed","NOS","WR","NORMAL","ADD",2023-10-25 07:59:38.733,2023
+"Brian",2,"Howie Dewitt",-16025,"49ers D/ST","SFO","DST","NORMAL","ADD",2023-11-15 16:56:56.319,2023
+"Brian",2,"Howie Dewitt",15965,"Dustin Hopkins","CLE","K","NORMAL","ADD",2023-11-15 16:57:34.438,2023
+"Brian",2,"Howie Dewitt",15864,"Geno Smith","SEA","QB","NORMAL","ADD",2023-12-07 17:40:49.686,2023
+"Brian",2,"Howie Dewitt",4722893,"Jaleel McLaughlin","DEN","RB","NORMAL","ADD",2023-12-31 15:01:56.968,2023
+"Tex",3,"Posh Allen",3116406,"Tyreek Hill","MIA","WR","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",3043078,"Derrick Henry","BAL","RB","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",3918298,"Josh Allen","BUF","QB","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",2976499,"Amari Cooper","CLE","WR","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",4045163,"Miles Sanders","CAR","RB","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",4360248,"Kyle Pitts","ATL","TE","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",3121023,"Dallas Goedert","PHI","TE","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",16731,"Brandin Cooks","DAL","WR","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",3916433,"Jakobi Meyers","OAK","WR","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",3045144,"Tyler Boyd","CIN","WR","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",4428557,"Tyjae Spears","TEN","RB","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",-16006,"Cowboys D/ST","DAL","DST","NORMAL","DRAFT",2023-08-28 01:32:49.537,2023
+"Tex",3,"Posh Allen",3051392,"Ezekiel Elliott","NEP","RB","NORMAL","ADD",2023-10-18 12:42:20.163,2023
+"Tex",3,"Posh Allen",16782,"Jerick McKinnon","KCC","RB","NORMAL","ADD",2023-11-19 14:07:31.52,2023
+"Tex",3,"Posh Allen",3917232,"Tyler Bass","BUF","K","NORMAL","ADD",2023-12-13 09:30:36.594,2023
+"Tex",3,"Posh Allen",-16021,"Eagles D/ST","PHI","DST","NORMAL","ADD",2023-12-21 10:12:21.906,2023
+"Tex",3,"Posh Allen",3043116,"Demarcus Robinson","LAR","WR","NORMAL","ADD",2023-12-27 13:12:34.485,2023
+"Ron",4,"Poon Squad",4430807,"Bijan Robinson","ATL","RB","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",4569618,"Garrett Wilson","NYJ","WR","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",4239996,"Travis Etienne Jr.","JAC","RB","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",4429795,"Jahmyr Gibbs","DET","RB","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",4360438,"Brandon Aiyuk","SFO","WR","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",3054850,"Alvin Kamara","NOS","RB","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",4429205,"Jordan Addison","MIN","WR","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",4430878,"Jaxon Smith-Njigba","SEA","WR","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",4241479,"Tua Tagovailoa","MIA","QB","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",-16023,"Steelers D/ST","PIT","DST","NORMAL","DRAFT",2023-08-28 01:33:55.819,2023
+"Ron",4,"Poon Squad",4373626,"Tyler Allgeier","ATL","RB","NORMAL","ADD",2023-09-13 07:25:37.725,2023
+"Ron",4,"Poon Squad",3117256,"Dalton Schultz","HOU","TE","NORMAL","ADD",2023-10-26 23:26:49.4,2023
+"Ron",4,"Poon Squad",2468609,"Taysom Hill","NOS","TE","NORMAL","ADD",2023-11-01 07:54:51.804,2023
+"Ron",4,"Poon Squad",10621,"Nick Folk","TEN","K","NORMAL","ADD",2023-11-08 09:51:59.105,2023
+"Ron",4,"Poon Squad",-16020,"Jets D/ST","NYJ","DST","NORMAL","ADD",2023-11-19 07:21:26.907,2023
+"Ron",4,"Poon Squad",17427,"Cairo Santos","CHI","K","NORMAL","ADD",2023-12-08 22:17:06.362,2023
+"Drew",5,"Helaire's emails",4362628,"Ja'Marr Chase","CIN","WR","NORMAL","DRAFT",2023-08-28 01:35:14.571,2023
+"Drew",5,"Helaire's emails",4239993,"Tee Higgins","CIN","WR","NORMAL","DRAFT",2023-08-28 01:35:14.571,2023
+"Drew",5,"Helaire's emails",3915416,"DJ Moore","CHI","WR","NORMAL","DRAFT",2023-08-28 01:35:14.571,2023
+"Drew",5,"Helaire's emails",4048244,"Alexander Mattison","OAK","RB","NORMAL","DRAFT",2023-08-28 01:35:14.571,2023
+"Drew",5,"Helaire's emails",4035687,"Michael Pittman Jr.","IND","WR","NORMAL","DRAFT",2023-08-28 01:35:14.571,2023
+"Drew",5,"Helaire's emails",4426385,"Zach Charbonnet","SEA","RB","NORMAL","DRAFT",2023-08-28 01:35:14.571,2023
+"Drew",5,"Helaire's emails",4430027,"Sam LaPorta","DET","TE","NORMAL","DRAFT",2023-08-28 01:35:14.571,2023
+"Drew",5,"Helaire's emails",4040761,"Devin Singletary","NYG","RB","NORMAL","ADD",2023-11-02 08:12:32.952,2023
+"Drew",5,"Helaire's emails",3121409,"Noah Brown","HOU","WR","NORMAL","ADD",2023-11-08 13:21:38.158,2023
+"Drew",5,"Helaire's emails",4036378,"Jordan Love","GBP","QB","NORMAL","ADD",2023-11-22 10:40:19.414,2023
+"Drew",5,"Helaire's emails",-16005,"Browns D/ST","CLE","DST","NORMAL","ADD",2023-12-07 10:22:20.559,2023
+"Drew",5,"Helaire's emails",4242214,"Clyde Edwards-Helaire","KCC","RB","NORMAL","ADD",2023-12-07 22:32:42.444,2023
+"Drew",5,"Helaire's emails",4361777,"Zamir White","OAK","RB","NORMAL","ADD",2023-12-15 01:02:22.672,2023
+"Drew",5,"Helaire's emails",4426388,"Jameson Williams","DET","WR","NORMAL","ADD",2023-12-23 23:19:34.883,2023
+"Drew",5,"Helaire's emails",3124679,"Jason Sanders","MIA","K","NORMAL","ADD",2023-12-24 17:59:15.762,2023
+"Drew",5,"Helaire's emails",4360761,"Michael Wilson","ARI","WR","NORMAL","ADD",2023-12-29 16:47:37.561,2023
+"JC",6,"Take It To The HAUSCH",2977187,"Cooper Kupp","LAR","WR","NORMAL","DRAFT",2023-08-28 01:36:42.474,2023
+"JC",6,"Take It To The HAUSCH",4372016,"Jaylen Waddle","MIA","WR","NORMAL","DRAFT",2023-08-28 01:36:42.474,2023
+"JC",6,"Take It To The HAUSCH",4241478,"DeVonta Smith","PHI","WR","NORMAL","DRAFT",2023-08-28 01:36:42.474,2023
+"JC",6,"Take It To The HAUSCH",3116165,"Chris Godwin","TBB","WR","NORMAL","DRAFT",2023-08-28 01:36:42.474,2023
+"JC",6,"Take It To The HAUSCH",3045147,"James Conner","ARI","RB","NORMAL","DRAFT",2023-08-28 01:36:42.474,2023
+"JC",6,"Take It To The HAUSCH",4239934,"AJ Dillon","GBP","RB","NORMAL","DRAFT",2023-08-28 01:36:42.474,2023
+"JC",6,"Take It To The HAUSCH",4035886,"Khalil Herbert","CHI","RB","NORMAL","DRAFT",2023-08-28 01:36:42.474,2023
+"JC",6,"Take It To The HAUSCH",4426515,"Puka Nacua","LAR","WR","NORMAL","ADD",2023-09-09 20:01:44.692,2023
+"JC",6,"Take It To The HAUSCH",4242355,"Jake Ferguson","DAL","TE","NORMAL","ADD",2023-10-25 07:59:38.734,2023
+"JC",6,"Take It To The HAUSCH",4360294,"Antonio Gibson","NEP","RB","NORMAL","ADD",2023-11-01 07:54:51.802,2023
+"JC",6,"Take It To The HAUSCH",4429160,"De'Von Achane","MIA","RB","NORMAL","ADD",2023-11-07 22:13:18.921,2023
+"JC",6,"Take It To The HAUSCH",12483,"Matthew Stafford","LAR","QB","NORMAL","ADD",2023-12-13 09:30:36.596,2023
+"JC",6,"Take It To The HAUSCH",3123052,"Michael Badgley","DET","K","NORMAL","ADD",2023-12-21 19:00:10.569,2023
+"JC",6,"Take It To The HAUSCH",4360939,"Rashod Bateman","BAL","WR","NORMAL","ADD",2023-12-23 13:07:32.428,2023
+"JC",6,"Take It To The HAUSCH",-16030,"Jaguars D/ST","JAC","DST","NORMAL","ADD",2023-12-24 15:10:48.332,2023
+"JC",6,"Take It To The HAUSCH",3122976,"Jeff Wilson Jr.","MIA","RB","NORMAL","ADD",2023-12-28 14:21:05.074,2023
+"T",7,"The Warren Iraq",4047646,"A.J. Brown","PHI","WR","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",4374302,"Amon-Ra St. Brown","DET","WR","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",15818,"Keenan Allen","CHI","WR","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",4569173,"Rhamondre Stevenson","NEP","RB","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",3932905,"Diontae Johnson","CAR","WR","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",2576925,"Darren Waller","NYG","TE","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",4379399,"James Cook","BUF","RB","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",4429615,"Zay Flowers","BAL","WR","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",4569987,"Jaylen Warren","PIT","RB","NORMAL","DRAFT",2023-08-28 01:37:49.445,2023
+"T",7,"The Warren Iraq",3059915,"Kareem Hunt","CLE","RB","NORMAL","ADD",2023-09-16 12:52:02.585,2023
+"T",7,"The Warren Iraq",3046779,"Jared Goff","DET","QB","NORMAL","ADD",2023-10-19 00:54:24.781,2023
+"T",7,"The Warren Iraq",4372485,"Rondale Moore","ATL","WR","NORMAL","ADD",2023-10-22 16:13:10.188,2023
+"T",7,"The Warren Iraq",-16012,"Chiefs D/ST","KCC","DST","NORMAL","ADD",2023-10-27 18:03:02.449,2023
+"T",7,"The Warren Iraq",4361411,"Pat Freiermuth","PIT","TE","NORMAL","ADD",2023-11-15 08:40:23.704,2023
+"T",7,"The Warren Iraq",4243331,"Cade Otton","TBB","TE","NORMAL","ADD",2023-11-15 08:40:23.705,2023
+"T",7,"The Warren Iraq",-16008,"Lions D/ST","DET","DST","NORMAL","ADD",2023-11-15 08:40:23.705,2023
+"T",7,"The Warren Iraq",4360234,"Evan McPherson","CIN","K","NORMAL","ADD",2023-12-22 00:22:19.84,2023
+"MitchD",8,"Judge JEUDY",2976212,"Stefon Diggs","BUF","WR","NORMAL","DRAFT",2023-08-28 01:38:55.044,2023
+"MitchD",8,"Judge JEUDY",3916148,"Tony Pollard","TEN","RB","NORMAL","DRAFT",2023-08-28 01:38:55.044,2023
+"MitchD",8,"Judge JEUDY",3916387,"Lamar Jackson","BAL","QB","NORMAL","DRAFT",2023-08-28 01:38:55.044,2023
+"MitchD",8,"Judge JEUDY",2577327,"Tyler Lockett","SEA","WR","NORMAL","DRAFT",2023-08-28 01:38:55.044,2023
+"MitchD",8,"Judge JEUDY",4035538,"David Montgomery","DET","RB","NORMAL","DRAFT",2023-08-28 01:38:55.044,2023
+"MitchD",8,"Judge JEUDY",4428331,"Rashee Rice","KCC","WR","NORMAL","DRAFT",2023-08-28 01:38:55.045,2023
+"MitchD",8,"Judge JEUDY",3123076,"David Njoku","CLE","TE","NORMAL","TRADE",2023-08-30 14:21:16.096,2023
+"MitchD",8,"Judge JEUDY",4047650,"DK Metcalf","SEA","WR","NORMAL","TRADE",2023-08-30 14:21:16.096,2023
+"MitchD",8,"Judge JEUDY",4372019,"Jerome Ford","CLE","RB","NORMAL","ADD",2023-09-20 08:13:46.39,2023
+"MitchD",8,"Judge JEUDY",3953687,"Brandon Aubrey","DAL","K","NORMAL","ADD",2023-09-20 08:13:46.397,2023
+"MitchD",8,"Judge JEUDY",4372414,"Elijah Moore","CLE","WR","NORMAL","ADD",2023-10-07 08:06:11.175,2023
+"MitchD",8,"Judge JEUDY",4038815,"Rico Dowdle","DAL","RB","NORMAL","ADD",2023-10-25 07:59:38.735,2023
+"MitchD",8,"Judge JEUDY",4361307,"Trey McBride","ARI","TE","NORMAL","ADD",2023-10-25 07:59:38.755,2023
+"MitchD",8,"Judge JEUDY",-16034,"Texans D/ST","HOU","DST","NORMAL","ADD",2023-12-06 10:44:19.868,2023
+"MitchD",8,"Judge JEUDY",-16033,"Ravens D/ST","BAL","DST","NORMAL","ADD",2023-12-27 10:23:08.164,2023
+"MitchD",8,"Judge JEUDY",11252,"Joe Flacco","IND","QB","NORMAL","ADD",2023-12-27 10:23:08.165,2023
+"Sindy",9,"Sindy's  Studs",15847,"Travis Kelce","KCC","TE","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",3139477,"Patrick Mahomes","KCC","QB","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",4241457,"Najee Harris","PIT","RB","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",4567048,"Kenneth Walker III","SEA","RB","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",16737,"Mike Evans","TBB","WR","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",4361529,"Isiah Pacheco","KCC","RB","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",16733,"Odell Beckham Jr.","FA","WR","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",16460,"Adam Thielen","CAR","WR","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",3055899,"Harrison Butker","KCC","K","NORMAL","DRAFT",2023-08-28 01:40:52.41,2023
+"Sindy",9,"Sindy's  Studs",3051926,"Gus Edwards","LAC","RB","NORMAL","ADD",2023-09-13 07:25:37.754,2023
+"Sindy",9,"Sindy's  Studs",4426485,"Jonathan Mingo","CAR","WR","NORMAL","ADD",2023-12-01 00:36:00.797,2023
+"Sindy",9,"Sindy's  Studs",2576623,"DeVante Parker","PHI","WR","NORMAL","ADD",2023-12-03 16:29:40.214,2023
+"Sindy",9,"Sindy's  Studs",15880,"Robert Woods","HOU","WR","NORMAL","ADD",2023-12-03 16:31:32.795,2023
+"Sindy",9,"Sindy's  Studs",4428850,"Dontayvion Wicks","GBP","WR","NORMAL","ADD",2023-12-16 15:50:27.259,2023
+"Sindy",9,"Sindy's  Studs",4569587,"Wan'Dale Robinson","NYG","WR","NORMAL","ADD",2023-12-16 15:50:50.858,2023
+"Sindy",9,"Sindy's  Studs",-16028,"Commanders D/ST","WAS","DST","NORMAL","ADD",2023-12-27 10:23:08.164,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3068267,"Austin Ekeler","WAS","RB","NORMAL","DRAFT",2023-08-28 01:42:09.386,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4361370,"Chris Olave","NOS","WR","NORMAL","DRAFT",2023-08-28 01:42:09.386,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4242335,"Jonathan Taylor","IND","RB","NORMAL","DRAFT",2023-08-28 01:42:09.386,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4427366,"Breece Hall","NYJ","RB","NORMAL","DRAFT",2023-08-28 01:42:09.386,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4362887,"Justin Fields","PIT","QB","NORMAL","DRAFT",2023-08-28 01:42:09.386,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3040151,"George Kittle","SFO","TE","NORMAL","DRAFT",2023-08-28 01:42:09.386,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4240021,"Cam Akers","MIN","RB","NORMAL","DRAFT",2023-08-28 01:42:09.386,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4361432,"Romeo Doubs","GBP","WR","NORMAL","DRAFT",2023-08-28 01:42:09.387,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15683,"Justin Tucker","BAL","K","NORMAL","DRAFT",2023-08-28 01:42:09.387,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",2573401,"Tyler Higbee","LAR","TE","NORMAL","DRAFT",2023-08-28 01:42:09.387,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4035676,"Zack Moss","CIN","RB","NORMAL","ADD",2023-08-30 13:27:24.013,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4688813,"Josh Downs","IND","WR","NORMAL","ADD",2023-09-17 16:24:24.674,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16016,"Vikings D/ST","MIN","DST","NORMAL","ADD",2023-11-01 22:01:12.631,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3886812,"Jake Browning","CIN","QB","NORMAL","ADD",2023-11-29 16:07:28.329,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3050478,"Jake Elliott","PHI","K","NORMAL","ADD",2023-12-01 09:42:51.596,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4432620,"Parker Washington","JAC","WR","NORMAL","ADD",2023-12-07 04:41:39.43,2023
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4686422,"Xavier Hutchinson","HOU","WR","NORMAL","ADD",2023-12-17 17:52:20.258,2023
+"Dave",11,"Heavy D",3929630,"Saquon Barkley","PHI","RB","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",4241389,"CeeDee Lamb","DAL","WR","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",3126486,"Deebo Samuel","SFO","WR","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",3042519,"Aaron Jones","MIN","RB","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",4360238,"Dameon Pierce","HOU","RB","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",4243537,"Gabe Davis","JAC","WR","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",3051876,"Evan Engram","JAC","TE","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",4241474,"Brian Robinson Jr.","WAS","RB","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",4385690,"Dalton Kincaid","BUF","TE","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",-16002,"Bills D/ST","BUF","DST","NORMAL","DRAFT",2023-08-28 01:43:17.912,2023
+"Dave",11,"Heavy D",4361741,"Brock Purdy","SFO","QB","NORMAL","ADD",2023-09-13 07:25:37.789,2023
+"Dave",11,"Heavy D",2577417,"Dak Prescott","DAL","QB","NORMAL","ADD",2023-09-23 06:11:49.748,2023
+"Dave",11,"Heavy D",3121427,"Curtis Samuel","BUF","WR","NORMAL","ADD",2023-10-12 14:32:09.288,2023
+"Dave",11,"Heavy D",3916945,"Darius Slayton","NYG","WR","NORMAL","ADD",2023-11-11 01:27:42.812,2023
+"Dave",11,"Heavy D",4372066,"Jake Moody","SFO","K","NORMAL","ADD",2023-12-03 05:13:56.905,2023
+"Dave",11,"Heavy D",3049916,"Matt Breida","NYG","RB","NORMAL","ADD",2023-12-11 23:56:23.462,2023
+"Buchy",12,"B U C H  0",16800,"Davante Adams","OAK","WR","NORMAL","DRAFT",2023-08-28 01:44:43.754,2023
+"Buchy",12,"B U C H  0",3116385,"Joe Mixon","HOU","RB","NORMAL","DRAFT",2023-08-28 01:44:43.754,2023
+"Buchy",12,"B U C H  0",4241463,"Jerry Jeudy","CLE","WR","NORMAL","DRAFT",2023-08-28 01:44:43.754,2023
+"Buchy",12,"B U C H  0",4241372,"Marquise Brown","KCC","WR","NORMAL","DRAFT",2023-08-28 01:44:43.754,2023
+"Buchy",12,"B U C H  0",4697815,"Rachaad White","TBB","RB","NORMAL","DRAFT",2023-08-28 01:44:43.754,2023
+"Buchy",12,"B U C H  0",4361579,"Javonte Williams","DEN","RB","NORMAL","DRAFT",2023-08-28 01:44:43.754,2023
+"Buchy",12,"B U C H  0",4360797,"Tutu Atwell","LAR","WR","NORMAL","ADD",2023-09-07 04:51:29.519,2023
+"Buchy",12,"B U C H  0",3917315,"Kyler Murray","ARI","QB","NORMAL","ADD",2023-09-16 17:35:30.438,2023
+"Buchy",12,"B U C H  0",4432577,"C.J. Stroud","HOU","QB","NORMAL","ADD",2023-09-24 04:01:19.219,2023
+"Buchy",12,"B U C H  0",4242433,"Joshua Palmer","LAC","WR","NORMAL","ADD",2023-09-27 08:29:01.856,2023
+"Buchy",12,"B U C H  0",16813,"Logan Thomas","WAS","TE","NORMAL","ADD",2023-10-11 08:09:43.923,2023
+"Buchy",12,"B U C H  0",17372,"Chris Boswell","PIT","K","NORMAL","ADD",2023-11-30 00:55:54.328,2023
+"Buchy",12,"B U C H  0",4692590,"Jalin Hyatt","NYG","WR","NORMAL","ADD",2023-12-06 10:44:19.866,2023
+"Buchy",12,"B U C H  0",3059722,"Zay Jones","JAC","WR","NORMAL","ADD",2023-12-06 10:44:19.867,2023
+"Buchy",12,"B U C H  0",4362238,"Chase Brown","CIN","RB","NORMAL","ADD",2023-12-06 10:44:19.869,2023
+"Buchy",12,"B U C H  0",-16011,"Colts D/ST","IND","DST","NORMAL","ADD",2023-12-09 16:39:06.978,2023
+"Buchy",12,"B U C H  0",3918639,"Gerald Everett","CHI","TE","NORMAL","ADD",2023-12-31 19:45:16.1,2023

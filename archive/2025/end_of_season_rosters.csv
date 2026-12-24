@@ -1,0 +1,198 @@
+"manager","franchise_id","franchise_name","player_id","player_name","team","pos","status","acquisition_type","acquisition_date","season"
+"AL",1,"Broktoberfest",3117251,"Christian McCaffrey","SFO","RB","NORMAL","DRAFT",2025-09-01 18:55:32.975,2025
+"AL",1,"Broktoberfest",4432665,"Brock Bowers","OAK","TE","NORMAL","DRAFT",2025-09-01 18:55:32.975,2025
+"AL",1,"Broktoberfest",4239993,"Tee Higgins","CIN","WR","NORMAL","DRAFT",2025-09-01 18:55:32.975,2025
+"AL",1,"Broktoberfest",4567048,"Kenneth Walker III","SEA","RB","NORMAL","DRAFT",2025-09-01 18:55:32.975,2025
+"AL",1,"Broktoberfest",4429059,"Woody Marks","HOU","RB","NORMAL","ADD",2025-09-17 07:13:42.517,2025
+"AL",1,"Broktoberfest",4608686,"Kyle Monangai","CHI","RB","NORMAL","ADD",2025-10-17 07:44:21.445,2025
+"AL",1,"Broktoberfest",4361741,"Brock Purdy","SFO","QB","NORMAL","ADD",2025-11-15 08:16:59.775,2025
+"AL",1,"Broktoberfest",16737,"Mike Evans","TBB","WR","NORMAL","ADD",2025-12-03 09:26:31.579,2025
+"AL",1,"Broktoberfest",4569682,"Audric Estime","NOS","RB","NORMAL","ADD",2025-12-17 09:00:09.99,2025
+"AL",1,"Broktoberfest",4429939,"Jawhar Jordan","HOU","RB","NORMAL","ADD",2025-12-21 15:07:58.598,2025
+"AL",1,"Broktoberfest",-16008,"Lions D/ST","DET","DST","NORMAL","ADD",2025-12-24 08:37:56.502,2025
+"AL",1,"Broktoberfest",4574716,"Harrison Mevis","LAR","K","NORMAL","ADD",2025-12-24 08:37:56.508,2025
+"AL",1,"Broktoberfest",2468609,"Taysom Hill","NOS","TE","NORMAL","ADD",2025-12-24 13:14:18.89,2025
+"AL",1,"Broktoberfest",4430539,"Brenton Strange","JAC","TE","NORMAL","ADD",2025-12-24 16:53:11.838,2025
+"AL",1,"Broktoberfest",4597500,"Adonai Mitchell","NYJ","WR","NORMAL","ADD",2025-12-25 13:24:44.246,2025
+"AL",1,"Broktoberfest",4695883,"Jalen Coker","CAR","WR","NORMAL","ADD",2025-12-28 15:15:41.415,2025
+"AL",1,"Broktoberfest",3043234,"Zane Gonzalez","ATL","K","NORMAL","ADD",2025-12-28 21:35:49.482,2025
+"Brian",2,"Howie Dewitt",4262921,"Justin Jefferson","MIN","WR","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",4612826,"Ladd McConkey","LAC","WR","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",4430878,"Jaxon Smith-Njigba","SEA","WR","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",4427366,"Breece Hall","NYJ","RB","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",15847,"Travis Kelce","KCC","TE","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",3042519,"Aaron Jones Sr.","MIN","RB","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",3886598,"Jauan Jennings","SFO","WR","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",3052587,"Baker Mayfield","TBB","QB","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",4361579,"Javonte Williams","DAL","RB","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",4369863,"Cedric Tillman","CLE","WR","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",4569587,"Wan'Dale Robinson","NYG","WR","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",4038815,"Rico Dowdle","CAR","RB","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",3953687,"Brandon Aubrey","DAL","K","NORMAL","DRAFT",2025-09-01 19:07:43.609,2025
+"Brian",2,"Howie Dewitt",4243331,"Cade Otton","TBB","TE","NORMAL","ADD",2025-10-22 10:05:04.97,2025
+"Brian",2,"Howie Dewitt",2578570,"Jacoby Brissett","ARI","QB","NORMAL","ADD",2025-11-02 19:58:27.974,2025
+"Brian",2,"Howie Dewitt",-16012,"Chiefs D/ST","KCC","DST","NORMAL","ADD",2025-12-18 17:30:00.338,2025
+"Tex",3,"Never gonna Gibbs you up",4429795,"Jahmyr Gibbs","DET","RB","NORMAL","DRAFT",2025-09-01 19:10:41.827,2025
+"Tex",3,"Never gonna Gibbs you up",4047646,"A.J. Brown","PHI","WR","NORMAL","DRAFT",2025-09-01 19:10:41.827,2025
+"Tex",3,"Never gonna Gibbs you up",4569618,"Garrett Wilson","NYJ","WR","NORMAL","DRAFT",2025-09-01 19:10:41.827,2025
+"Tex",3,"Never gonna Gibbs you up",4372016,"Jaylen Waddle","MIA","WR","NORMAL","DRAFT",2025-09-01 19:10:41.827,2025
+"Tex",3,"Never gonna Gibbs you up",4568490,"RJ Harvey","DEN","RB","NORMAL","DRAFT",2025-09-01 19:10:41.827,2025
+"Tex",3,"Never gonna Gibbs you up",4361370,"Chris Olave","NOS","WR","NORMAL","DRAFT",2025-09-01 19:10:41.827,2025
+"Tex",3,"Never gonna Gibbs you up",4360569,"Jordan Mason","MIN","RB","NORMAL","DRAFT",2025-09-01 19:10:41.827,2025
+"Tex",3,"Never gonna Gibbs you up",4362081,"Cameron Dicker","LAC","K","NORMAL","DRAFT",2025-09-01 19:10:41.827,2025
+"Tex",3,"Never gonna Gibbs you up",3046439,"Hunter Henry","NEP","TE","NORMAL","ADD",2025-09-24 08:02:27.186,2025
+"Tex",3,"Never gonna Gibbs you up",-16034,"Texans D/ST","HOU","DST","NORMAL","ADD",2025-10-22 08:01:56.442,2025
+"Tex",3,"Never gonna Gibbs you up",3916387,"Lamar Jackson","BAL","QB","NORMAL","TRADE",2025-10-23 21:33:50.708,2025
+"Tex",3,"Never gonna Gibbs you up",4241474,"Brian Robinson Jr.","SFO","RB","NORMAL","ADD",2025-11-05 14:56:11.705,2025
+"Tex",3,"Never gonna Gibbs you up",4685278,"Luther Burden III","CHI","WR","NORMAL","ADD",2025-11-20 15:03:00.407,2025
+"Tex",3,"Never gonna Gibbs you up",4362619,"Chris Rodriguez Jr.","WAS","RB","NORMAL","ADD",2025-11-26 15:11:37.342,2025
+"Tex",3,"Never gonna Gibbs you up",4428209,"Ricky Pearsall","SFO","WR","NORMAL","ADD",2025-12-04 08:16:28.987,2025
+"Tex",3,"Never gonna Gibbs you up",4032473,"Rashid Shaheed","SEA","WR","NORMAL","ADD",2025-12-11 15:45:23.598,2025
+"Tex",3,"Never gonna Gibbs you up",15864,"Geno Smith","OAK","QB","NORMAL","ADD",2025-12-26 03:03:40.934,2025
+"Ron",4,"Poon Squad",4426515,"Puka Nacua","LAR","WR","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",4432773,"Brian Thomas Jr.","JAC","WR","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",3121422,"Terry McLaurin","WAS","WR","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",4379399,"James Cook III","BUF","RB","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",4259545,"D'Andre Swift","CHI","RB","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",4685415,"Travis Hunter","JAC","WR","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",4569987,"Jaylen Warren","PIT","RB","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",4361432,"Romeo Doubs","GBP","WR","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",-16007,"Broncos D/ST","DEN","DST","NORMAL","DRAFT",2025-09-01 19:11:38.584,2025
+"Ron",4,"Poon Squad",4429025,"Quentin Johnston","LAC","WR","NORMAL","ADD",2025-09-10 07:34:28.136,2025
+"Ron",4,"Poon Squad",4595342,"Oronde Gadsden","LAC","TE","NORMAL","ADD",2025-10-22 08:01:56.434,2025
+"Ron",4,"Poon Squad",3929645,"Juwan Johnson","NOS","TE","NORMAL","ADD",2025-10-22 08:01:56.444,2025
+"Ron",4,"Poon Squad",3116365,"Mark Andrews","BAL","TE","NORMAL","ADD",2025-10-25 07:22:19.709,2025
+"Ron",4,"Poon Squad",3150744,"Chase McLaughlin","TBB","K","NORMAL","ADD",2025-11-14 03:22:19.997,2025
+"Ron",4,"Poon Squad",4382466,"Jalen Nailor","MIN","WR","NORMAL","ADD",2025-11-14 03:23:30.602,2025
+"Ron",4,"Poon Squad",4431611,"Caleb Williams","CHI","QB","NORMAL","ADD",2025-12-17 18:13:07.781,2025
+"Ron",4,"Poon Squad",4432577,"C.J. Stroud","HOU","QB","NORMAL","ADD",2025-12-17 18:24:10.178,2025
+"Drew",5,"Kill Bill Vol 2",3929630,"Saquon Barkley","PHI","RB","NORMAL","DRAFT",2025-09-01 19:13:14.09,2025
+"Drew",5,"Kill Bill Vol 2",3918298,"Josh Allen","BUF","QB","NORMAL","DRAFT",2025-09-01 19:13:14.09,2025
+"Drew",5,"Kill Bill Vol 2",4430027,"Sam LaPorta","DET","TE","NORMAL","DRAFT",2025-09-01 19:13:14.09,2025
+"Drew",5,"Kill Bill Vol 2",4373678,"Khalil Shakir","BUF","WR","NORMAL","DRAFT",2025-09-01 19:13:14.09,2025
+"Drew",5,"Kill Bill Vol 2",4035687,"Michael Pittman Jr.","IND","WR","NORMAL","DRAFT",2025-09-01 19:13:14.09,2025
+"Drew",5,"Kill Bill Vol 2",4426385,"Zach Charbonnet","SEA","RB","NORMAL","DRAFT",2025-09-01 19:13:14.09,2025
+"Drew",5,"Kill Bill Vol 2",4877706,"Jayden Higgins","HOU","WR","NORMAL","ADD",2025-10-25 03:12:38.706,2025
+"Drew",5,"Kill Bill Vol 2",4429096,"Blake Corum","LAR","RB","NORMAL","ADD",2025-11-19 09:05:44.424,2025
+"Drew",5,"Kill Bill Vol 2",4567096,"John Metchie III","NYJ","WR","NORMAL","ADD",2025-11-19 09:05:44.457,2025
+"Drew",5,"Kill Bill Vol 2",4688813,"Josh Downs","IND","WR","NORMAL","ADD",2025-12-05 10:06:35.212,2025
+"Drew",5,"Kill Bill Vol 2",2985659,"Wil Lutz","DEN","K","NORMAL","ADD",2025-12-07 16:05:49.067,2025
+"Drew",5,"Kill Bill Vol 2",4362478,"Emari Demercado","ARI","RB","NORMAL","ADD",2025-12-19 00:20:37.084,2025
+"Drew",5,"Kill Bill Vol 2",4683062,"Xavier Worthy","KCC","WR","NORMAL","ADD",2025-12-19 00:21:56.692,2025
+"Drew",5,"Kill Bill Vol 2",3916945,"Darius Slayton","NYG","WR","NORMAL","ADD",2025-12-19 04:50:53.232,2025
+"Drew",5,"Kill Bill Vol 2",4723086,"Colston Loveland","CHI","TE","NORMAL","ADD",2025-12-20 09:17:36.746,2025
+"Drew",5,"Kill Bill Vol 2",4613202,"Kyle Williams","NEP","WR","NORMAL","ADD",2025-12-27 18:54:11.762,2025
+"Drew",5,"Kill Bill Vol 2",-16025,"49ers D/ST","SFO","DST","NORMAL","ADD",2025-12-29 00:23:20.772,2025
+"JC",6,"Take It To The HAUSCH",4258173,"Nico Collins","HOU","WR","NORMAL","DRAFT",2025-09-01 19:14:18.57,2025
+"JC",6,"Take It To The HAUSCH",4426502,"Drake London","ATL","WR","NORMAL","DRAFT",2025-09-01 19:14:18.57,2025
+"JC",6,"Take It To The HAUSCH",3040151,"George Kittle","SFO","TE","NORMAL","DRAFT",2025-09-01 19:14:18.57,2025
+"JC",6,"Take It To The HAUSCH",4426388,"Jameson Williams","DET","WR","NORMAL","DRAFT",2025-09-01 19:14:18.57,2025
+"JC",6,"Take It To The HAUSCH",3916148,"Tony Pollard","TEN","RB","NORMAL","DRAFT",2025-09-01 19:14:18.57,2025
+"JC",6,"Take It To The HAUSCH",3916433,"Jakobi Meyers","JAC","WR","NORMAL","DRAFT",2025-09-01 19:14:18.57,2025
+"JC",6,"Take It To The HAUSCH",2577417,"Dak Prescott","DAL","QB","NORMAL","DRAFT",2025-09-01 19:14:18.57,2025
+"JC",6,"Take It To The HAUSCH",4371733,"Kenneth Gainwell","PIT","RB","NORMAL","ADD",2025-09-10 11:00:06.486,2025
+"JC",6,"Take It To The HAUSCH",4248528,"Christian Watson","GBP","WR","NORMAL","ADD",2025-10-08 07:46:49.257,2025
+"JC",6,"Take It To The HAUSCH",4385690,"Dalton Kincaid","BUF","TE","NORMAL","ADD",2025-10-18 23:06:33.252,2025
+"JC",6,"Take It To The HAUSCH",-16026,"Seahawks D/ST","SEA","DST","NORMAL","ADD",2025-10-29 07:38:12.548,2025
+"JC",6,"Take It To The HAUSCH",5081397,"Dylan Sampson","CLE","RB","NORMAL","ADD",2025-12-24 08:37:56.502,2025
+"JC",6,"Take It To The HAUSCH",4259147,"Jake Tonges","SFO","TE","NORMAL","ADD",2025-12-24 08:37:56.504,2025
+"JC",6,"Take It To The HAUSCH",2576925,"Darren Waller","MIA","TE","NORMAL","ADD",2025-12-24 08:37:56.506,2025
+"JC",6,"Take It To The HAUSCH",4686361,"Cam Little","JAC","K","NORMAL","ADD",2025-12-24 08:37:56.507,2025
+"JC",6,"Take It To The HAUSCH",4710855,"Konata Mumpfield","LAR","WR","NORMAL","ADD",2025-12-25 22:08:46.887,2025
+"T",7,"The Warren Iraq",4241389,"CeeDee Lamb","DAL","WR","NORMAL","DRAFT",2025-09-01 19:19:06.295,2025
+"T",7,"The Warren Iraq",4362238,"Chase Brown","CIN","RB","NORMAL","DRAFT",2025-09-01 19:19:06.295,2025
+"T",7,"The Warren Iraq",4432710,"TreVeyon Henderson","NEP","RB","NORMAL","DRAFT",2025-09-01 19:19:06.295,2025
+"T",7,"The Warren Iraq",3915416,"DJ Moore","CHI","WR","NORMAL","DRAFT",2025-09-01 19:19:06.295,2025
+"T",7,"The Warren Iraq",4241463,"Jerry Jeudy","CLE","WR","NORMAL","DRAFT",2025-09-01 19:19:06.296,2025
+"T",7,"The Warren Iraq",4431299,"Rome Odunze","CHI","WR","NORMAL","DRAFT",2025-09-01 19:19:06.296,2025
+"T",7,"The Warren Iraq",3116165,"Chris Godwin Jr.","TBB","WR","NORMAL","DRAFT",2025-09-01 19:19:06.296,2025
+"T",7,"The Warren Iraq",15835,"Zach Ertz","WAS","TE","NORMAL","ADD",2025-09-11 00:02:16.999,2025
+"T",7,"The Warren Iraq",4428718,"Tre Tucker","OAK","WR","NORMAL","ADD",2025-09-24 08:02:27.152,2025
+"T",7,"The Warren Iraq",3054850,"Alvin Kamara","NOS","RB","NORMAL","TRADE",2025-10-23 21:33:50.708,2025
+"T",7,"The Warren Iraq",4242355,"Jake Ferguson","DAL","TE","NORMAL","TRADE",2025-10-23 21:33:50.708,2025
+"T",7,"The Warren Iraq",12483,"Matthew Stafford","LAR","QB","NORMAL","TRADE",2025-10-23 21:33:50.708,2025
+"T",7,"The Warren Iraq",17427,"Cairo Santos","CHI","K","NORMAL","ADD",2025-10-30 22:00:16.298,2025
+"T",7,"The Warren Iraq",-16030,"Jaguars D/ST","JAC","DST","NORMAL","ADD",2025-11-20 22:39:31.398,2025
+"T",7,"The Warren Iraq",3059915,"Kareem Hunt","KCC","RB","NORMAL","ADD",2025-12-04 23:32:32.792,2025
+"MitchD",8,"Tet Offensive",4374302,"Amon-Ra St. Brown","DET","WR","NORMAL","DRAFT",2025-09-01 19:20:06.764,2025
+"MitchD",8,"Tet Offensive",4429160,"De'Von Achane","MIA","RB","NORMAL","DRAFT",2025-09-01 19:20:06.764,2025
+"MitchD",8,"Tet Offensive",4426348,"Jayden Daniels","WAS","QB","NORMAL","DRAFT",2025-09-01 19:20:06.764,2025
+"MitchD",8,"Tet Offensive",4685472,"Tetairoa McMillan","CAR","WR","NORMAL","DRAFT",2025-09-01 19:20:06.764,2025
+"MitchD",8,"Tet Offensive",4426354,"George Pickens","DAL","WR","NORMAL","DRAFT",2025-09-01 19:20:06.764,2025
+"MitchD",8,"Tet Offensive",4567750,"Emeka Egbuka","TBB","WR","NORMAL","DRAFT",2025-09-01 19:20:06.764,2025
+"MitchD",8,"Tet Offensive",2976212,"Stefon Diggs","NEP","WR","NORMAL","DRAFT",2025-09-01 19:20:06.764,2025
+"MitchD",8,"Tet Offensive",4373626,"Tyler Allgeier","ATL","RB","NORMAL","DRAFT",2025-09-01 19:20:06.764,2025
+"MitchD",8,"Tet Offensive",4430968,"Kimani Vidal","LAC","RB","NORMAL","ADD",2025-10-08 07:46:49.161,2025
+"MitchD",8,"Tet Offensive",5083076,"Harold Fannin Jr.","CLE","TE","NORMAL","ADD",2025-10-15 07:14:26.262,2025
+"MitchD",8,"Tet Offensive",4689936,"Jake Bates","DET","K","NORMAL","ADD",2025-11-12 08:06:31.077,2025
+"MitchD",8,"Tet Offensive",4241416,"Chuba Hubbard","CAR","RB","NORMAL","ADD",2025-12-03 09:26:31.58,2025
+"MitchD",8,"Tet Offensive",4240657,"Michael Carter","ARI","RB","NORMAL","ADD",2025-12-17 09:00:09.987,2025
+"MitchD",8,"Tet Offensive",4242557,"Colby Parkinson","LAR","TE","NORMAL","ADD",2025-12-17 09:00:09.989,2025
+"MitchD",8,"Tet Offensive",4360689,"Tyler Shough","NOS","QB","NORMAL","ADD",2025-12-18 17:12:27.07,2025
+"MitchD",8,"Tet Offensive",-16014,"Rams D/ST","LAR","DST","NORMAL","ADD",2025-12-25 13:01:57.152,2025
+"MitchD",8,"Tet Offensive",4242512,"Malik Willis","GBP","QB","NORMAL","ADD",2025-12-27 02:50:27.18,2025
+"Sindy",9,"Sindy's  Studs",3043078,"Derrick Henry","BAL","RB","NORMAL","DRAFT",2025-09-01 19:21:12.563,2025
+"Sindy",9,"Sindy's  Studs",4047365,"Josh Jacobs","GBP","RB","NORMAL","DRAFT",2025-09-01 19:21:12.563,2025
+"Sindy",9,"Sindy's  Studs",4040715,"Jalen Hurts","PHI","QB","NORMAL","DRAFT",2025-09-01 19:21:12.563,2025
+"Sindy",9,"Sindy's  Studs",4036133,"T.J. Hockenson","MIN","TE","NORMAL","DRAFT",2025-09-01 19:21:12.563,2025
+"Sindy",9,"Sindy's  Studs",4239996,"Travis Etienne Jr.","JAC","RB","NORMAL","DRAFT",2025-09-01 19:21:12.563,2025
+"Sindy",9,"Sindy's  Studs",15818,"Keenan Allen","LAC","WR","NORMAL","DRAFT",2025-09-01 19:21:12.563,2025
+"Sindy",9,"Sindy's  Studs",4569603,"Malik Washington","MIA","WR","NORMAL","ADD",2025-09-28 13:27:37.843,2025
+"Sindy",9,"Sindy's  Studs",2473037,"Jason Myers","SEA","K","NORMAL","ADD",2025-10-01 08:11:34.302,2025
+"Sindy",9,"Sindy's  Studs",3912547,"Sam Darnold","SEA","QB","NORMAL","ADD",2025-10-29 07:38:12.547,2025
+"Sindy",9,"Sindy's  Studs",4360078,"Alec Pierce","IND","WR","NORMAL","ADD",2025-11-05 08:03:51.516,2025
+"Sindy",9,"Sindy's  Studs",3051876,"Evan Engram","DEN","TE","NORMAL","ADD",2025-12-07 17:01:41.177,2025
+"Sindy",9,"Sindy's  Studs",4360516,"Tyrone Tracy Jr.","NYG","RB","NORMAL","ADD",2025-12-10 08:08:30.1,2025
+"Sindy",9,"Sindy's  Studs",-16019,"Giants D/ST","NYG","DST","NORMAL","ADD",2025-12-14 15:19:31.31,2025
+"Sindy",9,"Sindy's  Studs",4431280,"Troy Franklin","DEN","WR","NORMAL","ADD",2025-12-24 19:19:14.832,2025
+"Sindy",9,"Sindy's  Studs",2991662,"Mack Hollins","NEP","WR","NORMAL","ADD",2025-12-24 19:22:07.241,2025
+"Sindy",9,"Sindy's  Studs",4576297,"AJ Barner","SEA","TE","NORMAL","ADD",2025-12-24 19:22:45.928,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4362628,"Ja'Marr Chase","CIN","WR","NORMAL","DRAFT",2025-09-01 19:22:04.951,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4242335,"Jonathan Taylor","IND","RB","NORMAL","DRAFT",2025-09-01 19:22:04.951,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4430737,"Kyren Williams","LAR","RB","NORMAL","DRAFT",2025-09-01 19:22:04.951,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3128429,"Courtland Sutton","DEN","WR","NORMAL","DRAFT",2025-09-01 19:22:04.951,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3915511,"Joe Burrow","CIN","QB","NORMAL","DRAFT",2025-09-01 19:22:04.951,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4428331,"Rashee Rice","KCC","WR","NORMAL","DRAFT",2025-09-01 19:22:04.951,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4575131,"Jacory Croskey-Merritt","WAS","RB","NORMAL","DRAFT",2025-09-01 19:22:04.951,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4360248,"Kyle Pitts Sr.","ATL","TE","NORMAL","DRAFT",2025-09-01 19:22:04.951,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4569173,"Rhamondre Stevenson","NEP","RB","NORMAL","TRADE",2025-09-11 01:04:41.249,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3917792,"Daniel Jones","IND","QB","NORMAL","ADD",2025-09-17 07:13:42.517,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4689114,"Jaxson Dart","NYG","QB","NORMAL","ADD",2025-09-24 08:02:27.19,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16005,"Browns D/ST","CLE","DST","NORMAL","ADD",2025-11-05 16:06:58.383,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3117256,"Dalton Schultz","HOU","TE","NORMAL","ADD",2025-11-07 00:25:01.724,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4569923,"Andy Borregales","NEP","K","NORMAL","ADD",2025-11-21 16:52:15.471,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4682652,"Devin Neal","NOS","RB","NORMAL","ADD",2025-11-23 17:13:01.224,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16018,"Saints D/ST","NOS","DST","NORMAL","ADD",2025-12-14 15:33:48.069,2025
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",2983509,"Dare Ogunbowale","HOU","RB","NORMAL","ADD",2025-12-21 17:47:32.816,2025
+"Dave",11,"Heavy D",4430807,"Bijan Robinson","ATL","RB","NORMAL","DRAFT",2025-09-01 19:23:08.589,2025
+"Dave",11,"Heavy D",4596448,"Bucky Irving","TBB","RB","NORMAL","DRAFT",2025-09-01 19:23:08.589,2025
+"Dave",11,"Heavy D",4361307,"Trey McBride","ARI","TE","NORMAL","DRAFT",2025-09-01 19:23:08.589,2025
+"Dave",11,"Heavy D",16800,"Davante Adams","LAR","WR","NORMAL","DRAFT",2025-09-01 19:23:08.589,2025
+"Dave",11,"Heavy D",4241478,"DeVonta Smith","PHI","WR","NORMAL","DRAFT",2025-09-01 19:23:08.589,2025
+"Dave",11,"Heavy D",4035538,"David Montgomery","HOU","RB","NORMAL","DRAFT",2025-09-01 19:23:08.589,2025
+"Dave",11,"Heavy D",3126486,"Deebo Samuel","WAS","WR","NORMAL","DRAFT",2025-09-01 19:23:08.589,2025
+"Dave",11,"Heavy D",3121023,"Dallas Goedert","PHI","TE","NORMAL","DRAFT",2025-09-01 19:23:08.589,2025
+"Dave",11,"Heavy D",4241372,"Hollywood Brown","KCC","WR","NORMAL","ADD",2025-10-04 07:36:41.787,2025
+"Dave",11,"Heavy D",3046779,"Jared Goff","DET","QB","NORMAL","ADD",2025-10-12 05:01:28.523,2025
+"Dave",11,"Heavy D",4362249,"Jayden Reed","GBP","WR","NORMAL","ADD",2025-10-19 07:28:27.337,2025
+"Dave",11,"Heavy D",4431268,"Chimere Dike","TEN","WR","NORMAL","ADD",2025-10-30 23:28:45.777,2025
+"Dave",11,"Heavy D",-16023,"Steelers D/ST","PIT","DST","NORMAL","ADD",2025-11-06 23:05:39.872,2025
+"Dave",11,"Heavy D",2971573,"Ka'imi Fairbairn","HOU","K","NORMAL","ADD",2025-11-20 00:30:23.999,2025
+"Dave",11,"Heavy D",4360310,"Trevor Lawrence","JAC","QB","NORMAL","ADD",2025-12-07 07:32:49.028,2025
+"Dave",11,"Heavy D",-16016,"Vikings D/ST","MIN","DST","NORMAL","ADD",2025-12-21 06:05:02.434,2025
+"Buchy",12,"Small Nix Energy",4890973,"Ashton Jeanty","OAK","RB","NORMAL","DRAFT",2025-09-01 19:23:54.676,2025
+"Buchy",12,"Small Nix Energy",4685382,"Omarion Hampton","LAC","RB","NORMAL","DRAFT",2025-09-01 19:23:54.676,2025
+"Buchy",12,"Small Nix Energy",4432708,"Marvin Harrison Jr.","ARI","WR","NORMAL","DRAFT",2025-09-01 19:23:54.676,2025
+"Buchy",12,"Small Nix Energy",4429615,"Zay Flowers","BAL","WR","NORMAL","DRAFT",2025-09-01 19:23:54.676,2025
+"Buchy",12,"Small Nix Energy",4426338,"Bo Nix","DEN","QB","NORMAL","DRAFT",2025-09-01 19:23:54.676,2025
+"Buchy",12,"Small Nix Energy",4431459,"Tyler Warren","IND","TE","NORMAL","DRAFT",2025-09-01 19:23:54.676,2025
+"Buchy",12,"Small Nix Energy",4040655,"Darnell Mooney","ATL","WR","NORMAL","DRAFT",2025-09-01 19:23:54.676,2025
+"Buchy",12,"Small Nix Energy",4431452,"Drake Maye","NEP","QB","NORMAL","DRAFT",2025-09-01 19:23:54.676,2025
+"Buchy",12,"Small Nix Energy",4429022,"Kayshon Boutte","NEP","WR","NORMAL","ADD",2025-09-10 07:34:28.137,2025
+"Buchy",12,"Small Nix Energy",4361529,"Isiah Pacheco","KCC","RB","NORMAL","TRADE",2025-09-11 01:04:41.249,2025
+"Buchy",12,"Small Nix Energy",-16017,"Patriots D/ST","NEP","DST","NORMAL","ADD",2025-10-09 16:22:40.198,2025
+"Buchy",12,"Small Nix Energy",4432620,"Parker Washington","JAC","WR","NORMAL","ADD",2025-10-31 19:38:52.845,2025
+"Buchy",12,"Small Nix Energy",4360761,"Michael Wilson","ARI","WR","NORMAL","ADD",2025-11-13 13:58:53.391,2025
+"Buchy",12,"Small Nix Energy",3050478,"Jake Elliott","PHI","K","NORMAL","ADD",2025-11-15 19:52:10.773,2025
+"Buchy",12,"Small Nix Energy",-16027,"Buccaneers D/ST","TBB","DST","NORMAL","ADD",2025-12-04 22:34:27.431,2025
+"Buchy",12,"Small Nix Energy",4569559,"Devaughn Vele","NOS","WR","NORMAL","ADD",2025-12-04 22:36:19.114,2025

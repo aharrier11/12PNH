@@ -1,0 +1,193 @@
+"manager","franchise_id","franchise_name","player_id","player_name","team","pos","status","acquisition_type","acquisition_date","season"
+"AL",1,"The Wild Kaep",11289,"Ray Rice","BAL","RB","NORMAL",,,2012
+"AL",1,"The Wild Kaep",13983,"A.J. Green","CIN","WR","NORMAL",,,2012
+"AL",1,"The Wild Kaep",9646,"Maurice Jones-Drew","JAC","RB","NORMAL",,,2012
+"AL",1,"The Wild Kaep",5362,"Antonio Gates","LAC","TE","NORMAL",,,2012
+"AL",1,"The Wild Kaep",12568,"Brian Hartline","MIA","WR","NORMAL",,,2012
+"AL",1,"The Wild Kaep",13228,"Jermaine Gresham","CIN","TE","NORMAL",,,2012
+"AL",1,"The Wild Kaep",10447,"Calvin Johnson","DET","WR","NORMAL",,,2012
+"AL",1,"The Wild Kaep",12570,"Darrius Heyward-Bey","OAK","WR","NORMAL",,,2012
+"AL",1,"The Wild Kaep",-16007,"Broncos D/ST","DEN","DST","NORMAL",,,2012
+"AL",1,"The Wild Kaep",12516,"Knowshon Moreno","DEN","RB","NORMAL",,,2012
+"AL",1,"The Wild Kaep",14001,"Colin Kaepernick","SFO","QB","NORMAL",,,2012
+"AL",1,"The Wild Kaep",-16020,"Jets D/ST","NYJ","DST","NORMAL",,,2012
+"AL",1,"The Wild Kaep",9361,"Shaun Suisham","PIT","K","NORMAL",,,2012
+"AL",1,"The Wild Kaep",13197,"Sam Bradford","LAR","QB","NORMAL",,,2012
+"AL",1,"The Wild Kaep",15391,"Rod Streater","OAK","WR","NORMAL",,,2012
+"AL",1,"The Wild Kaep",13226,"Andre Roberts","ARI","WR","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",2330,"Tom Brady","NEP","QB","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",13553,"Victor Cruz","NYG","WR","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",5549,"Steven Jackson","LAR","RB","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",14884,"Trent Richardson","CLE","RB","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",10467,"Dwayne Bowe","KCC","WR","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",11247,"Jonathan Stewart","CAR","RB","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",14153,"Denarius Moore","OAK","WR","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",9307,"Nate Washington","TEN","WR","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",9613,"DeAngelo Williams","CAR","RB","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",10605,"Brent Celek","PHI","TE","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",11257,"Rashard Mendenhall","PIT","RB","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",286,"Jason Hanson","DET","K","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",12489,"Donald Brown","IND","RB","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",9400,"Lance Moore","NOS","WR","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",4482,"Dallas Clark","TBB","TE","NORMAL",,,2012
+"Brian",2,"Rip Torn 2: Torn's Revenge",-16014,"Rams D/ST","LAR","DST","NORMAL",,,2012
+"Tex",3,"Miles Bustin",12497,"Arian Foster","HOU","RB","NORMAL",,,2012
+"Tex",3,"Miles Bustin",13994,"Cam Newton","CAR","QB","NORMAL",,,2012
+"Tex",3,"Miles Bustin",11270,"Jordy Nelson","GBP","WR","NORMAL",,,2012
+"Tex",3,"Miles Bustin",13215,"Dez Bryant","DAL","WR","NORMAL",,,2012
+"Tex",3,"Miles Bustin",11325,"Jermichael Finley","GBP","TE","NORMAL",,,2012
+"Tex",3,"Miles Bustin",11754,"BenJarvus Green-Ellis","CIN","RB","NORMAL",,,2012
+"Tex",3,"Miles Bustin",10147,"Miles Austin","DAL","WR","NORMAL",,,2012
+"Tex",3,"Miles Bustin",4512,"Anquan Boldin","BAL","WR","NORMAL",,,2012
+"Tex",3,"Miles Bustin",9704,"Stephen Gostkowski","NEP","K","NORMAL",,,2012
+"Tex",3,"Miles Bustin",14193,"Jacquizz Rodgers","ATL","RB","NORMAL",,,2012
+"Tex",3,"Miles Bustin",14151,"Jeremy Kerley","NYJ","WR","NORMAL",,,2012
+"Tex",3,"Miles Bustin",12705,"Brandon Myers","OAK","TE","NORMAL",,,2012
+"Tex",3,"Miles Bustin",-16015,"Dolphins D/ST","MIA","DST","NORMAL",,,2012
+"Tex",3,"Miles Bustin",12490,"Andre Brown","NYG","RB","NORMAL",,,2012
+"Tex",3,"Miles Bustin",11678,"Davone Bess","MIA","WR","NORMAL",,,2012
+"Tex",3,"Miles Bustin",-16024,"Chargers D/ST","LAC","DST","NORMAL",,,2012
+"Ron",4,"Poon Squad",8439,"Aaron Rodgers","GBP","QB","NORMAL",,,2012
+"Ron",4,"Poon Squad",9705,"Brandon Marshall","CHI","WR","NORMAL",,,2012
+"Ron",4,"Poon Squad",9588,"Reggie Bush","MIA","RB","NORMAL",,,2012
+"Ron",4,"Poon Squad",9838,"Marques Colston","NOS","WR","NORMAL",,,2012
+"Ron",4,"Poon Squad",12563,"Michael Crabtree","SFO","WR","NORMAL",,,2012
+"Ron",4,"Poon Squad",9684,"Owen Daniels","HOU","TE","NORMAL",,,2012
+"Ron",4,"Poon Squad",-16003,"Bears D/ST","CHI","DST","NORMAL",,,2012
+"Ron",4,"Poon Squad",15009,"Alfred Morris","WAS","RB","NORMAL",,,2012
+"Ron",4,"Poon Squad",14909,"Kendall Wright","TEN","WR","NORMAL",,,2012
+"Ron",4,"Poon Squad",3413,"Lawrence Tynes","NYG","K","NORMAL",,,2012
+"Ron",4,"Poon Squad",5536,"Ben Roethlisberger","PIT","QB","NORMAL",,,2012
+"Ron",4,"Poon Squad",-16010,"Titans D/ST","TEN","DST","NORMAL",,,2012
+"Ron",4,"Poon Squad",12569,"Percy Harvin","MIN","WR","NORMAL",,,2012
+"Ron",4,"Poon Squad",4481,"Willis McGahee","DEN","RB","NORMAL",,,2012
+"Ron",4,"Poon Squad",11717,"Marcel Reece","OAK","RB","NORMAL",,,2012
+"Ron",4,"Poon Squad",10195,"Fred Jackson","BUF","RB","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",8442,"Roddy White","ATL","WR","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",12601,"Mike Wallace","PIT","WR","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",5941,"Wes Welker","NEP","WR","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",5526,"Eli Manning","NYG","QB","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",10452,"Adrian Peterson","MIN","RB","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",12500,"Shonn Greene","NYJ","RB","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",4333,"Matt Bryant","ATL","K","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",14901,"Dwayne Allen","IND","TE","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",11439,"Pierre Garcon","WAS","WR","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",5209,"Tony Romo","DAL","QB","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",12473,"Josh Freeman","TBB","QB","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",14924,"T.Y. Hilton","IND","WR","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",-16009,"Packers D/ST","GBP","DST","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",14129,"Bilal Powell","NYJ","RB","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",13231,"Dennis Pitta","BAL","TE","NORMAL",,,2012
+"Drew",5,"Taiwan it  that way",12499,"Mike Goodson","OAK","RB","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",11258,"Chris Johnson","TEN","RB","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",11238,"Darren McFadden","OAK","RB","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",10456,"Marshawn Lynch","SEA","RB","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",13934,"Antonio Brown","PIT","WR","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",11237,"Matt Ryan","ATL","QB","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",2578,"Reggie Wayne","IND","WR","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",14053,"Randall Cobb","GBP","WR","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",11295,"Martellus Bennett","NYG","TE","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",13271,"Eric Decker","DEN","WR","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",14894,"Robert Turbin","SEA","RB","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",8612,"Joel Dreessen","DEN","TE","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",13935,"Danario Alexander","LAC","WR","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",11912,"Lance Ball","DEN","RB","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",1440,"Phil Dawson","CLE","K","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",15705,"Josh Gordon","CLE","WR","NORMAL",,,2012
+"JC",6,"Too Hot to  Randall",-16028,"Redskins D/ST","WAS","DST","NORMAL",,,2012
+"T",7,"Charles In Charge",12514,"LeSean McCoy","PHI","RB","NORMAL",,,2012
+"T",7,"Charles In Charge",8544,"Darren Sproles","NOS","RB","NORMAL",,,2012
+"T",7,"Charles In Charge",11307,"Jamaal Charles","KCC","RB","NORMAL",,,2012
+"T",7,"Charles In Charge",1231,"Tony Gonzalez","ATL","TE","NORMAL",,,2012
+"T",7,"Charles In Charge",14032,"Torrey Smith","BAL","WR","NORMAL",,,2012
+"T",7,"Charles In Charge",15111,"Daryl Richardson","LAR","RB","NORMAL",,,2012
+"T",7,"Charles In Charge",-16005,"Browns D/ST","CLE","DST","NORMAL",,,2012
+"T",7,"Charles In Charge",14874,"Andrew Luck","IND","QB","NORMAL",,,2012
+"T",7,"Charles In Charge",12586,"Hakeem Nicks","NYG","WR","NORMAL",,,2012
+"T",7,"Charles In Charge",15092,"Bryce Brown","PHI","RB","NORMAL",,,2012
+"T",7,"Charles In Charge",13217,"Golden Tate","SEA","WR","NORMAL",,,2012
+"T",7,"Charles In Charge",14017,"Shane Vereen","NEP","RB","NORMAL",,,2012
+"T",7,"Charles In Charge",12519,"Cedric Peerman","CIN","RB","NORMAL",,,2012
+"T",7,"Charles In Charge",14518,"Shaun Draughn","KCC","RB","NORMAL",,,2012
+"T",7,"Charles In Charge",-16029,"Panthers D/ST","CAR","DST","NORMAL",,,2012
+"T",7,"Charles In Charge",11737,"Connor Barth","TBB","K","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",5528,"Larry Fitzgerald","ARI","WR","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",9638,"Greg Jennings","GBP","WR","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",1428,"Peyton Manning","DEN","QB","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",2622,"Steve Smith","CAR","WR","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",4527,"Jason Witten","DAL","TE","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",13210,"Ben Tate","HOU","RB","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",-16034,"Texans D/ST","HOU","DST","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",14052,"Mikel Leshoure","DET","RB","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",14012,"Andy Dalton","CIN","QB","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",8444,"Heath Miller","PIT","TE","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",10522,"James Jones","GBP","WR","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",15058,"Blair Walsh","MIN","K","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",10488,"Sidney Rice","SEA","WR","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",13536,"Joique Bell","DET","RB","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",12567,"Brandon Gibson","LAR","WR","NORMAL",,,2012
+"MitchD",8,"Loo whooooo Leshoure Sr.",14101,"Greg McElroy","NYJ","QB","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",11278,"Matt Forte","CHI","RB","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",12483,"Matthew Stafford","DET","QB","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",14005,"DeMarco Murray","DAL","RB","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",8475,"Vincent Jackson","TBB","WR","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",13216,"Demaryius Thomas","DEN","WR","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",-16025,"49ers D/ST","SFO","DST","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",2148,"Sebastian Janikowski","OAK","K","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",10544,"Michael Bush","CHI","RB","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",12579,"Jeremy Maclin","PHI","WR","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",2564,"Santana Moss","WAS","WR","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",13206,"Jonathan Dwyer","PIT","RB","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",13981,"Mark Ingram","NOS","RB","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",14054,"Kyle Rudolph","MIN","TE","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",11256,"Felix Jones","DAL","RB","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",-16016,"Vikings D/ST","MIN","DST","NORMAL",,,2012
+"Sindy",9,"Sindy's  Studs",-16013,"Raiders D/ST","OAK","DST","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",13232,"Jimmy Graham","NOS","TE","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",13229,"Rob Gronkowski","NEP","TE","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",14885,"Doug Martin","TBB","RB","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",12556,"Kenny Britt","TEN","WR","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",12898,"Isaac Redman","PIT","RB","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",14024,"Greg Little","CLE","WR","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",11674,"Danny Amendola","LAR","WR","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",14028,"Stevan Ridley","NEP","RB","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",10475,"Greg Olsen","CAR","TE","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",11122,"Matt Prater","DEN","K","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",11267,"Donnie Avery","IND","WR","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",14898,"Vick Ballard","IND","RB","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",-16033,"Ravens D/ST","BAL","DST","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",14875,"Robert Griffin III","WAS","QB","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",14881,"Russell Wilson","SEA","QB","NORMAL",,,2012
+"Jimmer",10,"MJD On Tap",14880,"Kirk Cousins","WAS","QB","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",2580,"Drew Brees","NOS","QB","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",4461,"Andre Johnson","HOU","WR","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",11283,"DeSean Jackson","PHI","WR","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",8479,"Frank Gore","SFO","RB","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",13230,"Aaron Hernandez","NEP","TE","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",5679,"Michael Turner","ATL","RB","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",14907,"Justin Blackmon","JAC","WR","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",12549,"Brandon Pettigrew","DET","TE","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",11329,"Mario Manningham","SFO","WR","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",-16004,"Bengals D/ST","CIN","DST","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",-16022,"Cardinals D/ST","ARI","DST","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",10572,"Scott Chandler","BUF","TE","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",11458,"Steve Johnson","BUF","WR","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",8417,"Ronnie Brown","LAC","RB","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",6016,"Malcom Floyd","LAC","WR","NORMAL",,,2012
+"Dave",11,"1pimp 11hoes",11543,"Garrett Hartley","NOS","K","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",13982,"Julio Jones","ATL","WR","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",9592,"Vernon Davis","SFO","TE","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",10693,"Ahmad Bradshaw","NYG","RB","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",-16017,"Patriots D/ST","NEP","DST","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",14055,"Alex Green","GBP","RB","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",15683,"Justin Tucker","BAL","K","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",4582,"Brandon Lloyd","NEP","WR","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",13489,"Mike Williams","TBB","WR","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",13203,"C.J. Spiller","BUF","RB","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",14184,"Cecil Shorts","JAC","WR","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",5615,"Matt Schaub","HOU","QB","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",15078,"Chris Givens","LAR","WR","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",9614,"Marcedes Lewis","JAC","TE","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",14887,"David Wilson","NYG","RB","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",9647,"Tony Scheffler","DET","TE","NORMAL",,,2012
+"Buchy",12,"Eat My Shorts",4459,"Carson Palmer","OAK","QB","NORMAL",,,2012

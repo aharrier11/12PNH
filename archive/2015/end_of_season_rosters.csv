@@ -1,0 +1,195 @@
+"manager","franchise_id","franchise_name","player_id","player_name","team","pos","status","acquisition_type","acquisition_date","season"
+"AL",1,"Jeff Janis Super Star",16733,"Odell Beckham Jr.","NYG","WR","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",10447,"Calvin Johnson","DET","WR","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",16763,"Jordan Matthews","PHI","WR","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",2508176,"David Johnson","ARI","RB","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",5362,"Antonio Gates","LAC","TE","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",-16007,"Broncos D/ST","DEN","DST","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",13994,"Cam Newton","CAR","QB","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",15994,"Theo Riddick","DET","RB","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",14908,"Michael Floyd","ARI","WR","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",5557,"Benjamin Watson","BAL","TE","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",13204,"Ryan Mathews","PHI","RB","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",17427,"Cairo Santos","KCC","K","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",2576623,"DeVante Parker","MIA","WR","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",8664,"Ryan Fitzpatrick","NYJ","QB","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",11383,"Tim Hightower","NOS","RB","NORMAL",,,2015
+"AL",1,"Jeff Janis Super Star",16960,"Jeff Janis","GBP","WR","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",14053,"Randall Cobb","GBP","WR","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",16040,"C.J. Anderson","DEN","RB","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",15893,"Andre Ellington","ARI","RB","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",15847,"Travis Kelce","KCC","TE","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",2330,"Tom Brady","NEP","QB","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",8475,"Vincent Jackson","TBB","WR","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",16944,"Devonta Freeman","ATL","RB","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",5528,"Larry Fitzgerald","ARI","WR","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",-16014,"Rams D/ST","LAR","DST","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",15072,"Marvin Jones","DET","WR","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",14911,"Rueben Randle","PHI","WR","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",11247,"Jonathan Stewart","CAR","RB","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",14269,"Dontrelle Inman","LAC","WR","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",12460,"Graham Gano","CAR","K","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",-16003,"Bears D/ST","CHI","DST","NORMAL",,,2015
+"Brian",2,"Mr. Meeseeks",2577327,"Tyler Lockett","SEA","WR","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",10452,"Adrian Peterson","MIN","RB","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",15795,"DeAndre Hopkins","HOU","WR","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",14881,"Russell Wilson","SEA","QB","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",14909,"Kendall Wright","TEN","WR","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",15826,"Giovani Bernard","CIN","RB","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",14189,"Jordan Cameron","MIA","TE","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",11238,"Darren McFadden","DAL","RB","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",14017,"Shane Vereen","NYG","RB","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",12579,"Jeremy Maclin","KCC","WR","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",2576980,"Marcus Mariota","TEN","QB","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",2148,"Sebastian Janikowski","OAK","K","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",15880,"Robert Woods","BUF","WR","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",8444,"Heath Miller","PIT","TE","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",11373,"Jacob Tamme","ATL","TE","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",15951,"Denard Robinson","JAC","RB","NORMAL",,,2015
+"Tex",3,"DeAndre Hopkins Sloan Kettering",-16023,"Steelers D/ST","PIT","DST","NORMAL",,,2015
+"Ron",4,"Poon Squad",13934,"Antonio Brown","PIT","WR","NORMAL",,,2015
+"Ron",4,"Poon Squad",13983,"A.J. Green","CIN","WR","NORMAL",,,2015
+"Ron",4,"Poon Squad",2977644,"Todd Gurley","LAR","RB","NORMAL",,,2015
+"Ron",4,"Poon Squad",2976516,"T.J. Yeldon","JAC","RB","NORMAL",,,2015
+"Ron",4,"Poon Squad",14876,"Ryan Tannehill","MIA","QB","NORMAL",,,2015
+"Ron",4,"Poon Squad",-16022,"Cardinals D/ST","ARI","DST","NORMAL",,,2015
+"Ron",4,"Poon Squad",14163,"Tyrod Taylor","BUF","QB","NORMAL",,,2015
+"Ron",4,"Poon Squad",2976499,"Amari Cooper","OAK","WR","NORMAL",,,2015
+"Ron",4,"Poon Squad",11364,"Gary Barnidge","CLE","TE","NORMAL",,,2015
+"Ron",4,"Poon Squad",15873,"Markus Wheaton","PIT","WR","NORMAL",,,2015
+"Ron",4,"Poon Squad",14129,"Bilal Powell","NYJ","RB","NORMAL",,,2015
+"Ron",4,"Poon Squad",17372,"Chris Boswell","PIT","K","NORMAL",,,2015
+"Ron",4,"Poon Squad",3043097,"Cameron Artis-Payne","CAR","RB","NORMAL",,,2015
+"Ron",4,"Poon Squad",-16015,"Dolphins D/ST","MIA","DST","NORMAL",,,2015
+"Ron",4,"Poon Squad",12699,"Zach Miller","CHI","TE","NORMAL",,,2015
+"Ron",4,"Poon Squad",14922,"Mohamed Sanu","ATL","WR","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",14886,"Lamar Miller","HOU","RB","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",16725,"Sammy Watkins","BUF","WR","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",16804,"John Brown","ARI","WR","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",2573300,"Jay Ajayi","MIA","RB","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",11737,"Connor Barth","TBB","K","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",16800,"Davante Adams","GBP","WR","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",9705,"Brandon Marshall","NYJ","WR","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",16803,"Jeremy Hill","CIN","RB","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",14894,"Robert Turbin","IND","RB","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",14204,"Julius Thomas","JAC","TE","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",8442,"Roddy White","ATL","WR","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",10572,"Scott Chandler","NEP","TE","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",-16020,"Jets D/ST","NYJ","DST","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",2579604,"Phillip Dorsett","IND","WR","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",16782,"Jerick McKinnon","MIN","RB","NORMAL",,,2015
+"Drew",5,"Thanks, Frat Ryan",14882,"Kellen Moore","DAL","QB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",13982,"Julio Jones","ATL","WR","NORMAL",,,2015
+"JC",6,"Full HAUSCH",8439,"Aaron Rodgers","GBP","QB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",16790,"Jarvis Landry","MIA","WR","NORMAL",,,2015
+"JC",6,"Full HAUSCH",14885,"Doug Martin","TBB","RB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",13271,"Eric Decker","NYJ","WR","NORMAL",,,2015
+"JC",6,"Full HAUSCH",11923,"Steven Hauschka","SEA","K","NORMAL",,,2015
+"JC",6,"Full HAUSCH",17177,"Allen Hurns","JAC","WR","NORMAL",,,2015
+"JC",6,"Full HAUSCH",17284,"Charcandrick West","KCC","RB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",2976212,"Stefon Diggs","MIN","WR","NORMAL",,,2015
+"JC",6,"Full HAUSCH",2577253,"Javorius Allen","BAL","RB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",16020,"Spencer Ware","KCC","RB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",16783,"Terrance West","BAL","RB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",16795,"Austin Seferian-Jenkins","TBB","TE","NORMAL",,,2015
+"JC",6,"Full HAUSCH",15092,"Bryce Brown","SEA","RB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",15855,"Christine Michael","SEA","RB","NORMAL",,,2015
+"JC",6,"Full HAUSCH",-16010,"Titans D/ST","TEN","DST","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",13215,"Dez Bryant","DAL","WR","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",2971618,"Nelson Agholor","PHI","WR","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",5536,"Ben Roethlisberger","PIT","QB","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",13536,"Joique Bell","DET","RB","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",15878,"Terrance Williams","DAL","WR","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",9704,"Stephen Gostkowski","NEP","K","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",15835,"Zach Ertz","PHI","TE","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",11674,"Danny Amendola","NEP","WR","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",12483,"Matthew Stafford","DET","QB","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",17105,"Antonio Andrews","TEN","RB","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",-16013,"Raiders D/ST","OAK","DST","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",11278,"Matt Forte","NYJ","RB","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",16732,"Eric Ebron","DET","TE","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",14924,"T.Y. Hilton","IND","WR","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",2576434,"Melvin Gordon","LAC","RB","NORMAL",,,2015
+"T",7,"Dez Nuts 2016",10522,"James Jones","GBP","WR","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",15848,"Eddie Lacy","GBP","RB","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",16737,"Mike Evans","TBB","WR","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",2576336,"Ameer Abdullah","DET","RB","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",13217,"Golden Tate","DET","WR","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",11283,"DeSean Jackson","WAS","WR","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",9761,"Delanie Walker","TEN","TE","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",2969962,"Duke Johnson Jr.","CLE","RB","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",14895,"Ronnie Hillman","DEN","RB","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",-16026,"Seahawks D/ST","SEA","DST","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",16749,"Charles Sims","TBB","RB","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",5529,"Philip Rivers","LAC","QB","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",13214,"James Starks","GBP","RB","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",9354,"Robbie Gould","CHI","K","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",12514,"LeSean McCoy","BUF","RB","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",14221,"Doug Baldwin","SEA","WR","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",12649,"Julian Edelman","NEP","WR","NORMAL",,,2015
+"MitchD",8,"Fluke Nukem",14916,"Keshawn Martin","NEP","WR","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",16731,"Brandin Cooks","NOS","WR","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",15920,"Latavius Murray","OAK","RB","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",16799,"Allen Robinson","JAC","WR","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",13587,"Chris Ivory","JAC","RB","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",17133,"Isaiah Crowell","CLE","RB","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",-16029,"Panthers D/ST","CAR","DST","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",4459,"Carson Palmer","ARI","QB","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",16791,"Donte Moncrief","IND","WR","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",15062,"Travis Benjamin","LAC","WR","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",15860,"Jordan Reed","WAS","TE","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",14904,"Ladarius Green","PIT","TE","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",12576,"Brandon LaFell","CIN","WR","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",4680,"Josh Brown","NYG","K","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",15428,"Jermaine Kearse","SEA","WR","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",2473037,"Jason Myers","JAC","K","NORMAL",,,2015
+"Sindy",9,"Sindy's  Studs",-16017,"Patriots D/ST","NEP","DST","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",13229,"Rob Gronkowski","NEP","TE","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",14874,"Andrew Luck","IND","QB","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",16777,"Carlos Hyde","SFO","RB","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",11788,"Danny Woodhead","LAC","RB","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",11458,"Stevie Johnson","LAC","WR","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16034,"Texans D/ST","HOU","DST","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",16724,"Blake Bortles","JAC","QB","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15786,"Tavon Austin","LAR","WR","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",17258,"Willie Snead","NOS","WR","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15102,"Rishard Matthews","TEN","WR","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",9613,"DeAngelo Williams","PIT","RB","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16021,"Eagles D/ST","PHI","DST","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",2512523,"Will Tye","NYG","TE","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",14816,"Kai Forbath","NOS","K","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",14518,"Shaun Draughn","SFO","RB","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",2576303,"David Cobb","TEN","RB","NORMAL",,,2015
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",9307,"Nate Washington","HOU","WR","NORMAL",,,2015
+"Dave",11,"FIST EM",10456,"Marshawn Lynch","SEA","RB","NORMAL",,,2015
+"Dave",11,"FIST EM",14005,"DeMarco Murray","TEN","RB","NORMAL",,,2015
+"Dave",11,"FIST EM",14912,"Alshon Jeffery","CHI","WR","NORMAL",,,2015
+"Dave",11,"FIST EM",13295,"Emmanuel Sanders","DEN","WR","NORMAL",,,2015
+"Dave",11,"FIST EM",2580,"Drew Brees","NOS","QB","NORMAL",,,2015
+"Dave",11,"FIST EM",4527,"Jason Witten","DAL","TE","NORMAL",,,2015
+"Dave",11,"FIST EM",11439,"Pierre Garcon","WAS","WR","NORMAL",,,2015
+"Dave",11,"FIST EM",4512,"Anquan Boldin","SFO","WR","NORMAL",,,2015
+"Dave",11,"FIST EM",15788,"Tyler Eifert","CIN","TE","NORMAL",,,2015
+"Dave",11,"FIST EM",10636,"Mason Crosby","GBP","K","NORMAL",,,2015
+"Dave",11,"FIST EM",6016,"Malcom Floyd","LAC","WR","NORMAL",,,2015
+"Dave",11,"FIST EM",14012,"Andy Dalton","CIN","QB","NORMAL",,,2015
+"Dave",11,"FIST EM",8544,"Darren Sproles","PHI","RB","NORMAL",,,2015
+"Dave",11,"FIST EM",16913,"James White","NEP","RB","NORMAL",,,2015
+"Dave",11,"FIST EM",14184,"Cecil Shorts III","HOU","WR","NORMAL",,,2015
+"Dave",11,"FIST EM",-16004,"Bengals D/ST","CIN","DST","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",13216,"Demaryius Thomas","DEN","WR","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",16886,"Martavis Bryant","PIT","WR","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",12563,"Michael Crabtree","OAK","WR","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",8479,"Frank Gore","IND","RB","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",5526,"Eli Manning","NYG","QB","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",14583,"Kamar Aiken","BAL","WR","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",16757,"Derek Carr","OAK","QB","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",10475,"Greg Olsen","CAR","TE","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",16976,"Chandler Catanzaro","ARI","K","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",2576817,"Karlos Williams","BUF","RB","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",-16002,"Bills D/ST","BUF","DST","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",10453,"Ted Ginn Jr.","CAR","WR","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",-16012,"Chiefs D/ST","KCC","DST","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",15952,"Mike Gillislee","BUF","RB","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",12503,"Rashad Jennings","NYG","RB","NORMAL",,,2015
+"Buchy",12,"Thomas Want Wingies",12489,"Donald Brown","NEP","RB","NORMAL",,,2015

@@ -1,0 +1,197 @@
+"manager","franchise_id","franchise_name","player_id","player_name","team","pos","status","acquisition_type","acquisition_date","season"
+"AL",1,"Rustled Jimmies",3051392,"Ezekiel Elliott","DAL","RB","NORMAL","DRAFT",2018-08-27 02:15:02.818,2018
+"AL",1,"Rustled Jimmies",13229,"Rob Gronkowski","NEP","TE","NORMAL","DRAFT",2018-08-27 02:15:02.819,2018
+"AL",1,"Rustled Jimmies",3116406,"Tyreek Hill","KCC","WR","NORMAL","DRAFT",2018-08-27 02:15:02.819,2018
+"AL",1,"Rustled Jimmies",2577327,"Tyler Lockett","SEA","WR","NORMAL","DRAFT",2018-08-27 02:15:02.819,2018
+"AL",1,"Rustled Jimmies",11237,"Matt Ryan","ATL","QB","NORMAL","ADD",2018-09-26 08:33:39.303,2018
+"AL",1,"Rustled Jimmies",3128720,"Nick Chubb","CLE","RB","NORMAL","ADD",2018-10-03 22:57:34.875,2018
+"AL",1,"Rustled Jimmies",3918298,"Josh Allen","BUF","QB","NORMAL","ADD",2018-12-05 09:33:49.235,2018
+"AL",1,"Rustled Jimmies",3127306,"Dante Pettis","SFO","WR","NORMAL","ADD",2018-12-05 23:33:47.753,2018
+"AL",1,"Rustled Jimmies",16016,"Kenny Stills","MIA","WR","NORMAL","ADD",2018-12-12 09:32:54.061,2018
+"AL",1,"Rustled Jimmies",3054845,"Robert Foster","BUF","WR","NORMAL","ADD",2018-12-16 06:34:17.758,2018
+"AL",1,"Rustled Jimmies",-16006,"Cowboys D/ST","DAL","DST","NORMAL","ADD",2018-12-16 16:17:42.554,2018
+"AL",1,"Rustled Jimmies",1097,"Adam Vinatieri","IND","K","NORMAL","ADD",2018-12-19 09:33:17.644,2018
+"AL",1,"Rustled Jimmies",3915381,"John Kelly","LAR","RB","NORMAL","ADD",2018-12-20 13:31:01.923,2018
+"AL",1,"Rustled Jimmies",16921,"Alfred Blue","HOU","RB","NORMAL","ADD",2018-12-22 17:03:53.14,2018
+"AL",1,"Rustled Jimmies",2991767,"Blake Jarwin","DAL","TE","NORMAL","ADD",2018-12-23 14:52:17.59,2018
+"AL",1,"Rustled Jimmies",16040,"C.J. Anderson","LAR","RB","NORMAL","ADD",2018-12-23 19:39:16.615,2018
+"Brian",2,"Pauly De",15795,"DeAndre Hopkins","HOU","WR","NORMAL","DRAFT",2018-08-27 01:45:08.012,2018
+"Brian",2,"Pauly De",3116593,"Dalvin Cook","MIN","RB","NORMAL","DRAFT",2018-08-27 01:45:08.012,2018
+"Brian",2,"Pauly De",16790,"Jarvis Landry","CLE","WR","NORMAL","DRAFT",2018-08-27 01:45:08.012,2018
+"Brian",2,"Pauly De",10475,"Greg Olsen","CAR","TE","NORMAL","DRAFT",2018-08-27 01:45:08.012,2018
+"Brian",2,"Pauly De",2979477,"Tevin Coleman","ATL","RB","NORMAL","DRAFT",2018-08-27 01:45:08.012,2018
+"Brian",2,"Pauly De",2977609,"Devin Funchess","CAR","WR","NORMAL","DRAFT",2018-08-27 01:45:08.012,2018
+"Brian",2,"Pauly De",2580,"Drew Brees","NOS","QB","NORMAL","DRAFT",2018-08-27 01:45:08.012,2018
+"Brian",2,"Pauly De",2974858,"Kenny Golladay","DET","WR","NORMAL","DRAFT",2018-08-27 01:45:08.013,2018
+"Brian",2,"Pauly De",3049916,"Matt Breida","SFO","RB","NORMAL","DRAFT",2018-08-27 01:45:08.013,2018
+"Brian",2,"Pauly De",3043275,"Austin Hooper","ATL","TE","NORMAL","ADD",2018-10-03 08:33:57.656,2018
+"Brian",2,"Pauly De",-16034,"Texans D/ST","HOU","DST","NORMAL","ADD",2018-10-05 17:22:05.264,2018
+"Brian",2,"Pauly De",9354,"Robbie Gould","SFO","K","NORMAL","ADD",2018-10-31 08:34:31.47,2018
+"Brian",2,"Pauly De",4212909,"David Moore","SEA","WR","NORMAL","ADD",2018-11-02 13:25:22.623,2018
+"Brian",2,"Pauly De",15807,"Cordarrelle Patterson","NEP","WR","NORMAL","ADD",2018-11-08 18:41:45.775,2018
+"Brian",2,"Pauly De",3050487,"Anthony Miller","CHI","WR","NORMAL","ADD",2018-11-14 09:34:13.448,2018
+"Brian",2,"Pauly De",14053,"Randall Cobb","GBP","WR","NORMAL","ADD",2018-11-21 14:23:07.118,2018
+"Tex",3,"Cohen all the way",13934,"Antonio Brown","PIT","WR","NORMAL","DRAFT",2018-08-27 02:19:42.514,2018
+"Tex",3,"Cohen all the way",15818,"Keenan Allen","LAC","WR","NORMAL","DRAFT",2018-08-27 02:19:42.514,2018
+"Tex",3,"Cohen all the way",12514,"LeSean McCoy","BUF","RB","NORMAL","DRAFT",2018-08-27 02:19:42.514,2018
+"Tex",3,"Cohen all the way",8439,"Aaron Rodgers","GBP","QB","NORMAL","DRAFT",2018-08-27 02:19:42.514,2018
+"Tex",3,"Cohen all the way",13981,"Mark Ingram II","NOS","RB","NORMAL","DRAFT",2018-08-27 02:19:42.514,2018
+"Tex",3,"Cohen all the way",16725,"Sammy Watkins","KCC","WR","NORMAL","DRAFT",2018-08-27 02:19:42.514,2018
+"Tex",3,"Cohen all the way",3066158,"Tarik Cohen","CHI","RB","NORMAL","DRAFT",2018-08-27 02:19:42.514,2018
+"Tex",3,"Cohen all the way",15966,"Chris Thompson","WAS","RB","NORMAL","DRAFT",2018-08-27 02:19:42.515,2018
+"Tex",3,"Cohen all the way",2574808,"Robby Anderson","NYJ","WR","NORMAL","DRAFT",2018-08-27 02:19:42.515,2018
+"Tex",3,"Cohen all the way",3139605,"Marlon Mack","IND","RB","NORMAL","DRAFT",2018-08-27 02:19:42.515,2018
+"Tex",3,"Cohen all the way",3040151,"George Kittle","SFO","TE","NORMAL","DRAFT",2018-08-27 02:19:42.515,2018
+"Tex",3,"Cohen all the way",3116165,"Chris Godwin","TBB","WR","NORMAL","DRAFT",2018-08-27 02:19:42.515,2018
+"Tex",3,"Cohen all the way",-16021,"Eagles D/ST","PHI","DST","NORMAL","DRAFT",2018-08-27 02:19:42.515,2018
+"Tex",3,"Cohen all the way",3051902,"Peyton Barber","TBB","RB","NORMAL","ADD",2018-10-11 12:30:22.266,2018
+"Tex",3,"Cohen all the way",2508079,"James O'Shaughnessy","JAC","TE","NORMAL","ADD",2018-11-16 01:08:05.843,2018
+"Tex",3,"Cohen all the way",4333,"Matt Bryant","ATL","K","NORMAL","ADD",2018-11-16 01:08:43.27,2018
+"Tex",3,"Cohen all the way",2576623,"DeVante Parker","MIA","WR","NORMAL","ADD",2018-11-22 17:24:41.044,2018
+"Ron",4,"Poon Squad",3929630,"Saquon Barkley","NYG","RB","NORMAL","DRAFT",2018-08-27 01:47:18.517,2018
+"Ron",4,"Poon Squad",13983,"A.J. Green","CIN","WR","NORMAL","DRAFT",2018-08-27 01:47:18.517,2018
+"Ron",4,"Poon Squad",15847,"Travis Kelce","KCC","TE","NORMAL","DRAFT",2018-08-27 01:47:18.517,2018
+"Ron",4,"Poon Squad",2976499,"Amari Cooper","DAL","WR","NORMAL","DRAFT",2018-08-27 01:47:18.517,2018
+"Ron",4,"Poon Squad",2969962,"Duke Johnson Jr.","CLE","RB","NORMAL","DRAFT",2018-08-27 01:47:18.517,2018
+"Ron",4,"Poon Squad",15880,"Robert Woods","LAR","WR","NORMAL","DRAFT",2018-08-27 01:47:18.518,2018
+"Ron",4,"Poon Squad",2330,"Tom Brady","NEP","QB","NORMAL","DRAFT",2018-08-27 01:47:18.518,2018
+"Ron",4,"Poon Squad",15860,"Jordan Reed","WAS","TE","NORMAL","DRAFT",2018-08-27 01:47:18.518,2018
+"Ron",4,"Poon Squad",5536,"Ben Roethlisberger","PIT","QB","NORMAL","ADD",2018-08-28 08:31:48.623,2018
+"Ron",4,"Poon Squad",-16003,"Bears D/ST","CHI","DST","NORMAL","ADD",2018-09-03 01:23:30.67,2018
+"Ron",4,"Poon Squad",3052117,"Phillip Lindsay","DEN","RB","NORMAL","ADD",2018-09-12 08:33:42.802,2018
+"Ron",4,"Poon Squad",17258,"Willie Snead IV","BAL","WR","NORMAL","ADD",2018-10-10 08:34:04.515,2018
+"Ron",4,"Poon Squad",2971573,"Ka'imi Fairbairn","HOU","K","NORMAL","ADD",2018-10-24 08:33:59.433,2018
+"Ron",4,"Poon Squad",3039707,"Mitchell Trubisky","CHI","QB","NORMAL","ADD",2018-11-02 08:31:54.277,2018
+"Ron",4,"Poon Squad",2577417,"Dak Prescott","DAL","QB","NORMAL","ADD",2018-11-28 09:33:41.018,2018
+"Ron",4,"Poon Squad",3059722,"Zay Jones","BUF","WR","NORMAL","ADD",2018-12-05 09:33:49.234,2018
+"Ron",4,"Poon Squad",13216,"Demaryius Thomas","HOU","WR","NORMAL","ADD",2018-12-14 09:32:13.161,2018
+"Drew",5,"Neck rolls for Algernon",14221,"Doug Baldwin","SEA","WR","NORMAL","DRAFT",2018-08-27 02:00:10.617,2018
+"Drew",5,"Neck rolls for Algernon",3060022,"Jordan Howard","CHI","RB","NORMAL","DRAFT",2018-08-27 02:00:10.617,2018
+"Drew",5,"Neck rolls for Algernon",3916925,"Kerryon Johnson","DET","RB","NORMAL","DRAFT",2018-08-27 02:00:10.617,2018
+"Drew",5,"Neck rolls for Algernon",16974,"Trey Burton","CHI","TE","NORMAL","DRAFT",2018-08-27 02:00:10.617,2018
+"Drew",5,"Neck rolls for Algernon",14912,"Alshon Jeffery","PHI","WR","NORMAL","DRAFT",2018-08-27 02:00:10.618,2018
+"Drew",5,"Neck rolls for Algernon",3045147,"James Conner","PIT","RB","NORMAL","ADD",2018-08-28 16:05:26.659,2018
+"Drew",5,"Neck rolls for Algernon",3045144,"Tyler Boyd","CIN","WR","NORMAL","ADD",2018-09-19 08:33:48.728,2018
+"Drew",5,"Neck rolls for Algernon",15994,"Theo Riddick","DET","RB","NORMAL","ADD",2018-11-09 09:31:59.696,2018
+"Drew",5,"Neck rolls for Algernon",3123052,"Mike Badgley","LAC","K","NORMAL","ADD",2018-11-17 11:34:18.605,2018
+"Drew",5,"Neck rolls for Algernon",3051926,"Gus Edwards","BAL","RB","NORMAL","ADD",2018-11-21 09:34:07.242,2018
+"Drew",5,"Neck rolls for Algernon",2969939,"Jameis Winston","TBB","QB","NORMAL","ADD",2018-11-25 17:18:48.077,2018
+"Drew",5,"Neck rolls for Algernon",17359,"Damien Williams","KCC","RB","NORMAL","ADD",2018-12-01 02:06:29.384,2018
+"Drew",5,"Neck rolls for Algernon",2578533,"Chris Conley","KCC","WR","NORMAL","ADD",2018-12-01 02:19:49.985,2018
+"Drew",5,"Neck rolls for Algernon",3057987,"DaeSean Hamilton","DEN","WR","NORMAL","ADD",2018-12-05 19:30:26.187,2018
+"Drew",5,"Neck rolls for Algernon",-16019,"Giants D/ST","NYG","DST","NORMAL","ADD",2018-12-06 21:47:47.821,2018
+"Drew",5,"Neck rolls for Algernon",2513199,"Algernon Brown","KCC","RB","NORMAL","ADD",2018-12-20 17:11:23.434,2018
+"JC",6,"Road HAUSCH",13982,"Julio Jones","ATL","WR","NORMAL","DRAFT",2018-08-27 02:13:06.7,2018
+"JC",6,"Road HAUSCH",2976316,"Michael Thomas","NOS","WR","NORMAL","DRAFT",2018-08-27 02:13:06.7,2018
+"JC",6,"Road HAUSCH",5528,"Larry Fitzgerald","ARI","WR","NORMAL","DRAFT",2018-08-27 02:13:06.7,2018
+"JC",6,"Road HAUSCH",2979843,"Kenyan Drake","MIA","RB","NORMAL","DRAFT",2018-08-27 02:13:06.7,2018
+"JC",6,"Road HAUSCH",15971,"Rex Burkhead","NEP","RB","NORMAL","DRAFT",2018-08-27 02:13:06.7,2018
+"JC",6,"Road HAUSCH",14054,"Kyle Rudolph","MIN","TE","NORMAL","DRAFT",2018-08-27 02:13:06.7,2018
+"JC",6,"Road HAUSCH",10452,"Adrian Peterson","WAS","RB","NORMAL","DRAFT",2018-08-27 02:13:06.7,2018
+"JC",6,"Road HAUSCH",14880,"Kirk Cousins","MIN","QB","NORMAL","DRAFT",2018-08-27 02:13:06.701,2018
+"JC",6,"Road HAUSCH",2972091,"Jalen Richard","OAK","RB","NORMAL","ADD",2018-09-13 11:24:34.204,2018
+"JC",6,"Road HAUSCH",3055899,"Harrison Butker","KCC","K","NORMAL","ADD",2018-09-13 23:26:12.941,2018
+"JC",6,"Road HAUSCH",3115306,"Josh Reynolds","LAR","WR","NORMAL","ADD",2018-11-14 09:34:13.448,2018
+"JC",6,"Road HAUSCH",16020,"Spencer Ware","KCC","RB","NORMAL","ADD",2018-11-14 09:34:13.449,2018
+"JC",6,"Road HAUSCH",3116721,"Jaylen Samuels","PIT","RB","NORMAL","ADD",2018-12-05 09:33:49.23,2018
+"JC",6,"Road HAUSCH",-16017,"Patriots D/ST","NEP","DST","NORMAL","ADD",2018-12-12 11:15:56.334,2018
+"JC",6,"Road HAUSCH",3043216,"Justin Davis","LAR","RB","NORMAL","ADD",2018-12-15 14:25:32.059,2018
+"JC",6,"Road HAUSCH",2980453,"Jamaal Williams","GBP","RB","NORMAL","ADD",2018-12-19 09:33:17.643,2018
+"T",7,"Todd's Plan",2977644,"Todd Gurley II","LAR","RB","NORMAL","DRAFT",2018-08-27 01:57:43.823,2018
+"T",7,"Todd's Plan",14924,"T.Y. Hilton","IND","WR","NORMAL","DRAFT",2018-08-27 01:57:43.824,2018
+"T",7,"Todd's Plan",2976212,"Stefon Diggs","MIN","WR","NORMAL","DRAFT",2018-08-27 01:57:43.824,2018
+"T",7,"Todd's Plan",16799,"Allen Robinson","CHI","WR","NORMAL","DRAFT",2018-08-27 01:57:43.824,2018
+"T",7,"Todd's Plan",13994,"Cam Newton","CAR","QB","NORMAL","DRAFT",2018-08-27 01:57:43.824,2018
+"T",7,"Todd's Plan",3128721,"Sony Michel","NEP","RB","NORMAL","DRAFT",2018-08-27 01:57:43.824,2018
+"T",7,"Todd's Plan",16781,"Paul Richardson","WAS","WR","NORMAL","DRAFT",2018-08-27 01:57:43.824,2018
+"T",7,"Todd's Plan",3128429,"Courtland Sutton","DEN","WR","NORMAL","DRAFT",2018-08-27 01:57:43.825,2018
+"T",7,"Todd's Plan",-16028,"Redskins D/ST","WAS","DST","NORMAL","ADD",2018-10-17 08:34:06.216,2018
+"T",7,"Todd's Plan",2576491,"Adam Humphries","TBB","WR","NORMAL","ADD",2018-11-04 16:44:38.153,2018
+"T",7,"Todd's Plan",3043078,"Derrick Henry","TEN","RB","NORMAL","ADD",2018-11-05 00:13:28.199,2018
+"T",7,"Todd's Plan",15826,"Giovani Bernard","CIN","RB","NORMAL","ADD",2018-11-07 09:33:47.651,2018
+"T",7,"Todd's Plan",15853,"Vance McDonald","PIT","TE","NORMAL","ADD",2018-11-29 09:34:41.444,2018
+"T",7,"Todd's Plan",16946,"Bruce Ellington","DET","WR","NORMAL","ADD",2018-11-29 23:50:51.446,2018
+"T",7,"Todd's Plan",4045305,"Ian Thomas","CAR","TE","NORMAL","ADD",2018-12-05 09:33:49.231,2018
+"T",7,"Todd's Plan",5529,"Philip Rivers","LAC","QB","NORMAL","ADD",2018-12-05 09:33:49.232,2018
+"T",7,"Todd's Plan",16486,"Brett Maher","DAL","K","NORMAL","ADD",2018-12-08 07:57:49.81,2018
+"MitchD",8,"Bad JuJu",2576434,"Melvin Gordon","LAC","RB","NORMAL","DRAFT",2018-08-27 02:16:26.384,2018
+"MitchD",8,"Bad JuJu",16800,"Davante Adams","GBP","WR","NORMAL","DRAFT",2018-08-27 02:16:26.384,2018
+"MitchD",8,"Bad JuJu",3120348,"JuJu Smith-Schuster","PIT","WR","NORMAL","DRAFT",2018-08-27 02:16:26.384,2018
+"MitchD",8,"Bad JuJu",14874,"Andrew Luck","IND","QB","NORMAL","DRAFT",2018-08-27 02:16:26.384,2018
+"MitchD",8,"Bad JuJu",15920,"Latavius Murray","MIN","RB","NORMAL","DRAFT",2018-08-27 02:16:26.385,2018
+"MitchD",8,"Bad JuJu",2976516,"T.J. Yeldon","JAC","RB","NORMAL","ADD",2018-09-12 08:33:42.801,2018
+"MitchD",8,"Bad JuJu",16732,"Eric Ebron","IND","TE","NORMAL","ADD",2018-09-19 08:33:48.731,2018
+"MitchD",8,"Bad JuJu",14993,"Greg Zuerlein","LAR","K","NORMAL","ADD",2018-10-17 08:34:06.215,2018
+"MitchD",8,"Bad JuJu",3915416,"DJ Moore","CAR","WR","NORMAL","ADD",2018-10-31 10:55:17.874,2018
+"MitchD",8,"Bad JuJu",3139925,"Rashaad Penny","SEA","RB","NORMAL","ADD",2018-11-14 09:34:13.448,2018
+"MitchD",8,"Bad JuJu",17453,"Cameron Brate","TBB","TE","NORMAL","ADD",2018-11-21 09:34:07.243,2018
+"MitchD",8,"Bad JuJu",3116136,"Justin Jackson","LAC","RB","NORMAL","ADD",2018-11-28 09:33:41.017,2018
+"MitchD",8,"Bad JuJu",2576019,"Josh Doctson","WAS","WR","NORMAL","ADD",2018-11-28 09:33:41.018,2018
+"MitchD",8,"Bad JuJu",-16018,"Saints D/ST","NOS","DST","NORMAL","ADD",2018-12-09 15:15:43.794,2018
+"MitchD",8,"Bad JuJu",2971888,"Kenneth Dixon","BAL","RB","NORMAL","ADD",2018-12-12 09:32:54.061,2018
+"MitchD",8,"Bad JuJu",3042494,"Elijah McGuire","NYJ","RB","NORMAL","ADD",2018-12-13 18:20:07.346,2018
+"Sindy",9,"Sindy's  Studs",3059915,"Kareem Hunt","FA","RB","NORMAL","DRAFT",2018-08-27 02:03:16.7,2018
+"Sindy",9,"Sindy's  Studs",3115364,"Leonard Fournette","JAC","RB","NORMAL","DRAFT",2018-08-27 02:03:16.7,2018
+"Sindy",9,"Sindy's  Studs",16460,"Adam Thielen","MIN","WR","NORMAL","DRAFT",2018-08-27 02:03:16.7,2018
+"Sindy",9,"Sindy's  Studs",13217,"Golden Tate","PHI","WR","NORMAL","DRAFT",2018-08-27 02:03:16.701,2018
+"Sindy",9,"Sindy's  Studs",12563,"Michael Crabtree","BAL","WR","NORMAL","DRAFT",2018-08-27 02:03:16.701,2018
+"Sindy",9,"Sindy's  Studs",3919596,"Chris Carson","SEA","RB","NORMAL","DRAFT",2018-08-27 02:03:16.701,2018
+"Sindy",9,"Sindy's  Studs",14922,"Mohamed Sanu","ATL","WR","NORMAL","DRAFT",2018-08-27 02:03:16.701,2018
+"Sindy",9,"Sindy's  Studs",-16007,"Broncos D/ST","DEN","DST","NORMAL","DRAFT",2018-08-27 02:03:16.701,2018
+"Sindy",9,"Sindy's  Studs",2985659,"Wil Lutz","NOS","K","NORMAL","DRAFT",2018-08-27 02:03:16.702,2018
+"Sindy",9,"Sindy's  Studs",12537,"Jared Cook","OAK","TE","NORMAL","ADD",2018-09-12 08:33:42.802,2018
+"Sindy",9,"Sindy's  Studs",3925357,"Calvin Ridley","ATL","WR","NORMAL","ADD",2018-09-19 08:33:48.729,2018
+"Sindy",9,"Sindy's  Studs",-16024,"Chargers D/ST","LAC","DST","NORMAL","ADD",2018-09-26 08:33:39.304,2018
+"Sindy",9,"Sindy's  Studs",2587819,"Tyrell Williams","LAC","WR","NORMAL","ADD",2018-10-31 08:34:31.469,2018
+"Sindy",9,"Sindy's  Studs",3916387,"Lamar Jackson","BAL","QB","NORMAL","ADD",2018-11-14 09:34:13.448,2018
+"Sindy",9,"Sindy's  Studs",14028,"Stevan Ridley","PIT","RB","NORMAL","ADD",2018-12-06 18:18:46.8,2018
+"Sindy",9,"Sindy's  Studs",8479,"Frank Gore","MIA","RB","NORMAL","ADD",2018-12-06 18:24:15.23,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3117251,"Christian McCaffrey","CAR","RB","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15835,"Zach Ertz","PHI","TE","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3046409,"Alex Collins","BAL","RB","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3042778,"Corey Davis","TEN","WR","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3122840,"Deshaun Watson","HOU","QB","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3051876,"Evan Engram","NYG","TE","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",16504,"Jack Doyle","IND","TE","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3045138,"Mike Williams","LAC","WR","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",9704,"Stephen Gostkowski","NEP","K","NORMAL","DRAFT",2018-08-27 02:10:13.112,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3139477,"Patrick Mahomes","KCC","QB","NORMAL","DRAFT",2018-08-27 02:10:13.113,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3116385,"Joe Mixon","CIN","RB","NORMAL","TRADE",2018-10-11 22:47:45.261,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15705,"Josh Gordon","NEP","WR","NORMAL","TRADE",2018-10-11 22:47:45.261,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16012,"Chiefs D/ST","KCC","DST","NORMAL","ADD",2018-11-03 15:25:30.48,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3892889,"Dede Westbrook","JAC","WR","NORMAL","ADD",2018-11-15 16:56:47.42,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",11122,"Matt Prater","DET","K","NORMAL","ADD",2018-11-15 16:57:16.422,2018
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16002,"Bills D/ST","BUF","DST","NORMAL","ADD",2018-11-22 14:26:48.243,2018
+"Dave",11,"Turn Your Head And Goff",3054850,"Alvin Kamara","NOS","RB","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",16737,"Mike Evans","TBB","WR","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",16731,"Brandin Cooks","LAR","WR","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",14198,"Dion Lewis","TEN","RB","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",13232,"Jimmy Graham","GBP","TE","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",2976592,"Sterling Shepard","NYG","WR","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",16913,"James White","NEP","RB","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",-16016,"Vikings D/ST","MIN","DST","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",3046779,"Jared Goff","LAR","QB","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",11283,"DeSean Jackson","TBB","WR","NORMAL","DRAFT",2018-08-27 01:50:31.774,2018
+"Dave",11,"Turn Your Head And Goff",14886,"Lamar Miller","HOU","RB","NORMAL","ADD",2018-10-11 08:32:18.769,2018
+"Dave",11,"Turn Your Head And Goff",12731,"Ryan Succop","TEN","K","NORMAL","ADD",2018-11-07 09:33:47.653,2018
+"Dave",11,"Turn Your Head And Goff",3122976,"Jeff Wilson Jr.","SFO","RB","NORMAL","ADD",2018-12-05 09:33:49.231,2018
+"Dave",11,"Turn Your Head And Goff",3123050,"Chris Herndon","NYJ","TE","NORMAL","ADD",2018-12-06 13:58:56.876,2018
+"Dave",11,"Turn Your Head And Goff",15839,"Marquise Goodwin","SFO","WR","NORMAL","ADD",2018-12-06 14:00:45.444,2018
+"Dave",11,"Turn Your Head And Goff",14402,"Chris Hogan","NEP","WR","NORMAL","ADD",2018-12-22 21:13:08.605,2018
+"Buchy",12,"Stone Cole  Stunna",2508176,"David Johnson","ARI","RB","NORMAL","DRAFT",2018-08-27 02:08:18.13,2018
+"Buchy",12,"Stone Cole  Stunna",12649,"Julian Edelman","NEP","WR","NORMAL","DRAFT",2018-08-27 02:08:18.13,2018
+"Buchy",12,"Stone Cole  Stunna",14881,"Russell Wilson","SEA","QB","NORMAL","DRAFT",2018-08-27 02:08:18.13,2018
+"Buchy",12,"Stone Cole  Stunna",-16014,"Rams D/ST","LAR","DST","NORMAL","DRAFT",2018-08-27 02:08:18.13,2018
+"Buchy",12,"Stone Cole  Stunna",3068267,"Austin Ekeler","LAC","RB","NORMAL","DRAFT",2018-08-27 02:08:18.13,2018
+"Buchy",12,"Stone Cole  Stunna",15683,"Justin Tucker","BAL","K","NORMAL","DRAFT",2018-08-27 02:08:18.13,2018
+"Buchy",12,"Stone Cole  Stunna",3123076,"David Njoku","CLE","TE","NORMAL","ADD",2018-09-20 08:32:06.832,2018
+"Buchy",12,"Stone Cole  Stunna",16733,"Odell Beckham Jr.","NYG","WR","NORMAL","TRADE",2018-10-11 22:47:45.261,2018
+"Buchy",12,"Stone Cole  Stunna",3052587,"Baker Mayfield","CLE","QB","NORMAL","ADD",2018-10-18 08:32:20.685,2018
+"Buchy",12,"Stone Cole  Stunna",14885,"Doug Martin","OAK","RB","NORMAL","ADD",2018-10-24 08:33:59.432,2018
+"Buchy",12,"Stone Cole  Stunna",3121427,"Curtis Samuel","CAR","WR","NORMAL","ADD",2018-11-21 15:54:06.662,2018
+"Buchy",12,"Stone Cole  Stunna",3128774,"Kalen Ballage","MIA","RB","NORMAL","ADD",2018-12-20 04:04:01.697,2018
+"Buchy",12,"Stone Cole  Stunna",11270,"Jordy Nelson","OAK","WR","NORMAL","ADD",2018-12-20 04:05:12.923,2018
+"Buchy",12,"Stone Cole  Stunna",3918639,"Gerald Everett","LAR","TE","NORMAL","ADD",2018-12-20 04:07:14.916,2018
+"Buchy",12,"Stone Cole  Stunna",3134353,"Tim Patrick","DEN","WR","NORMAL","ADD",2018-12-22 03:33:47.203,2018
+"Buchy",12,"Stone Cole  Stunna",17437,"Taylor Gabriel","CHI","WR","NORMAL","ADD",2018-12-22 03:34:07.53,2018
+"Buchy",12,"Stone Cole  Stunna",3052177,"John Ross","CIN","WR","NORMAL","ADD",2018-12-23 16:26:35.682,2018

@@ -1,0 +1,200 @@
+"manager","franchise_id","franchise_name","player_id","player_name","team","pos","status","acquisition_type","acquisition_date","season"
+"AL",1,"Ass ETN SZN",4239996,"Travis Etienne Jr.","JAC","RB","NORMAL","DRAFT",2022-08-29 02:45:55.34,2022
+"AL",1,"Ass ETN SZN",4243537,"Gabe Davis","BUF","WR","NORMAL","DRAFT",2022-08-29 02:45:55.34,2022
+"AL",1,"Ass ETN SZN",4360438,"Brandon Aiyuk","SFO","WR","NORMAL","DRAFT",2022-08-29 02:45:55.34,2022
+"AL",1,"Ass ETN SZN",4567048,"Kenneth Walker III","SEA","RB","NORMAL","DRAFT",2022-08-29 02:45:55.34,2022
+"AL",1,"Ass ETN SZN",3116165,"Chris Godwin","TBB","WR","NORMAL","TRADE",2022-11-02 18:12:00.171,2022
+"AL",1,"Ass ETN SZN",9354,"Robbie Gould","SFO","K","NORMAL","ADD",2022-11-27 14:24:13.839,2022
+"AL",1,"Ass ETN SZN",4379399,"James Cook","BUF","RB","NORMAL","ADD",2022-12-07 09:27:23.282,2022
+"AL",1,"Ass ETN SZN",4241985,"J.K. Dobbins","BAL","RB","NORMAL","ADD",2022-12-10 09:25:43.554,2022
+"AL",1,"Ass ETN SZN",3917792,"Daniel Jones","NYG","QB","NORMAL","ADD",2022-12-17 14:28:04.386,2022
+"AL",1,"Ass ETN SZN",3924365,"Hayden Hurst","CAR","TE","NORMAL","ADD",2022-12-28 09:19:37.81,2022
+"AL",1,"Ass ETN SZN",4360569,"Jordan Mason","SFO","RB","NORMAL","ADD",2022-12-28 18:49:40.958,2022
+"AL",1,"Ass ETN SZN",3910544,"Joshua Kelley","LAC","RB","NORMAL","ADD",2022-12-28 23:27:52.288,2022
+"AL",1,"Ass ETN SZN",3916945,"Darius Slayton","NYG","WR","NORMAL","ADD",2022-12-29 17:47:43.985,2022
+"AL",1,"Ass ETN SZN",4037235,"Greg Dortch","ARI","WR","NORMAL","ADD",2023-01-01 15:22:56.277,2022
+"AL",1,"Ass ETN SZN",-16023,"Steelers D/ST","PIT","DST","NORMAL","ADD",2023-01-01 15:23:42.62,2022
+"AL",1,"Ass ETN SZN",4243331,"Cade Otton","TBB","TE","NORMAL","ADD",2023-01-01 16:39:38.76,2022
+"Brian",2,"Charles E. Fromage",3068267,"Austin Ekeler","LAC","RB","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",3042519,"Aaron Jones","GBP","RB","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",4239993,"Tee Higgins","CIN","WR","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",3932905,"Diontae Johnson","PIT","WR","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",3040151,"George Kittle","SFO","TE","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",4426502,"Drake London","ATL","WR","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",3916148,"Tony Pollard","DAL","RB","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",4569173,"Rhamondre Stevenson","NEP","RB","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",4569618,"Garrett Wilson","NYJ","WR","NORMAL","DRAFT",2022-08-29 02:47:39.381,2022
+"Brian",2,"Charles E. Fromage",3059722,"Zay Jones","JAC","WR","NORMAL","ADD",2022-09-14 07:49:57.93,2022
+"Brian",2,"Charles E. Fromage",12460,"Graham Gano","NYG","K","NORMAL","ADD",2022-11-09 09:14:37.729,2022
+"Brian",2,"Charles E. Fromage",2330,"Tom Brady","TBB","QB","NORMAL","ADD",2022-11-10 14:33:26.827,2022
+"Brian",2,"Charles E. Fromage",-16017,"Patriots D/ST","NEP","DST","NORMAL","ADD",2022-11-17 13:37:40.623,2022
+"Brian",2,"Charles E. Fromage",4360310,"Trevor Lawrence","JAC","QB","NORMAL","ADD",2022-12-14 09:47:11.261,2022
+"Brian",2,"Charles E. Fromage",4035676,"Zack Moss","IND","RB","NORMAL","ADD",2022-12-21 09:15:52.549,2022
+"Brian",2,"Charles E. Fromage",-16030,"Jaguars D/ST","JAC","DST","NORMAL","ADD",2022-12-22 20:22:52.269,2022
+"Tex",3,"Pour one out fo Mahomies",4262921,"Justin Jefferson","MIN","WR","NORMAL","DRAFT",2022-08-29 02:49:14.292,2022
+"Tex",3,"Pour one out fo Mahomies",15818,"Keenan Allen","LAC","WR","NORMAL","DRAFT",2022-08-29 02:49:14.292,2022
+"Tex",3,"Pour one out fo Mahomies",16737,"Mike Evans","TBB","WR","NORMAL","DRAFT",2022-08-29 02:49:14.292,2022
+"Tex",3,"Pour one out fo Mahomies",4035538,"David Montgomery","DET","RB","NORMAL","DRAFT",2022-08-29 02:49:14.292,2022
+"Tex",3,"Pour one out fo Mahomies",3139477,"Patrick Mahomes","KCC","QB","NORMAL","DRAFT",2022-08-29 02:49:14.292,2022
+"Tex",3,"Pour one out fo Mahomies",4242214,"Clyde Edwards-Helaire","KCC","RB","NORMAL","DRAFT",2022-08-29 02:49:14.292,2022
+"Tex",3,"Pour one out fo Mahomies",3117256,"Dalton Schultz","HOU","TE","NORMAL","DRAFT",2022-08-29 02:49:14.292,2022
+"Tex",3,"Pour one out fo Mahomies",15807,"Cordarrelle Patterson","ATL","RB","NORMAL","DRAFT",2022-08-29 02:49:14.292,2022
+"Tex",3,"Pour one out fo Mahomies",3121023,"Dallas Goedert","PHI","TE","NORMAL","DRAFT",2022-08-29 02:49:14.293,2022
+"Tex",3,"Pour one out fo Mahomies",3916433,"Jakobi Meyers","OAK","WR","NORMAL","DRAFT",2022-08-29 02:49:14.293,2022
+"Tex",3,"Pour one out fo Mahomies",16790,"Jarvis Landry","NOS","WR","NORMAL","DRAFT",2022-08-29 02:49:14.293,2022
+"Tex",3,"Pour one out fo Mahomies",-16027,"Buccaneers D/ST","TBB","DST","NORMAL","DRAFT",2022-08-29 02:49:14.293,2022
+"Tex",3,"Pour one out fo Mahomies",3051909,"Daniel Carlson","OAK","K","NORMAL","DRAFT",2022-08-29 02:49:14.293,2022
+"Tex",3,"Pour one out fo Mahomies",3918639,"Gerald Everett","LAC","TE","NORMAL","ADD",2022-09-14 07:49:57.931,2022
+"Tex",3,"Pour one out fo Mahomies",15920,"Latavius Murray","DEN","RB","NORMAL","ADD",2022-10-05 07:54:45.466,2022
+"Tex",3,"Pour one out fo Mahomies",16782,"Jerick McKinnon","KCC","RB","NORMAL","ADD",2022-11-02 12:05:40.722,2022
+"Tex",3,"Pour one out fo Mahomies",-16025,"49ers D/ST","SFO","DST","NORMAL","ADD",2022-12-07 13:48:47.31,2022
+"Ron",4,"Poon Squad",4242335,"Jonathan Taylor","IND","RB","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",3116365,"Mark Andrews","BAL","TE","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",4047646,"A.J. Brown","PHI","WR","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",3916387,"Lamar Jackson","BAL","QB","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",2976499,"Amari Cooper","CLE","WR","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",16460,"Adam Thielen","FA","WR","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",2577327,"Tyler Lockett","SEA","WR","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",4040761,"Devin Singletary","HOU","RB","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",3045144,"Tyler Boyd","CIN","WR","NORMAL","DRAFT",2022-08-29 02:51:13.757,2022
+"Ron",4,"Poon Squad",3046779,"Jared Goff","DET","QB","NORMAL","ADD",2022-10-05 19:18:29.178,2022
+"Ron",4,"Poon Squad",10621,"Nick Folk","NEP","K","NORMAL","ADD",2022-10-22 22:16:09.421,2022
+"Ron",4,"Poon Squad",2979843,"Kenyan Drake","BAL","RB","NORMAL","ADD",2022-11-03 22:02:11.311,2022
+"Ron",4,"Poon Squad",3929645,"Juwan Johnson","NOS","TE","NORMAL","ADD",2022-11-06 04:50:11.34,2022
+"Ron",4,"Poon Squad",4248528,"Christian Watson","GBP","WR","NORMAL","ADD",2022-11-16 08:47:42.033,2022
+"Ron",4,"Poon Squad",-16020,"Jets D/ST","NYJ","DST","NORMAL","ADD",2022-11-16 08:47:42.036,2022
+"Ron",4,"Poon Squad",4240021,"Cam Akers","LAR","RB","NORMAL","ADD",2022-11-23 09:18:18.729,2022
+"Ron",4,"Poon Squad",3139033,"Mike Boone","HOU","RB","NORMAL","ADD",2022-12-09 13:14:29.436,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",3116593,"Dalvin Cook","MIN","RB","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",3929630,"Saquon Barkley","NYG","RB","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",3121422,"Terry McLaurin","WAS","WR","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4047650,"DK Metcalf","SEA","WR","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4360294,"Antonio Gibson","WAS","RB","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",3128390,"Allen Lazard","NYJ","WR","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4036348,"Michael Gallup","DAL","WR","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4426388,"Jameson Williams","DET","WR","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4361411,"Pat Freiermuth","PIT","TE","NORMAL","DRAFT",2022-08-29 02:52:41.691,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4361529,"Isiah Pacheco","KCC","RB","NORMAL","ADD",2022-09-15 07:19:18.829,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",3125116,"D'Onta Foreman","CHI","RB","NORMAL","ADD",2022-10-21 03:19:31.728,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4569987,"Jaylen Warren","PIT","RB","NORMAL","ADD",2022-11-02 13:05:37.991,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",-16016,"Vikings D/ST","MIN","DST","NORMAL","ADD",2022-12-14 09:47:11.262,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",-16024,"Chargers D/ST","LAC","DST","NORMAL","ADD",2022-12-16 23:04:49.452,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4362081,"Cameron Dicker","LAC","K","NORMAL","ADD",2022-12-17 17:19:44.339,2022
+"Drew",5,"Panic Meister  Sweaty Spagheti",4038524,"Gardner Minshew","IND","QB","NORMAL","ADD",2022-12-21 14:59:29.108,2022
+"JC",6,"Take It To The HAUSCH",3043078,"Derrick Henry","TEN","RB","NORMAL","DRAFT",2022-08-29 02:54:14.133,2022
+"JC",6,"Take It To The HAUSCH",3054850,"Alvin Kamara","NOS","RB","NORMAL","DRAFT",2022-08-29 02:54:14.133,2022
+"JC",6,"Take It To The HAUSCH",3918298,"Josh Allen","BUF","QB","NORMAL","DRAFT",2022-08-29 02:54:14.133,2022
+"JC",6,"Take It To The HAUSCH",4372016,"Jaylen Waddle","MIA","WR","NORMAL","DRAFT",2022-08-29 02:54:14.133,2022
+"JC",6,"Take It To The HAUSCH",4239934,"AJ Dillon","GBP","RB","NORMAL","DRAFT",2022-08-29 02:54:14.133,2022
+"JC",6,"Take It To The HAUSCH",4361370,"Chris Olave","NOS","WR","NORMAL","DRAFT",2022-08-29 02:54:14.133,2022
+"JC",6,"Take It To The HAUSCH",3121427,"Curtis Samuel","WAS","WR","NORMAL","ADD",2022-09-14 07:49:57.929,2022
+"JC",6,"Take It To The HAUSCH",3128724,"Isaiah McKenzie","FA","WR","NORMAL","ADD",2022-09-28 07:09:19.329,2022
+"JC",6,"Take It To The HAUSCH",3055899,"Harrison Butker","KCC","K","NORMAL","ADD",2022-10-12 08:26:48.236,2022
+"JC",6,"Take It To The HAUSCH",4362887,"Justin Fields","CHI","QB","NORMAL","ADD",2022-11-09 09:14:37.726,2022
+"JC",6,"Take It To The HAUSCH",4258595,"Cole Kmet","CHI","TE","NORMAL","ADD",2022-11-09 09:14:37.732,2022
+"JC",6,"Take It To The HAUSCH",-16033,"Ravens D/ST","BAL","DST","NORMAL","ADD",2022-11-16 08:47:42.055,2022
+"JC",6,"Take It To The HAUSCH",3051876,"Evan Engram","JAC","TE","NORMAL","ADD",2022-12-10 12:31:28.225,2022
+"JC",6,"Take It To The HAUSCH",3042778,"Corey Davis","NYJ","WR","NORMAL","ADD",2022-12-15 08:38:36.714,2022
+"JC",6,"Take It To The HAUSCH",3122899,"Richie James","NYG","WR","NORMAL","ADD",2022-12-28 09:19:37.811,2022
+"JC",6,"Take It To The HAUSCH",4361432,"Romeo Doubs","GBP","WR","NORMAL","ADD",2022-12-28 09:19:37.814,2022
+"JC",6,"Take It To The HAUSCH",4032473,"Rashid Shaheed","NOS","WR","NORMAL","ADD",2022-12-30 21:02:43.004,2022
+"T",7,"Todd's Plan",4362628,"Ja'Marr Chase","CIN","WR","NORMAL","DRAFT",2022-08-29 02:56:37.024,2022
+"T",7,"Todd's Plan",4259545,"D'Andre Swift","DET","RB","NORMAL","DRAFT",2022-08-29 02:56:37.024,2022
+"T",7,"Todd's Plan",3915416,"DJ Moore","CHI","WR","NORMAL","DRAFT",2022-08-29 02:56:37.024,2022
+"T",7,"Todd's Plan",4427366,"Breece Hall","NYJ","RB","NORMAL","DRAFT",2022-08-29 02:56:37.024,2022
+"T",7,"Todd's Plan",3925347,"Damien Harris","BUF","RB","NORMAL","DRAFT",2022-08-29 02:56:37.024,2022
+"T",7,"Todd's Plan",4372485,"Rondale Moore","ARI","WR","NORMAL","DRAFT",2022-08-29 02:56:37.024,2022
+"T",7,"Todd's Plan",4052042,"James Robinson","NEP","RB","NORMAL","DRAFT",2022-08-29 02:56:37.024,2022
+"T",7,"Todd's Plan",2573401,"Tyler Higbee","LAR","TE","NORMAL","DRAFT",2022-08-29 02:56:37.024,2022
+"T",7,"Todd's Plan",3123076,"David Njoku","CLE","TE","NORMAL","ADD",2022-09-28 07:09:19.319,2022
+"T",7,"Todd's Plan",4258195,"Donovan Peoples-Jones","CLE","WR","NORMAL","ADD",2022-10-13 23:02:23.17,2022
+"T",7,"Todd's Plan",3917232,"Tyler Bass","BUF","K","NORMAL","ADD",2022-10-28 21:57:44.414,2022
+"T",7,"Todd's Plan",3051926,"Gus Edwards","BAL","RB","NORMAL","TRADE",2022-11-02 18:12:00.171,2022
+"T",7,"Todd's Plan",4035687,"Michael Pittman Jr.","IND","WR","NORMAL","TRADE",2022-11-02 18:12:00.171,2022
+"T",7,"Todd's Plan",16760,"Jimmy Garoppolo","OAK","QB","NORMAL","ADD",2022-11-13 04:04:28.445,2022
+"T",7,"Todd's Plan",4046676,"Tony Jones Jr.","SEA","RB","NORMAL","ADD",2022-12-11 16:46:17.116,2022
+"T",7,"Todd's Plan",4361741,"Brock Purdy","SFO","QB","NORMAL","ADD",2022-12-15 23:03:07.561,2022
+"T",7,"Todd's Plan",-16001,"Falcons D/ST","ATL","DST","NORMAL","ADD",2022-12-31 23:58:06.77,2022
+"MitchD",8,"Judge JEUDY",2976212,"Stefon Diggs","BUF","WR","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",4241389,"CeeDee Lamb","DAL","WR","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",3115364,"Leonard Fournette","FA","RB","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",3128429,"Courtland Sutton","DEN","WR","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",4374302,"Amon-Ra St. Brown","DET","WR","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",4040715,"Jalen Hurts","PHI","QB","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",4697815,"Rachaad White","TBB","RB","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",4426354,"George Pickens","PIT","WR","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",3930086,"Dawson Knox","BUF","TE","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",4035886,"Khalil Herbert","CHI","RB","NORMAL","DRAFT",2022-08-29 02:58:12.11,2022
+"MitchD",8,"Judge JEUDY",-16021,"Eagles D/ST","PHI","DST","NORMAL","ADD",2022-09-21 07:53:02.579,2022
+"MitchD",8,"Judge JEUDY",15864,"Geno Smith","SEA","QB","NORMAL","ADD",2022-12-01 08:21:14.568,2022
+"MitchD",8,"Judge JEUDY",2468609,"Taysom Hill","NOS","TE","NORMAL","ADD",2022-12-21 09:15:52.551,2022
+"MitchD",8,"Judge JEUDY",3123052,"Michael Badgley","DET","K","NORMAL","ADD",2022-12-22 23:15:42.962,2022
+"MitchD",8,"Judge JEUDY",3051381,"Mike White","MIA","QB","NORMAL","ADD",2022-12-28 09:19:37.792,2022
+"MitchD",8,"Judge JEUDY",4372071,"Hassan Haskins","TEN","RB","NORMAL","ADD",2022-12-28 09:19:37.809,2022
+"MitchD",8,"Judge JEUDY",-16019,"Giants D/ST","NYG","DST","NORMAL","ADD",2022-12-28 09:19:37.81,2022
+"Sindy",9,"Sindy's  Studs",4241457,"Najee Harris","PIT","RB","NORMAL","DRAFT",2022-08-29 02:59:39.246,2022
+"Sindy",9,"Sindy's  Studs",3128720,"Nick Chubb","CLE","RB","NORMAL","DRAFT",2022-08-29 02:59:39.246,2022
+"Sindy",9,"Sindy's  Studs",3051392,"Ezekiel Elliott","FA","RB","NORMAL","DRAFT",2022-08-29 02:59:39.246,2022
+"Sindy",9,"Sindy's  Studs",4241463,"Jerry Jeudy","DEN","WR","NORMAL","DRAFT",2022-08-29 02:59:39.246,2022
+"Sindy",9,"Sindy's  Studs",3120348,"JuJu Smith-Schuster","NEP","WR","NORMAL","DRAFT",2022-08-29 02:59:39.246,2022
+"Sindy",9,"Sindy's  Studs",4036133,"T.J. Hockenson","MIN","TE","NORMAL","DRAFT",2022-08-29 02:59:39.246,2022
+"Sindy",9,"Sindy's  Studs",-16006,"Cowboys D/ST","DAL","DST","NORMAL","DRAFT",2022-08-29 02:59:39.246,2022
+"Sindy",9,"Sindy's  Studs",8439,"Aaron Rodgers","GBP","QB","NORMAL","DRAFT",2022-08-29 02:59:39.246,2022
+"Sindy",9,"Sindy's  Studs",2473037,"Jason Myers","SEA","K","NORMAL","ADD",2022-10-16 13:15:47.342,2022
+"Sindy",9,"Sindy's  Studs",4242433,"Joshua Palmer","LAC","WR","NORMAL","ADD",2022-10-19 07:45:42.513,2022
+"Sindy",9,"Sindy's  Studs",3121410,"Parris Campbell","NYG","WR","NORMAL","ADD",2022-10-19 07:45:42.528,2022
+"Sindy",9,"Sindy's  Studs",3122976,"Jeff Wilson Jr.","MIA","RB","NORMAL","ADD",2022-10-26 07:01:49.416,2022
+"Sindy",9,"Sindy's  Studs",3126246,"Dontrell Hilliard","TEN","RB","NORMAL","ADD",2022-11-02 08:22:27.833,2022
+"Sindy",9,"Sindy's  Studs",3843945,"Foster Moreau","OAK","TE","NORMAL","ADD",2022-11-20 17:14:25.035,2022
+"Sindy",9,"Sindy's  Studs",16757,"Derek Carr","NOS","QB","NORMAL","ADD",2022-12-04 14:36:03.788,2022
+"Sindy",9,"Sindy's  Studs",2576581,"Chris Moore","HOU","WR","NORMAL","ADD",2022-12-17 16:52:39.715,2022
+"Sindy",9,"Sindy's  Studs",3115394,"DJ Chark","DET","WR","NORMAL","ADD",2022-12-24 16:57:02.177,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15847,"Travis Kelce","KCC","TE","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3116385,"Joe Mixon","CIN","RB","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3045138,"Mike Williams","LAC","WR","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4038941,"Justin Herbert","LAC","QB","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",2576925,"Darren Waller","NYG","TE","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4045163,"Miles Sanders","CAR","RB","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15795,"DeAndre Hopkins","ARI","WR","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4039359,"Darrell Henderson Jr.","FA","RB","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4361409,"Jahan Dotson","WAS","WR","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4241474,"Brian Robinson Jr.","WAS","RB","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16002,"Bills D/ST","BUF","DST","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4360234,"Evan McPherson","CIN","K","NORMAL","DRAFT",2022-08-29 03:00:55.879,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4046692,"Chase Claypool","CHI","WR","NORMAL","ADD",2022-10-12 18:01:22.263,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4241416,"Chuba Hubbard","CAR","RB","NORMAL","ADD",2022-10-21 03:26:39.68,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",16486,"Brett Maher","DAL","K","NORMAL","ADD",2022-11-10 13:12:15.074,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3043116,"Demarcus Robinson","BAL","WR","NORMAL","ADD",2022-11-23 09:18:18.729,2022
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3915411,"Ty Johnson","NYJ","RB","NORMAL","ADD",2022-12-04 17:28:59.641,2022
+"Dave",11,"Heavy D",16800,"Davante Adams","OAK","WR","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",3126486,"Deebo Samuel","SFO","WR","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",3045147,"James Conner","ARI","RB","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",4241555,"Elijah Mitchell","SFO","RB","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",3895856,"Christian Kirk","JAC","WR","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",3059915,"Kareem Hunt","CLE","RB","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",3915511,"Joe Burrow","CIN","QB","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",15835,"Zach Ertz","ARI","TE","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",15683,"Justin Tucker","BAL","K","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",4036131,"Noah Fant","SEA","TE","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",2980453,"Jamaal Williams","NOS","RB","NORMAL","DRAFT",2022-08-29 03:02:02.263,2022
+"Dave",11,"Heavy D",14880,"Kirk Cousins","MIN","QB","NORMAL","ADD",2022-11-12 08:10:37.3,2022
+"Dave",11,"Heavy D",3915486,"Tyler Conklin","NYJ","TE","NORMAL","ADD",2022-11-17 22:45:39.509,2022
+"Dave",11,"Heavy D",4427728,"Zonovan Knight","NYJ","RB","NORMAL","ADD",2022-11-30 09:50:49.312,2022
+"Dave",11,"Heavy D",14053,"Randall Cobb","GBP","WR","NORMAL","ADD",2022-12-01 21:19:57.745,2022
+"Dave",11,"Heavy D",-16010,"Titans D/ST","TEN","DST","NORMAL","ADD",2022-12-22 23:05:23.215,2022
+"Buchy",12,"B U C H  0",3117251,"Christian McCaffrey","SFO","RB","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",3116406,"Tyreek Hill","MIA","WR","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",4047365,"Josh Jacobs","OAK","RB","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",4241372,"Marquise Brown","ARI","WR","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",16731,"Brandin Cooks","DAL","WR","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",4241478,"DeVonta Smith","PHI","WR","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",4240657,"Michael Carter","NYJ","RB","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",4373626,"Tyler Allgeier","ATL","RB","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",2577417,"Dak Prescott","DAL","QB","NORMAL","DRAFT",2022-08-29 03:03:26.255,2022
+"Buchy",12,"B U C H  0",4360078,"Alec Pierce","IND","WR","NORMAL","ADD",2022-10-05 07:54:45.471,2022
+"Buchy",12,"B U C H  0",2991662,"Mack Hollins","OAK","WR","NORMAL","ADD",2022-11-09 09:14:37.73,2022
+"Buchy",12,"B U C H  0",-16012,"Chiefs D/ST","KCC","DST","NORMAL","ADD",2022-11-24 16:51:56.891,2022
+"Buchy",12,"B U C H  0",3122840,"Deshaun Watson","CLE","QB","NORMAL","ADD",2022-11-30 09:50:49.313,2022
+"Buchy",12,"B U C H  0",4361516,"Daniel Bellinger","NYG","TE","NORMAL","ADD",2022-12-10 21:58:12.286,2022
+"Buchy",12,"B U C H  0",16339,"Brandon McManus","DEN","K","NORMAL","ADD",2022-12-11 20:56:36.47,2022
+"Buchy",12,"B U C H  0",4360797,"Tutu Atwell","LAR","WR","NORMAL","ADD",2022-12-17 21:13:37.255,2022

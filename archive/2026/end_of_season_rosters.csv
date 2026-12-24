@@ -1,0 +1,198 @@
+"manager","franchise_id","franchise_name","player_id","player_name","team","pos","status","acquisition_type","acquisition_date","season"
+"AL",1,"Broktoberfest",4374302,"Amon-Ra St. Brown","DET","WR","NORMAL","DRAFT",2026-09-08 01:25:47.669,2026
+"AL",1,"Broktoberfest",4890973,"Ashton Jeanty","OAK","RB","NORMAL","DRAFT",2026-09-08 01:25:47.669,2026
+"AL",1,"Broktoberfest",4595348,"Malik Nabers","NYG","WR","NORMAL","DRAFT",2026-09-08 01:25:47.669,2026
+"AL",1,"Broktoberfest",4372016,"Jaylen Waddle","DEN","WR","NORMAL","DRAFT",2026-09-08 01:25:47.669,2026
+"AL",1,"Broktoberfest",5083076,"Harold Fannin Jr.","CLE","TE","NORMAL","DRAFT",2026-09-08 01:25:47.67,2026
+"AL",1,"Broktoberfest",4688813,"Josh Downs","KCC","WR","NORMAL","DRAFT",2026-09-08 01:25:47.67,2026
+"AL",1,"Broktoberfest",4870653,"KC Concepcion","CLE","WR","NORMAL","DRAFT",2026-09-08 01:25:47.67,2026
+"AL",1,"Broktoberfest",4361741,"Brock Purdy","SFO","QB","NORMAL","DRAFT",2026-09-08 01:25:47.67,2026
+"AL",1,"Broktoberfest",4832955,"Emmett Johnson","KCC","RB","NORMAL","DRAFT",2026-09-08 01:25:47.67,2026
+"AL",1,"Broktoberfest",3917232,"Tyler Bass","BUF","K","NORMAL","ADD",2026-10-28 07:18:59.126,2026
+"AL",1,"Broktoberfest",-16009,"Packers D/ST","GBP","DST","NORMAL","ADD",2026-12-02 08:36:34.104,2026
+"AL",1,"Broktoberfest",-16005,"Browns D/ST","CLE","DST","NORMAL","ADD",2026-12-06 17:50:53.31,2026
+"AL",1,"Broktoberfest",4682745,"Jaylen Wright","MIA","RB","NORMAL","ADD",2026-12-09 08:48:41.807,2026
+"AL",1,"Broktoberfest",4429084,"Anthony Richardson Sr.","IND","QB","NORMAL","ADD",2026-12-09 12:54:10.376,2026
+"AL",1,"Broktoberfest",4430871,"Sean Tucker","TBB","RB","NORMAL","ADD",2026-12-16 09:09:57.069,2026
+"AL",1,"Broktoberfest",4568024,"Josh Williams","TBB","RB","NORMAL","ADD",2026-12-16 17:11:31.243,2026
+"Brian",2,"Howie Dewitt",4362628,"Ja'Marr Chase","CIN","WR","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",3043078,"Derrick Henry","BAL","RB","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",4361370,"Chris Olave","NOS","WR","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",4685702,"Quinshon Judkins","CLE","RB","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",4047650,"DK Metcalf","PIT","WR","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",4360248,"Kyle Pitts Sr.","ATL","TE","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",4038815,"Rico Dowdle","PIT","RB","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",4701936,"Matthew Golden","GBP","WR","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",4683062,"Xavier Worthy","KCC","WR","NORMAL","DRAFT",2026-09-08 01:26:44.586,2026
+"Brian",2,"Howie Dewitt",4567104,"Will Reichard","MIN","K","NORMAL","ADD",2026-09-10 00:05:00.059,2026
+"Brian",2,"Howie Dewitt",4360689,"Tyler Shough","NOS","QB","NORMAL","ADD",2026-09-23 07:06:09.001,2026
+"Brian",2,"Howie Dewitt",2576925,"Darren Waller","CAR","TE","NORMAL","ADD",2026-09-27 14:10:31.514,2026
+"Brian",2,"Howie Dewitt",4430968,"Kimani Vidal","LAC","RB","NORMAL","ADD",2026-10-14 07:32:55.724,2026
+"Brian",2,"Howie Dewitt",-16027,"Buccaneers D/ST","TBB","DST","NORMAL","ADD",2026-11-18 16:08:23.315,2026
+"Brian",2,"Howie Dewitt",4429022,"Kayshon Boutte","HOU","WR","NORMAL","ADD",2026-11-18 16:09:27.679,2026
+"Brian",2,"Howie Dewitt",3052587,"Baker Mayfield","TBB","QB","NORMAL","ADD",2026-12-02 12:10:51.311,2026
+"Tex",3,"Bed, bath, and Bijan",4430807,"Bijan Robinson","ATL","RB","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",4047646,"A.J. Brown","NEP","WR","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",4258173,"Nico Collins","HOU","WR","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",4239996,"Travis Etienne Jr.","NOS","RB","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",4596448,"Bucky Irving","TBB","RB","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",4430027,"Sam LaPorta","DET","TE","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",4880281,"Jordyn Tyson","NOS","WR","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",3042519,"Aaron Jones Sr.","MIN","RB","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",3139477,"Patrick Mahomes","KCC","QB","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",4686361,"Cam Little","JAC","K","NORMAL","DRAFT",2026-09-08 01:28:28.573,2026
+"Tex",3,"Bed, bath, and Bijan",5083754,"Ryan Flournoy","DAL","WR","NORMAL","ADD",2026-11-01 12:51:04.661,2026
+"Tex",3,"Bed, bath, and Bijan",4569682,"Audric Estime","NOS","RB","NORMAL","ADD",2026-11-08 12:35:02.162,2026
+"Tex",3,"Bed, bath, and Bijan",4432708,"Marvin Harrison Jr.","HOU","WR","NORMAL","ADD",2026-11-13 01:01:01.52,2026
+"Tex",3,"Bed, bath, and Bijan",4426339,"Spencer Rattler","NOS","QB","NORMAL","ADD",2026-12-23 14:27:24.952,2026
+"Tex",3,"Bed, bath, and Bijan",4429025,"Quentin Johnston","LAC","WR","NORMAL","ADD",2026-12-23 14:28:11.738,2026
+"Tex",3,"Bed, bath, and Bijan",-16024,"Chargers D/ST","LAC","DST","NORMAL","ADD",2026-12-23 14:28:45.752,2026
+"Tex",3,"Bed, bath, and Bijan",-16008,"Lions D/ST","DET","DST","NORMAL","ADD",2026-12-23 14:29:27.399,2026
+"Ron",4,"Poon Squad",3929630,"Saquon Barkley","PHI","RB","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4567048,"Kenneth Walker III","KCC","RB","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4239993,"Tee Higgins","CIN","WR","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4429615,"Zay Flowers","BAL","WR","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4431299,"Rome Odunze","CHI","WR","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4248528,"Christian Watson","GBP","WR","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4038941,"Justin Herbert","LAC","QB","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4710714,"De'Zhaun Stribling","SFO","WR","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",15847,"Travis Kelce","KCC","TE","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4596334,"Keaton Mitchell","LAC","RB","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4429059,"Woody Marks","HOU","RB","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",3929645,"Juwan Johnson","NOS","TE","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",4696044,"Kaelon Black","SFO","RB","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",-16016,"Vikings D/ST","MIN","DST","NORMAL","DRAFT",2026-09-08 01:29:31.889,2026
+"Ron",4,"Poon Squad",3046779,"Jared Goff","DET","QB","NORMAL","ADD",2026-09-17 18:31:56.764,2026
+"Ron",4,"Poon Squad",-16025,"49ers D/ST","SFO","DST","NORMAL","ADD",2026-10-14 16:39:22.807,2026
+"Ron",4,"Poon Squad",4689936,"Jake Bates","DET","K","NORMAL","ADD",2026-12-09 08:48:41.806,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4430878,"Jaxon Smith-Njigba","SEA","WR","NORMAL","DRAFT",2026-09-08 01:38:55.536,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4430737,"Kyren Williams","LAR","RB","NORMAL","DRAFT",2026-09-08 01:38:55.536,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4428331,"Rashee Rice","KCC","WR","NORMAL","DRAFT",2026-09-08 01:38:55.536,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4426388,"Jameson Williams","DET","WR","NORMAL","DRAFT",2026-09-08 01:38:55.536,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4429205,"Jordan Addison","MIN","WR","NORMAL","DRAFT",2026-09-08 01:38:55.536,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4575131,"Jacory Croskey-Merritt","WAS","RB","NORMAL","DRAFT",2026-09-08 01:38:55.536,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4361050,"Isaiah Likely","NYG","TE","NORMAL","DRAFT",2026-09-08 01:38:55.536,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",5081432,"Antonio Williams","WAS","WR","NORMAL","ADD",2026-10-22 16:31:52.222,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4597500,"Adonai Mitchell","NYJ","WR","NORMAL","ADD",2026-11-04 08:57:25.639,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",3124679,"Jason Sanders","NYJ","K","NORMAL","ADD",2026-11-18 22:57:30.884,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4887558,"Emanuel Wilson","SEA","RB","NORMAL","ADD",2026-12-05 20:03:17.71,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4432762,"Shedeur Sanders","CLE","QB","NORMAL","ADD",2026-12-09 08:48:41.804,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4361529,"Isiah Pacheco","DET","RB","NORMAL","ADD",2026-12-09 16:50:27.308,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4685246,"Kaytron Allen","MIA","RB","NORMAL","ADD",2026-12-13 15:56:32.665,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",2573401,"Tyler Higbee","LAR","TE","NORMAL","ADD",2026-12-16 09:09:57.071,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",4601080,"Raheim Sanders","CLE","RB","NORMAL","ADD",2026-12-16 12:33:45.522,2026
+"Drew",5,"Abu Mhmmd al-Hlni gone likeadog",-16020,"Jets D/ST","NYJ","DST","NORMAL","ADD",2026-12-16 13:31:14.277,2026
+"JC",6,"Take It To The HAUSCH",4242335,"Jonathan Taylor","IND","RB","NORMAL","DRAFT",2026-09-08 01:30:33.18,2026
+"JC",6,"Take It To The HAUSCH",4426354,"George Pickens","DAL","WR","NORMAL","DRAFT",2026-09-08 01:30:33.18,2026
+"JC",6,"Take It To The HAUSCH",4427366,"Breece Hall","NYJ","RB","NORMAL","DRAFT",2026-09-08 01:30:33.18,2026
+"JC",6,"Take It To The HAUSCH",3915416,"DJ Moore","BUF","WR","NORMAL","DRAFT",2026-09-08 01:30:33.18,2026
+"JC",6,"Take It To The HAUSCH",4432620,"Parker Washington","JAC","WR","NORMAL","DRAFT",2026-09-08 01:30:33.18,2026
+"JC",6,"Take It To The HAUSCH",4871023,"Carnell Tate","TEN","WR","NORMAL","DRAFT",2026-09-08 01:30:33.18,2026
+"JC",6,"Take It To The HAUSCH",2577417,"Dak Prescott","DAL","QB","NORMAL","DRAFT",2026-09-08 01:30:33.18,2026
+"JC",6,"Take It To The HAUSCH",4695883,"Jalen Coker","CAR","WR","NORMAL","DRAFT",2026-09-08 01:30:33.18,2026
+"JC",6,"Take It To The HAUSCH",3116389,"Samaje Perine","CIN","RB","NORMAL","ADD",2026-11-04 08:57:25.64,2026
+"JC",6,"Take It To The HAUSCH",4036133,"T.J. Hockenson","MIN","TE","NORMAL","ADD",2026-11-18 08:20:29.943,2026
+"JC",6,"Take It To The HAUSCH",4879194,"Josh Cameron","JAC","WR","NORMAL","ADD",2026-11-25 08:58:48.966,2026
+"JC",6,"Take It To The HAUSCH",3068267,"Austin Ekeler","WAS","RB","NORMAL","ADD",2026-12-05 15:25:23.579,2026
+"JC",6,"Take It To The HAUSCH",4431545,"Will Shipley","PHI","RB","NORMAL","ADD",2026-12-13 13:10:00.84,2026
+"JC",6,"Take It To The HAUSCH",4360516,"Tyrone Tracy Jr.","NYG","RB","NORMAL","ADD",2026-12-17 08:57:23.829,2026
+"JC",6,"Take It To The HAUSCH",-16014,"Rams D/ST","LAR","DST","NORMAL","ADD",2026-12-23 09:02:34.678,2026
+"JC",6,"Take It To The HAUSCH",4360234,"Evan McPherson","CIN","K","NORMAL","ADD",2026-12-23 09:02:34.679,2026
+"T",7,"The Warren Iran",4870808,"Jeremiyah Love","ARI","RB","NORMAL","DRAFT",2026-09-08 01:34:11.005,2026
+"T",7,"The Warren Iran",4426502,"Drake London","ATL","WR","NORMAL","DRAFT",2026-09-08 01:34:11.005,2026
+"T",7,"The Warren Iran",4685278,"Luther Burden III","CHI","WR","NORMAL","DRAFT",2026-09-08 01:34:11.005,2026
+"T",7,"The Warren Iran",4259545,"D'Andre Swift","CHI","RB","NORMAL","DRAFT",2026-09-08 01:34:11.005,2026
+"T",7,"The Warren Iran",4569173,"Rhamondre Stevenson","NEP","RB","NORMAL","DRAFT",2026-09-08 01:34:11.005,2026
+"T",7,"The Warren Iran",3040151,"George Kittle","SFO","TE","NORMAL","DRAFT",2026-09-08 01:34:11.005,2026
+"T",7,"The Warren Iran",4431611,"Caleb Williams","CHI","QB","NORMAL","DRAFT",2026-09-08 01:34:11.005,2026
+"T",7,"The Warren Iran",4360569,"Jordan Mason","MIN","RB","NORMAL","DRAFT",2026-09-08 01:34:11.005,2026
+"T",7,"The Warren Iran",14880,"Kirk Cousins","MIN","QB","NORMAL","ADD",2026-10-14 11:43:55.026,2026
+"T",7,"The Warren Iran",4869645,"Caleb Douglas","MIA","WR","NORMAL","ADD",2026-11-05 21:56:52.629,2026
+"T",7,"The Warren Iran",4686422,"Xavier Hutchinson","HOU","WR","NORMAL","ADD",2026-11-18 08:20:29.943,2026
+"T",7,"The Warren Iran",-16023,"Steelers D/ST","PIT","DST","NORMAL","ADD",2026-11-18 08:20:29.944,2026
+"T",7,"The Warren Iran",2985659,"Wil Lutz","DEN","K","NORMAL","ADD",2026-11-22 17:46:26.46,2026
+"T",7,"The Warren Iran",4699354,"Harrison Wallace III","ARI","WR","NORMAL","ADD",2026-11-25 08:58:48.965,2026
+"T",7,"The Warren Iran",2576336,"Ameer Abdullah","JAC","RB","NORMAL","ADD",2026-12-11 15:53:18.848,2026
+"T",7,"The Warren Iran",4576297,"AJ Barner","SEA","TE","NORMAL","ADD",2026-12-18 12:40:04.02,2026
+"MitchD",8,"Tet Offensive",4262921,"Justin Jefferson","MIN","WR","NORMAL","DRAFT",2026-09-08 01:33:01.444,2026
+"MitchD",8,"Tet Offensive",4685382,"Omarion Hampton","LAC","RB","NORMAL","DRAFT",2026-09-08 01:33:01.444,2026
+"MitchD",8,"Tet Offensive",4361579,"Javonte Williams","DAL","RB","NORMAL","DRAFT",2026-09-08 01:33:01.444,2026
+"MitchD",8,"Tet Offensive",4569618,"Garrett Wilson","NYJ","WR","NORMAL","DRAFT",2026-09-08 01:33:01.444,2026
+"MitchD",8,"Tet Offensive",16737,"Mike Evans","SFO","WR","NORMAL","DRAFT",2026-09-08 01:33:01.444,2026
+"MitchD",8,"Tet Offensive",3126486,"Deebo Samuel Sr.","SFO","WR","NORMAL","DRAFT",2026-09-08 01:33:01.444,2026
+"MitchD",8,"Tet Offensive",4832800,"Denzel Boston","CLE","WR","NORMAL","DRAFT",2026-09-08 01:33:01.444,2026
+"MitchD",8,"Tet Offensive",4702555,"Jonah Coleman","DEN","RB","NORMAL","ADD",2026-09-23 07:06:08.998,2026
+"MitchD",8,"Tet Offensive",4432577,"C.J. Stroud","HOU","QB","NORMAL","ADD",2026-10-11 15:49:11.308,2026
+"MitchD",8,"Tet Offensive",5081397,"Dylan Sampson","CLE","RB","NORMAL","ADD",2026-10-21 10:49:17.658,2026
+"MitchD",8,"Tet Offensive",4385690,"Dalton Kincaid","BUF","TE","NORMAL","ADD",2026-10-29 07:36:31.334,2026
+"MitchD",8,"Tet Offensive",4688380,"Cam Ward","TEN","QB","NORMAL","ADD",2026-12-09 08:48:41.803,2026
+"MitchD",8,"Tet Offensive",-16012,"Chiefs D/ST","KCC","DST","NORMAL","ADD",2026-12-16 09:09:57.07,2026
+"MitchD",8,"Tet Offensive",4432710,"TreVeyon Henderson","NEP","RB","NORMAL","ADD",2026-12-19 21:16:46.044,2026
+"MitchD",8,"Tet Offensive",4686728,"Gunnar Helm","TEN","TE","NORMAL","ADD",2026-12-23 09:02:34.648,2026
+"MitchD",8,"Tet Offensive",4883647,"Elic Ayomanor","TEN","WR","NORMAL","ADD",2026-12-23 09:02:34.649,2026
+"MitchD",8,"Tet Offensive",4249087,"Matt Gay","OAK","K","NORMAL","ADD",2026-12-23 09:02:34.649,2026
+"Sindy",9,"Sindy's  Studs",4429795,"Jahmyr Gibbs","DET","RB","NORMAL","DRAFT",2026-09-08 01:32:04.055,2026
+"Sindy",9,"Sindy's  Studs",4361307,"Trey McBride","ARI","TE","NORMAL","DRAFT",2026-09-08 01:32:04.055,2026
+"Sindy",9,"Sindy's  Studs",4696981,"Cam Skattebo","NYG","RB","NORMAL","DRAFT",2026-09-08 01:32:04.055,2026
+"Sindy",9,"Sindy's  Studs",16800,"Davante Adams","LAR","WR","NORMAL","DRAFT",2026-09-08 01:32:04.055,2026
+"Sindy",9,"Sindy's  Studs",3128429,"Courtland Sutton","DEN","WR","NORMAL","DRAFT",2026-09-08 01:32:04.055,2026
+"Sindy",9,"Sindy's  Studs",3916148,"Tony Pollard","TEN","RB","NORMAL","DRAFT",2026-09-08 01:32:04.055,2026
+"Sindy",9,"Sindy's  Studs",4429096,"Blake Corum","LAR","RB","NORMAL","DRAFT",2026-09-08 01:32:04.055,2026
+"Sindy",9,"Sindy's  Studs",4685247,"Braelon Allen","NYJ","RB","NORMAL","DRAFT",2026-09-08 01:32:04.056,2026
+"Sindy",9,"Sindy's  Studs",12483,"Matthew Stafford","LAR","QB","NORMAL","DRAFT",2026-09-08 01:32:04.056,2026
+"Sindy",9,"Sindy's  Studs",4685720,"Bryce Young","CAR","QB","NORMAL","ADD",2026-09-23 13:53:48.998,2026
+"Sindy",9,"Sindy's  Studs",4710855,"Konata Mumpfield","LAR","WR","NORMAL","ADD",2026-10-21 07:45:01.688,2026
+"Sindy",9,"Sindy's  Studs",4366031,"Tank Dell","HOU","WR","NORMAL","ADD",2026-11-11 08:15:21.151,2026
+"Sindy",9,"Sindy's  Studs",4038441,"Justice Hill","BAL","RB","NORMAL","ADD",2026-11-18 08:20:29.947,2026
+"Sindy",9,"Sindy's  Studs",17427,"Cairo Santos","CHI","K","NORMAL","ADD",2026-11-22 15:34:48.271,2026
+"Sindy",9,"Sindy's  Studs",-16018,"Saints D/ST","NOS","DST","NORMAL","ADD",2026-12-23 09:02:34.678,2026
+"Sindy",9,"Sindy's  Studs",4837248,"Fernando Mendoza","OAK","QB","NORMAL","ADD",2026-12-23 09:02:34.679,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4241389,"CeeDee Lamb","DAL","WR","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4432665,"Brock Bowers","OAK","TE","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3918298,"Josh Allen","BUF","QB","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4723086,"Colston Loveland","CHI","TE","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4431459,"Tyler Warren","IND","TE","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3915511,"Joe Burrow","CIN","QB","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4678008,"Jonathon Brooks","CAR","RB","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4047365,"Josh Jacobs","GBP","RB","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",2976212,"Stefon Diggs","WAS","WR","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",3953687,"Brandon Aubrey","DAL","K","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4373626,"Tyler Allgeier","ARI","RB","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",-16026,"Seahawks D/ST","SEA","DST","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15818,"Keenan Allen","SFO","WR","NORMAL","DRAFT",2026-09-08 01:35:34.352,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4682648,"Malachi Fields","NYG","WR","NORMAL","ADD",2026-09-10 22:05:45.908,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4711533,"Ollie Gordon II","MIA","RB","NORMAL","ADD",2026-09-30 07:24:49.136,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",4360698,"Joe Milton III","PHI","QB","NORMAL","ADD",2026-12-10 16:59:40.097,2026
+"Jimmer",10,"It'snotDelivery It's D'Jimmer",15683,"Justin Tucker","KCC","K","NORMAL","ADD",2026-12-10 17:00:05.599,2026
+"Dave",11,"Heavy D",4379399,"James Cook III","BUF","RB","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4362238,"Chase Brown","CIN","RB","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4612826,"Ladd McConkey","LAC","WR","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4685472,"Tetairoa McMillan","CAR","WR","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4569987,"Jaylen Warren","PIT","RB","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4568490,"RJ Harvey","DEN","RB","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4608686,"Kyle Monangai","CHI","RB","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4361432,"Romeo Doubs","NEP","WR","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4360310,"Trevor Lawrence","JAC","QB","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",3116365,"Mark Andrews","BAL","TE","NORMAL","DRAFT",2026-09-08 01:36:33.363,2026
+"Dave",11,"Heavy D",4362081,"Cameron Dicker","LAC","K","NORMAL","ADD",2026-11-20 03:38:03.759,2026
+"Dave",11,"Heavy D",4361411,"Pat Freiermuth","PIT","TE","NORMAL","ADD",2026-11-20 03:49:58.992,2026
+"Dave",11,"Heavy D",4428718,"Tre Tucker","OAK","WR","NORMAL","ADD",2026-11-22 02:09:00.261,2026
+"Dave",11,"Heavy D",-16030,"Jaguars D/ST","JAC","DST","NORMAL","ADD",2026-12-11 08:55:21.545,2026
+"Dave",11,"Heavy D",3116164,"Mike Gesicki","CIN","TE","NORMAL","ADD",2026-12-16 22:34:12.59,2026
+"Dave",11,"Heavy D",4426338,"Bo Nix","DEN","QB","NORMAL","ADD",2026-12-20 16:56:59.088,2026
+"Buchy",12,"Unauthorized Use of #Five",3117251,"Christian McCaffrey","SFO","RB","NORMAL","DRAFT",2026-09-08 01:37:35.913,2026
+"Buchy",12,"Unauthorized Use of #Five",4241478,"DeVonta Smith","PHI","WR","NORMAL","DRAFT",2026-09-08 01:37:35.913,2026
+"Buchy",12,"Unauthorized Use of #Five",4567750,"Emeka Egbuka","TBB","WR","NORMAL","DRAFT",2026-09-08 01:37:35.913,2026
+"Buchy",12,"Unauthorized Use of #Five",4882093,"Bhayshul Tuten","JAC","RB","NORMAL","DRAFT",2026-09-08 01:37:35.913,2026
+"Buchy",12,"Unauthorized Use of #Five",4426348,"Jayden Daniels","WAS","QB","NORMAL","DRAFT",2026-09-08 01:37:35.913,2026
+"Buchy",12,"Unauthorized Use of #Five",4241416,"Chuba Hubbard","CAR","RB","NORMAL","DRAFT",2026-09-08 01:37:35.913,2026
+"Buchy",12,"Unauthorized Use of #Five",3916433,"Jakobi Meyers","JAC","WR","NORMAL","DRAFT",2026-09-08 01:37:35.913,2026
+"Buchy",12,"Unauthorized Use of #Five",4426385,"Zach Charbonnet","SEA","RB","NORMAL","DRAFT",2026-09-08 01:37:35.913,2026
+"Buchy",12,"Unauthorized Use of #Five",4036378,"Jordan Love","GBP","QB","NORMAL","ADD",2026-09-23 07:06:09.002,2026
+"Buchy",12,"Unauthorized Use of #Five",4723820,"Omar Cooper Jr.","NYJ","WR","NORMAL","ADD",2026-10-21 07:45:01.685,2026
+"Buchy",12,"Unauthorized Use of #Five",4373678,"Khalil Shakir","BUF","WR","NORMAL","ADD",2026-10-28 07:18:59.123,2026
+"Buchy",12,"Unauthorized Use of #Five",2971573,"Ka'imi Fairbairn","HOU","K","NORMAL","ADD",2026-11-04 16:45:07.509,2026
+"Buchy",12,"Unauthorized Use of #Five",4600981,"Pat Bryant","DEN","WR","NORMAL","ADD",2026-12-02 13:38:36.206,2026
+"Buchy",12,"Unauthorized Use of #Five",3046439,"Hunter Henry","NEP","TE","NORMAL","ADD",2026-12-09 08:48:41.806,2026
+"Buchy",12,"Unauthorized Use of #Five",-16034,"Texans D/ST","HOU","DST","NORMAL","ADD",2026-12-16 09:09:57.07,2026
+"Buchy",12,"Unauthorized Use of #Five",4372780,"Tommy Tremble","CAR","TE","NORMAL","ADD",2026-12-16 14:02:34.207,2026
